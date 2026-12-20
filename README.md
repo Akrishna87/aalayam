@@ -4,13 +4,14 @@
 
 Aalayam is a small native Android app to browse famous Hindu temples across India and see their approximate opening / darshan hours and main pooja / aarti times. Built for Aravind, by Chitti (the app factory 🏭).
 
-> **Honest scope (v2.1):** Aalayam does **not** literally contain every temple in India — that is hundreds of thousands of temples. v2.1 ships a curated list of **294 temples**, including all **108 Divya Desams** (106 earthly + Thirupparkadal & Thiruparamapadam, the 2 celestial), the **Arupadai Veedu** (6 Murugan abodes), **Navagraha temples of Tamil Nadu (9)**, **Pancha Bhoota Sthalams (5)**, **Jyotirlingas (12)**, **Shakti Peethams in app (21 of the traditional 51/108)**, **Sapta Puri (7)**, **Char Dham (4)**, **Pancharama Kshetras (5)**, **Ashta Vinayak (8)** and **Sapta Vidanga Thyagaraja temples (7)**, across across Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala, Maharashtra, Gujarat, Uttar Pradesh, Uttarakhand, Odisha, West Bengal, Assam, Jammu & Kashmir, Rajasthan, Madhya Pradesh, Delhi, Himachal Pradesh, Punjab, Goa, Chhattisgarh, Haryana, Bihar, Jharkhand and Tripura. More temples can be added easily (see *Adding a temple*).
+> **Honest scope (v2.2):** Aalayam does **not** literally contain every temple in India — that is hundreds of thousands of temples. v2.2 ships a curated list of **294 temples**, including all **108 Divya Desams** (106 earthly + Thirupparkadal & Thiruparamapadam, the 2 celestial), the **Arupadai Veedu** (6 Murugan abodes), **Navagraha temples of Tamil Nadu (9)**, **Pancha Bhoota Sthalams (5)**, **Jyotirlingas (12)**, **Shakti Peethams in app (21 of the traditional 51/108)**, **Sapta Puri (7)**, **Char Dham (4)**, **Pancharama Kshetras (5)**, **Ashta Vinayak (8)** and **Sapta Vidanga Thyagaraja temples (7)**, across across Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala, Maharashtra, Gujarat, Uttar Pradesh, Uttarakhand, Odisha, West Bengal, Assam, Jammu & Kashmir, Rajasthan, Madhya Pradesh, Delhi, Himachal Pradesh, Punjab, Goa, Chhattisgarh, Haryana, Bihar, Jharkhand and Tripura. More temples can be added easily (see *Adding a temple*).
 
 > ⚠️ **Timings disclaimer:** All timings are approximate, based on commonly published darshan hours. Temple timings change on festivals, eclipses, special pooja days and seasons. **Please verify before visiting** — ideally on the temple's official site / trust office.
 
 ## Features
 
-- ✨ Modern UI (v2.1): Kotlin + Jetpack Compose + Material 3 — gradient hero header, Material search bar, filter chips, elevated cards with initial avatars, bottom navigation (Home / Groups / Favourites / Recent), animations, dark mode following system
+- ✨ Modern UI (v2.1): Kotlin + Jetpack Compose + Material 3 — gradient hero header, Material search bar, filter chips, elevated cards with initial avatars, bottom navigation (Home / Groups / Favourites / Recent / Settings), dark mode following system
+- ⚙️ Settings (v2.2): app version, temple/favourite counts, and favourites import/export — save favourites + recently viewed to a JSON file (or share it via WhatsApp/Drive) and import it on a new phone with Merge or Replace; no permission needed
 - ⭐ Favourites (star, saved on phone), 🕘 recently viewed, ↗ share temple, ⇅ sort by name/state
 - 🟢 "Open now?" pill (approx, from phone time; seasonal/celestial show "Hours vary")
 
@@ -101,7 +102,7 @@ docs/
 └── ROADMAP.md          # Planned improvements
 ```
 
-Design choices: Kotlin + Jetpack Compose + Material 3 UI (v2.1), Java data/logic classes kept and unit-tested, no permissions, offline-first. Same package and signing key as v1.x, so v2.1 installs over earlier versions.
+Design choices: Kotlin + Jetpack Compose + Material 3 UI, Java data/logic classes kept and unit-tested, no permissions, offline-first. Same package and signing key as v1.x, so v2.2 installs over earlier versions.
 
 ## Adding a temple
 
