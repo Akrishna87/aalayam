@@ -4,7 +4,7 @@ public class SearchLogicTest{
  static void check(boolean c,String m){ if(!c) throw new AssertionError(m); System.out.println("PASS "+m); }
  public static void main(String[] a){
   List<Temple> all=TempleData.all();
-  check(all.size()>=290,"at least 290 temples: "+all.size());
+  check(all.size()==357,"exactly 357 temples: "+all.size());
   check(SearchLogic.filter(all,"murugan","All").size()>=2,"search murugan");
   check(SearchLogic.filter(all,"chennai","All").size()>=1,"search chennai");
   check(SearchLogic.filter(all,"","Tamil Nadu").size()>=10,"filter Tamil Nadu");
@@ -28,7 +28,7 @@ public class SearchLogicTest{
   check(SearchLogic.filter(all,"","All",SearchLogic.ASHTA_VINAYAK).size()==8,"Ashta Vinayak exactly 8");
   check(SearchLogic.filter(all,"","All",SearchLogic.SAPTA_VIDANGA).size()==7,"Sapta Vidanga exactly 7");
   int shakti=SearchLogic.filter(all,"","All",SearchLogic.SHAKTI).size();
-  check(shakti==21,"Shakti Peethams in app exactly 21: "+shakti);
+  check(shakti==51,"Shakti Peethams exactly 51: "+shakti);
   check(SearchLogic.filter(all,"sani","All",SearchLogic.NAVAGRAHA).size()>=1,"search Sani within Navagraha");
   check(SearchLogic.filter(all,"","Tamil Nadu",SearchLogic.NAVAGRAHA).size()==8,"Navagraha TN 8 + Thirunallar Puducherry");
   check(SearchLogic.collections().size()==12,"12 collection chips");
