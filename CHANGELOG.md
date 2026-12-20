@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2 — 2026-12-20
+- All 108 Divya Desams added/tagged (Chola 40, Nadu 2, Thondai 22, Vada 11, Malai 13, Pandya 18, celestial 2); overlaps deduplicated, 269 temples total
+- Arupadai Veedu collection filter (6 Murugan abodes) + Divya Desams collection filter
+- "Open in Google Maps" button per earthly temple (coords where known, else name+city search; no permission/API key)
+- Version bump to 1.2 (versionCode 3)
+
 ## 1.1 — 2026-12-20
 - Added 121 temples (179 total): Tamil Nadu expansion incl. remaining Arupadai Veedu, Pancha Bhoota completion, Divya Desam highlights; remaining Jyotirlingas (Grishneshwar, Vaidyanath, Nageshwar); more Shakti Peethams; wider coverage of Goa, Chhattisgarh, Haryana, Bihar, Jharkhand, Tripura and more
 - Version bump to 1.1 (versionCode 2)
