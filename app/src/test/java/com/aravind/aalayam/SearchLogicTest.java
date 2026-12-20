@@ -76,6 +76,43 @@ public class SearchLogicTest{
   String share=UserData.shareText(t0);
   check(share.contains(t0.name)&&share.contains("google.com/maps"),"share text has name+maps");
   check(SearchLogic.filter(all,"navagraha","All").size()>=9,"search by group name");
+  // v2.2 backup export/import
+  LinkedHashSet<String> bfavs=new LinkedHashSet<>(Arrays.asList(UserData.key(t0),UserData.key(t1)));
+  List<String> brec=Arrays.asList(UserData.key(t1),UserData.key(t0));
+  String json=UserData.exportJson(bfavs,brec,"2.2","2026-12-20T14:57:00+05:30");
+  check(json.contains("\"app\": \"Aalayam\"")&&json.contains("\"formatVersion\": 1"),"export header");
+  UserData.Backup parsed=UserData.parseBackup(json);
+  check(parsed.favourites.equals(new ArrayList<>(bfavs)),"export/import favourites round-trip");
+  check(parsed.recents.equals(brec),"export/import recents round-trip");
+  check(parsed.appVersion.equals("2.2")&&parsed.exportedAt.startsWith("2026-12-20"),"export metadata round-trip");
+  // merge into a phone that already has one of them + an unknown temple in file
+  UserData.Backup withUnknown=UserData.parseBackup(UserData.exportJson(
+      Arrays.asList(UserData.key(t0),UserData.key(t1),"No Such Temple|Nowhere|Neverland"),
+      Arrays.asList("Ghost Temple|Nowhere|Neverland"),"2.2","2026-12-20"));
+  UserData.ImportResult merged=UserData.applyImport(all,withUnknown,
+      new LinkedHashSet<>(Arrays.asList(UserData.key(t0))),new ArrayList<>(),false);
+  check(merged.favAdded==1&&merged.favAlready==1&&merged.favSkipped==1,
+      "import merge counts added/already/skipped: "+merged.favAdded+"/"+merged.favAlready+"/"+merged.favSkipped);
+  check(merged.favourites.size()==2&&merged.recentSkipped==1,"import merge result + unknown recent skipped");
+  // replace wipes existing favourites not in the file
+  UserData.ImportResult replaced=UserData.applyImport(all,parsed,
+      new LinkedHashSet<>(Arrays.asList(UserData.key(all.get(5)))),new ArrayList<>(),true);
+  check(replaced.favourites.equals(bfavs)&&replaced.recents.equals(brec),"import replace");
+  // name|city fallback if a state label changed between versions
+  String movedKey=t0.name+"|"+t0.city+"|Old State Name";
+  UserData.ImportResult fallback=UserData.applyImport(all,
+      UserData.parseBackup(UserData.exportJson(Arrays.asList(movedKey),new ArrayList<>(),"2.1","x")),
+      new LinkedHashSet<>(),new ArrayList<>(),false);
+  check(fallback.favAdded==1&&fallback.favourites.contains(UserData.key(t0)),"import name|city fallback");
+  // invalid files are rejected, not silently imported as empty
+  for(String bad:new String[]{"", "hello", "{}", "{\"favourites\": [\"unterminated}"}){
+      boolean threw=false;
+      try{ UserData.parseBackup(bad); }catch(IllegalArgumentException e){ threw=true; }
+      check(threw,"invalid backup rejected: "+bad);
+  }
+  // empty favourites export still parses (new phone, nothing starred yet)
+  UserData.Backup empty=UserData.parseBackup(UserData.exportJson(new LinkedHashSet<>(),new ArrayList<>(),"2.2","x"));
+  check(empty.favourites.isEmpty()&&empty.recents.isEmpty(),"empty backup round-trip");
   System.out.println("ALL TESTS PASSED ("+all.size()+" temples, Arupadai "+aru.size()+", Divya Desams "+dd.size()+", Shakti Peethams "+shakti+")");
  }
 }
