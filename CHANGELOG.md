@@ -1,6 +1,13 @@
 # Changelog
 
-## 1.4 — 2026-12-20 (local build; GitHub push pending Aravind's approval)
+## 2.0 — 2026-12-20
+- UI rebuilt in Kotlin + Jetpack Compose + Material 3 (Aravind: v1.4 UI felt two decades old): Material search bar, filter chips, elevated cards, bottom navigation, gradient hero headers, animations, dark mode following system
+- All v1.4 features preserved: 294 temples, temple groups, favourites, recently viewed, share, sort, "open now?" indicator, Google Maps links, offline, no permissions
+- Java data/logic classes (TempleData, SearchLogic, OpenNow, UserData) kept unchanged and unit-tested; MainActivity is now a thin Java launcher into Compose
+- Build system: Gradle 8.7 + AGP 8.5.2 + Kotlin 2.0.20 + Compose BOM 2024.09.00, bootstrapped by build.sh (no wrapper jar, no CI workflow change)
+- Version bump to 2.0 (versionCode 7); same package and persistent debug signing key, installs over v1.4. APK is larger (8.4 MB) than the tiny v1.x builds
+
+## 1.4 — 2026-12-20
 - Modern UI: gradient header, rounded elevated cards with temple-initial avatars, group/status pills, bottom navigation (Home / Groups / Favourites / Recent), Groups tab with collection cards, dark mode following system
 - Favourites: star any temple, saved on phone (SharedPreferences), Favourites tab
 - "Open now?" indicator (approx): green/red/grey pill from phone time vs approximate hours; seasonal/celestial/unparseable shows "Hours vary", never guessed
