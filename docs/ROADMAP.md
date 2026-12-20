@@ -1,11 +1,12 @@
 # Roadmap
 
-## v1 (this release)
-- 58 curated famous temples across India
+## v1.1 (this release)
+- 179 curated famous temples across India (v1.0: 58; v1.1 added 121)
 - Search + state filter, detail screen, offline, no permissions
 
 ## Next
-- [ ] More temples: district-wise Tamil Nadu, then all Jyotirlingas / Shakti Peethams / Divya Desams / Arupadai Veedu checklists
+- [x] More temples: Tamil Nadu expansion, all 12 Jyotirlingas, Arupadai Veedu complete, Pancha Bhoota complete, more Shakti Peethams / Divya Desams (v1.1)
+- [ ] Even more temples: district-wise TN deep coverage, remaining Shakti Peethams / 108 Divya Desams checklist
 - [ ] Favourites (stored locally on phone)
 - [ ] "Open now?" indicator based on phone time vs approximate hours
 - [ ] Festival / special-day notes per temple
