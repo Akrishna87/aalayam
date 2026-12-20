@@ -3,6 +3,8 @@ import android.app.Activity;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.*;
 import android.view.*;
@@ -13,7 +15,7 @@ public class MainActivity extends Activity {
     static final int MAROON=Color.rgb(92,20,28), SAFFRON=Color.rgb(232,119,34),
         CREAM=Color.rgb(255,248,235), CARD=Color.WHITE, INK=Color.rgb(51,32,24),
         MUTED=Color.rgb(120,90,70), GOLD=Color.rgb(201,148,44);
-    List<Temple> all; String selectedState="All"; String query="";
+    List<Temple> all; String selectedState="All"; String query=""; String collection=SearchLogic.ALL;
     LinearLayout listBox; TextView countView; Temple detail=null;
 
     GradientDrawable bg(int color,int radius){ GradientDrawable g=new GradientDrawable();
@@ -49,6 +51,19 @@ public class MainActivity extends Activity {
             public void onTextChanged(CharSequence s,int a,int c,int d){ query=s.toString(); renderList(); }
             public void afterTextChanged(Editable s){} });
 
+        HorizontalScrollView chsv=new HorizontalScrollView(this); chsv.setHorizontalScrollBarEnabled(false);
+        LinearLayout cchips=new LinearLayout(this); cchips.setOrientation(LinearLayout.HORIZONTAL);
+        cchips.setPadding(0,dp(14),0,dp(2));
+        for(final String col: SearchLogic.collections()){
+            TextView chip=tv(col,14, col.equals(collection)?Color.WHITE:MAROON, true);
+            chip.setBackground(bg(col.equals(collection)?MAROON:Color.rgb(255,232,204),dp(20)));
+            chip.setPadding(dp(16),dp(9),dp(16),dp(9));
+            LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(-2,-2); cp.rightMargin=dp(8);
+            chip.setOnClickListener(v->{ collection=col; showList(); });
+            cchips.addView(chip,cp);
+        }
+        chsv.addView(cchips); root.addView(chsv);
+
         HorizontalScrollView hsv=new HorizontalScrollView(this); hsv.setHorizontalScrollBarEnabled(false);
         LinearLayout chips=new LinearLayout(this); chips.setOrientation(LinearLayout.HORIZONTAL);
         chips.setPadding(0,dp(14),0,dp(4));
@@ -72,7 +87,7 @@ public class MainActivity extends Activity {
 
     void renderList(){
         if(listBox==null) return; listBox.removeAllViews();
-        List<Temple> shown=SearchLogic.filter(all,query,selectedState);
+        List<Temple> shown=SearchLogic.filter(all,query,selectedState,collection);
         countView.setText(shown.size()+" temple"+(shown.size()==1?"":"s")+" found");
         if(shown.isEmpty()){ listBox.addView(tv("No temples match. Try another search.",15,MUTED,false)); return; }
         for(final Temple t: shown){
@@ -81,6 +96,7 @@ public class MainActivity extends Activity {
             card.setElevation(dp(2));
             card.addView(tv(t.name,18,MAROON,true));
             card.addView(tv(t.city+" • "+t.state,14,SAFFRON,true));
+            if(!t.tags.isEmpty()){ TextView tg=tv("🏷️ "+t.tags,12,GOLD,true); tg.setPadding(0,dp(4),0,0); card.addView(tg); }
             TextView d=tv(t.deity,14,INK,false); d.setPadding(0,dp(4),0,0); card.addView(d);
             TextView h=tv("🕐 "+t.hours,13,MUTED,false); h.setPadding(0,dp(6),0,0); card.addView(h);
             card.setOnClickListener(v->showDetail(t));
@@ -108,10 +124,22 @@ public class MainActivity extends Activity {
         header.addView(tv(t.city+" • "+t.state,16,Color.rgb(255,220,180),true));
         root.addView(header);
 
+        if(!t.tags.isEmpty()) section(root,"COLLECTION",t.tags);
         section(root,"DEITY",t.deity);
         section(root,"OPENING / DARSHAN HOURS (approx)",t.hours);
         section(root,"MAIN POOJAS / AARTIS",t.poojas);
         section(root,"GOOD TO KNOW",t.note);
+        if(!t.isCelestial()){
+            TextView maps=tv("📍  Open in Google Maps",16,Color.WHITE,true);
+            maps.setGravity(Gravity.CENTER); maps.setBackground(bg(SAFFRON,dp(14)));
+            maps.setPadding(dp(16),dp(14),dp(16),dp(14));
+            LinearLayout.LayoutParams mp=new LinearLayout.LayoutParams(-1,-2); mp.topMargin=dp(22);
+            maps.setOnClickListener(v->{
+                try{ startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(t.mapsUrl()))); }
+                catch(Exception e){ Toast.makeText(this,"No maps app found",Toast.LENGTH_SHORT).show(); }
+            });
+            root.addView(maps,mp);
+        }
         TextView warn=tv("⚠️ Timings change on festivals — verify before visiting.",14,MAROON,true);
         warn.setBackground(bg(Color.rgb(255,232,204),dp(12))); warn.setPadding(dp(14),dp(12),dp(14),dp(12));
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2); lp.topMargin=dp(22);
