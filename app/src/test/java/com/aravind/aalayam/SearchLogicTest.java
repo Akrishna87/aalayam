@@ -4,7 +4,7 @@ public class SearchLogicTest{
  static void check(boolean c,String m){ if(!c) throw new AssertionError(m); System.out.println("PASS "+m); }
  public static void main(String[] a){
   List<Temple> all=TempleData.all();
-  check(all.size()>=250,"at least 250 temples: "+all.size());
+  check(all.size()>=290,"at least 290 temples: "+all.size());
   check(SearchLogic.filter(all,"murugan","All").size()>=2,"search murugan");
   check(SearchLogic.filter(all,"chennai","All").size()>=1,"search chennai");
   check(SearchLogic.filter(all,"","Tamil Nadu").size()>=10,"filter Tamil Nadu");
@@ -18,6 +18,20 @@ public class SearchLogicTest{
   check(dd.size()==108,"Divya Desams exactly 108: "+dd.size());
   check(dd.stream().filter(Temple::isCelestial).count()==2,"2 celestial Divya Desams");
   check(SearchLogic.filter(all,"srirangam","All",SearchLogic.DIVYA).size()>=1,"search within Divya Desams");
+  // v1.3 groups
+  check(SearchLogic.filter(all,"","All",SearchLogic.NAVAGRAHA).size()==9,"Navagraha exactly 9");
+  check(SearchLogic.filter(all,"","All",SearchLogic.PANCHA_BHOOTA).size()==5,"Pancha Bhoota exactly 5");
+  check(SearchLogic.filter(all,"","All",SearchLogic.SAPTA_PURI).size()==7,"Sapta Puri exactly 7");
+  check(SearchLogic.filter(all,"","All",SearchLogic.CHAR_DHAM).size()==4,"Char Dham exactly 4");
+  check(SearchLogic.filter(all,"","All",SearchLogic.JYOTIRLINGA).size()==12,"Jyotirlingas exactly 12");
+  check(SearchLogic.filter(all,"","All",SearchLogic.PANCHARAMA).size()==5,"Pancharama exactly 5");
+  check(SearchLogic.filter(all,"","All",SearchLogic.ASHTA_VINAYAK).size()==8,"Ashta Vinayak exactly 8");
+  check(SearchLogic.filter(all,"","All",SearchLogic.SAPTA_VIDANGA).size()==7,"Sapta Vidanga exactly 7");
+  int shakti=SearchLogic.filter(all,"","All",SearchLogic.SHAKTI).size();
+  check(shakti==21,"Shakti Peethams in app exactly 21: "+shakti);
+  check(SearchLogic.filter(all,"sani","All",SearchLogic.NAVAGRAHA).size()>=1,"search Sani within Navagraha");
+  check(SearchLogic.filter(all,"","Tamil Nadu",SearchLogic.NAVAGRAHA).size()==8,"Navagraha TN 8 + Thirunallar Puducherry");
+  check(SearchLogic.collections().size()==12,"12 collection chips");
   // Maps URL builder
   Temple withCoords=aru.get(0);
   check(withCoords.mapsUrl().startsWith("https://www.google.com/maps/search/?api=1&query=")
@@ -27,6 +41,6 @@ public class SearchLogicTest{
         "maps url query-encoded: "+queryOnly.mapsUrl());
   for(Temple t:all) if(t.isCelestial()) check(t.mapsUrl().isEmpty(),"celestial has no map "+t.name);
   for(Temple t:all) check(!t.hours.isEmpty()&&!t.poojas.isEmpty(),"timings present "+t.name);
-  System.out.println("ALL TESTS PASSED ("+all.size()+" temples, Arupadai "+aru.size()+", Divya Desams "+dd.size()+")");
+  System.out.println("ALL TESTS PASSED ("+all.size()+" temples, Arupadai "+aru.size()+", Divya Desams "+dd.size()+", Shakti Peethams "+shakti+")");
  }
 }
