@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5 — 2026-12-20
+- Temple expansion batch 1 (Aravind's order: Chennai local + Shakti Peethams full, then state batches): **63 new temples, 357 total**
+- Chennai local: 26 temples added (Thiruvottiyur Thyagaraja, George Town Kalikambal/Kandhakottam/Kachaleeswarar, Kundrathur Murugan, Mangadu Kamakshi, Thirumazhisai, Thirumullaivoyal (Avadi side), Porur, Kovur, Nungambakkam, Mylapore Mundakakanni/Velleeswarar, Besant Nagar Murugan, Velachery, Saidapet, Purasawalkam, Villivakkam, Anna Nagar Ayyappa, Koyambedu, Thiruporur, Thirukazhukundram, Singaperumal Koil, Madurantakam, Sriperumbudur, Mahabalipuram Shore Temple) with approximate timings and Near-me coordinates
+- Shakti Peethams completed to the **51 of the Tantra Chudamani list** (37 added, incl. Hinglaj in Pakistan, 6 in Bangladesh, Guhyeshwari/Janakpur/Muktinath in Nepal, Manasarovar in Tibet, Nagapooshani in Sri Lanka); disputed sites note the other claim in-app. Famous Devi temples from the 18 Maha Shakti Peetham / regional traditions (Kolhapur Mahalakshmi, Tulja Bhavani, Chintpurni, Jogulamba, Tara Tarini etc.) remain in the app but are not counted in the 51 collection
+- Collection chip now "Shakti Peethams (51)"; tests assert 357 temples / 51 Shakti Peethams; Near-me coordinate coverage stays 100% of earthly temples
+- Version 2.5 (versionCode 13), same package/signing key, installs over 2.4.1
+
 ## 2.4.1 — 2026-12-20
 - Bottom navigation fix (Aravind's screenshot: six tabs cramped, "Favourites" wrapped to two lines): short labels (Home / Near / Groups / Saved / Recent / Settings — screen titles keep full names), equal-weight cells, compact indicator pill, single-line 11sp labels that never wrap on narrow screens or large font scales
 - Temple card truncation fix: status / distance / group pills now wrap to the next line (FlowRow) instead of squeezing the 📍 distance pill off the card edge; city • state and deity lines wrap to two lines instead of truncating ("Ta…")
