@@ -35,7 +35,7 @@ public class MainActivity extends Activity {
         header.setBackground(bg(MAROON,dp(20))); header.setPadding(dp(20),dp(20),dp(20),dp(20));
         header.addView(tv("🛕  Aalayam",30,Color.WHITE,true));
         header.addView(tv("Hindu temples of India — darshan & pooja timings",15,Color.rgb(255,220,180),false));
-        TextView sub=tv(all.size()+" famous temples curated in v1 • Offline • No ads",13,Color.rgb(255,235,210),false);
+        TextView sub=tv(all.size()+" famous temples curated • Offline • No ads",13,Color.rgb(255,235,210),false);
         sub.setPadding(0,dp(6),0,0); header.addView(sub); root.addView(header);
 
         EditText search=new EditText(this); search.setHint("Search temple, city or deity… e.g. Murugan, Chennai, Shiva");
