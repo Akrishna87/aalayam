@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3 — 2026-12-20
+- Temple groups (collections) like Arupadai Veedu, as suggested by Aravind: Navagraha temples of Tamil Nadu (9, graha-tagged), Pancha Bhoota Sthalams (5, element-tagged), Jyotirlingas (12), Shakti Peethams in app (21), Sapta Puri (7), Char Dham (4), Pancharama Kshetras (5), Ashta Vinayak Maharashtra (8), Sapta Vidanga Thyagaraja temples (7)
+- 25 new temples added (294 total); existing temples tagged in place, no duplicates; detail screen shows all group memberships
+- Collection chips row now scrolls horizontally with 12 groups; search works within a group
+- Version bump to 1.3 (versionCode 5); same persistent debug signing key, updates install over v1.2.1
+
 ## 1.2.1 — 2026-12-20
 - Signing fix: persistent debug keystore in `signing/` (base64-committed) used by local + CI builds, so every APK has the same signature and updates install over the previous version. Previously the key was generated inside `build/` and changed whenever it was cleaned / on CI runners.
 - Note: builds before 1.2.1 may have a different signature — uninstall the old Aalayam once, install 1.2.1, and future updates will install over it.
