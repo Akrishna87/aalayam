@@ -4,13 +4,13 @@
 
 Aalayam is a small native Android app to browse famous Hindu temples across India and see their approximate opening / darshan hours and main pooja / aarti times. Built for Aravind, by Chitti (the app factory 🏭).
 
-> **Honest scope (v1.4):** Aalayam does **not** literally contain every temple in India — that is hundreds of thousands of temples. v1.4 ships a curated list of **294 temples**, including all **108 Divya Desams** (106 earthly + Thirupparkadal & Thiruparamapadam, the 2 celestial), the **Arupadai Veedu** (6 Murugan abodes), **Navagraha temples of Tamil Nadu (9)**, **Pancha Bhoota Sthalams (5)**, **Jyotirlingas (12)**, **Shakti Peethams in app (21 of the traditional 51/108)**, **Sapta Puri (7)**, **Char Dham (4)**, **Pancharama Kshetras (5)**, **Ashta Vinayak (8)** and **Sapta Vidanga Thyagaraja temples (7)**, across across Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala, Maharashtra, Gujarat, Uttar Pradesh, Uttarakhand, Odisha, West Bengal, Assam, Jammu & Kashmir, Rajasthan, Madhya Pradesh, Delhi, Himachal Pradesh, Punjab, Goa, Chhattisgarh, Haryana, Bihar, Jharkhand and Tripura. More temples can be added easily (see *Adding a temple*).
+> **Honest scope (v2.0):** Aalayam does **not** literally contain every temple in India — that is hundreds of thousands of temples. v2.0 ships a curated list of **294 temples**, including all **108 Divya Desams** (106 earthly + Thirupparkadal & Thiruparamapadam, the 2 celestial), the **Arupadai Veedu** (6 Murugan abodes), **Navagraha temples of Tamil Nadu (9)**, **Pancha Bhoota Sthalams (5)**, **Jyotirlingas (12)**, **Shakti Peethams in app (21 of the traditional 51/108)**, **Sapta Puri (7)**, **Char Dham (4)**, **Pancharama Kshetras (5)**, **Ashta Vinayak (8)** and **Sapta Vidanga Thyagaraja temples (7)**, across across Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala, Maharashtra, Gujarat, Uttar Pradesh, Uttarakhand, Odisha, West Bengal, Assam, Jammu & Kashmir, Rajasthan, Madhya Pradesh, Delhi, Himachal Pradesh, Punjab, Goa, Chhattisgarh, Haryana, Bihar, Jharkhand and Tripura. More temples can be added easily (see *Adding a temple*).
 
 > ⚠️ **Timings disclaimer:** All timings are approximate, based on commonly published darshan hours. Temple timings change on festivals, eclipses, special pooja days and seasons. **Please verify before visiting** — ideally on the temple's official site / trust office.
 
 ## Features
 
-- ✨ Modern UI (v1.4): gradient header, rounded cards with initial avatars, bottom navigation (Home / Groups / Favourites / Recent), dark mode following system
+- ✨ Modern UI (v2.0): Kotlin + Jetpack Compose + Material 3 — gradient hero header, Material search bar, filter chips, elevated cards with initial avatars, bottom navigation (Home / Groups / Favourites / Recent), animations, dark mode following system
 - ⭐ Favourites (star, saved on phone), 🕘 recently viewed, ↗ share temple, ⇅ sort by name/state
 - 🟢 "Open now?" pill (approx, from phone time; seasonal/celestial show "Hours vary")
 
@@ -20,7 +20,7 @@ Aalayam is a small native Android app to browse famous Hindu temples across Indi
 - 🛕 Temple cards with city, deity and opening hours
 - 📄 Detail screen: deity, darshan hours, main poojas/aartis, good-to-know notes
 - 📴 Fully offline, no account, no ads, **no Android permissions**
-- 🪶 Tiny dependency-free APK (plain Java, UI built in code)
+- 📦 Compose APK (~8.4 MB; the v1.x plain-Java APK was tiny, v2.0 trades size for a modern Material 3 UI)
 
 ## Screenshots
 
@@ -49,9 +49,9 @@ Aalayam is a small native Android app to browse famous Hindu temples across Indi
 
 ## Build from source
 
-No Gradle. The build is a plain shell pipeline (`aapt2` → `javac` → `d8` → `zipalign` → `apksigner`), which keeps it fast and dependency-free.
+Gradle + Kotlin + Jetpack Compose (Material 3). `build.sh` is still the entry point: it bootstraps Gradle 8.7 itself (downloads it if needed, no wrapper jar in the repo), decodes the persistent debug keystore, and runs `:app:assembleDebug`. That keeps GitHub Actions working without workflow changes.
 
-Prerequisites: JDK 17 and Android SDK with `platforms/android-34` + `build-tools/34.0.0`.
+Prerequisites: JDK 17 and Android SDK with `platforms/android-34` + `build-tools/34.0.0`, plus internet on first build for Compose dependencies (cached afterwards).
 
 ```bash
 export JAVA_HOME=/path/to/jdk17
@@ -60,7 +60,7 @@ export ANDROID_HOME=/path/to/android-sdk
 # Output: build/aalayam-debug.apk
 ```
 
-On the factory machine the defaults already point at `~/workspace/android-toolchain/`, so just `./build.sh` works there.
+On the factory machine the defaults already point at `~/workspace/android-toolchain/`, so just `./build.sh` works there. If you have Gradle installed, `./gradlew assembleDebug` equivalents also work via `gradle :app:assembleDebug` once `local.properties` points at your SDK.
 
 ### Run the unit tests
 
@@ -85,7 +85,8 @@ Every push runs [GitHub Actions](.github/workflows/build-apk.yml): unit tests + 
 
 ```
 app/src/main/java/com/aravind/aalayam/
-├── MainActivity.java   # UI built in code: bottom nav, list, groups, favourites, detail
+├── MainActivity.java   # Launcher activity (Java stub) -> Compose UI
+├── AalayamApp.kt       # Jetpack Compose + Material 3 UI: bottom nav, search, groups, favourites, detail
 ├── OpenNow.java        # Pure open-now logic over approximate hours (unit-tested)
 ├── UserData.java       # Pure favourites/recents/sort/share logic (unit-tested)
 ├── Temple.java         # Plain data model (name, city, state, deity, hours, poojas, note)
@@ -93,13 +94,14 @@ app/src/main/java/com/aravind/aalayam/
 └── SearchLogic.java    # Pure search/filter logic (unit-tested)
 app/src/test/java/com/aravind/aalayam/
 └── SearchLogicTest.java
-build.sh                # Gradle-free build pipeline
+build.sh                # Bootstraps Gradle 8.7 + builds Compose APK
+settings.gradle / build.gradle / app/build.gradle  # Gradle + Compose config
 docs/
 ├── DATA_SOURCES.md     # Where timings come from and how to verify them
 └── ROADMAP.md          # Planned improvements
 ```
 
-Design choices: plain Java, zero dependencies, no permissions, offline-first. That keeps the APK tiny and the build reproducible anywhere with just a JDK + SDK.
+Design choices: Kotlin + Jetpack Compose + Material 3 UI (v2.0), Java data/logic classes kept and unit-tested, no permissions, offline-first. Same package and signing key as v1.x, so v2.0 installs over v1.4.
 
 ## Adding a temple
 
