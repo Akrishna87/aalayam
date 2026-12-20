@@ -3,7 +3,7 @@ import java.util.*;
 public class SearchLogic {
     public static final String ALL="All Temples", ARUPADAI="Arupadai Veedu (6)", DIVYA="Divya Desams (108)",
         NAVAGRAHA="Navagraha (9)", PANCHA_BHOOTA="Pancha Bhoota (5)", JYOTIRLINGA="Jyotirlingas (12)",
-        SHAKTI="Shakti Peethams (21)", SAPTA_PURI="Sapta Puri (7)", CHAR_DHAM="Char Dham (4)",
+        SHAKTI="Shakti Peethams (51)", SAPTA_PURI="Sapta Puri (7)", CHAR_DHAM="Char Dham (4)",
         PANCHARAMA="Pancharama (5)", ASHTA_VINAYAK="Ashta Vinayak (8)", SAPTA_VIDANGA="Sapta Vidanga (7)";
     public static List<String> collections(){ return Arrays.asList(ALL, ARUPADAI, DIVYA, NAVAGRAHA,
         PANCHA_BHOOTA, JYOTIRLINGA, SHAKTI, SAPTA_PURI, CHAR_DHAM, PANCHARAMA, ASHTA_VINAYAK, SAPTA_VIDANGA); }
