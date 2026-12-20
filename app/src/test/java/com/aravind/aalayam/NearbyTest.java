@@ -26,7 +26,7 @@ public class NearbyTest{
     earthly++;
     double[] c=Nearby.coordsOf(t);
     if(c==null){ missing++; System.out.println("MISSING coords: "+t.name+" | "+t.city+" | "+t.state); }
-    else check(c[0]>5&&c[0]<38&&c[1]>67&&c[1]<98,"coords in India region "+t.name);
+    else check(c[0]>5&&c[0]<38&&c[1]>60&&c[1]<98,"coords in South Asia region "+t.name); // v2.5: Shakti Peethams in Pakistan/Bangladesh/Nepal/Tibet/Sri Lanka
    }
   }
   check(missing==0,"100% city coverage ("+earthly+" earthly temples)");
