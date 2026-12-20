@@ -1,5 +1,8 @@
 # Roadmap
 
+## v2.5
+- Temple expansion batch 1: Chennai local (+26) and Shakti Peethams completed to 51 (Tantra Chudamani list); 357 temples total
+
 ## v2.4
 - Nearby temples: Near me tab + Home shortcut, location permission only on tap, approximate distances + radius filters, "Temples near <city>" with offline fallback
 
@@ -18,7 +21,9 @@
 - [x] More temples: Tamil Nadu expansion, all 12 Jyotirlingas, Arupadai Veedu complete, Pancha Bhoota complete, more Shakti Peethams / Divya Desams (v1.1)
 - [x] 108 Divya Desams checklist + Arupadai Veedu filter + Maps links (v1.2)
 - [x] Temple groups: Navagraha, Pancha Bhoota, Jyotirlingas, Shakti Peethams, Sapta Puri, Char Dham, Pancharama, Ashta Vinayak, Sapta Vidanga (v1.3)
-- [ ] Even more temples: district-wise TN deep coverage, remaining Shakti Peethams, Nava Narasimha, Panch Kedar
+- [x] Shakti Peethams completed to 51 + Chennai local temples (v2.5)
+- [ ] Even more temples: state-wise batches (Karnataka, Kerala, Andhra/Telangana, Maharashtra, UP, Gujarat), district-wise TN deep coverage, Paadal Petra Sthalams, Nava Narasimha, Panch Kedar
+- [ ] 📌 PINNED (Aravind, 2026-12-20): filter by city — state select pannadhum andha state cities chips; later update, not now
 - [x] Favourites (stored locally on phone) (v1.4)
 - [x] "Open now?" indicator based on phone time vs approximate hours (v1.4)
 - [ ] Festival / special-day notes per temple
