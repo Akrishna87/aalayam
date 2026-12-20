@@ -54,7 +54,7 @@ echo "Using $GRADLE"
 # cannot download dependencies itself. If a pre-populated local Maven repo
 # exists in the toolchain (fetched with curl), build offline against it.
 # CI has no such directory and downloads dependencies normally.
-export GRADLE_OPTS="${GRADLE_OPTS:--Xmx1536m}"
+export GRADLE_OPTS="${GRADLE_OPTS:--Xmx3072m}"
 INIT_SCRIPT=""
 OFFLINE_ARGS=()
 MAVEN_LOCAL="$HOME/workspace/android-toolchain/maven-local"
