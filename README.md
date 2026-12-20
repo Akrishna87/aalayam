@@ -4,14 +4,14 @@
 
 Aalayam is a small native Android app to browse famous Hindu temples across India and see their approximate opening / darshan hours and main pooja / aarti times. Built for Aravind, by Chitti (the app factory 🏭).
 
-> **Honest scope (v1.2.1):** Aalayam does **not** literally contain every temple in India — that is hundreds of thousands of temples. v1.2.1 ships a curated list of **269 temples**, including all **108 Divya Desams** (106 earthly + Thirupparkadal & Thiruparamapadam, the 2 celestial) and the **Arupadai Veedu** (6 Murugan abodes), across across Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala, Maharashtra, Gujarat, Uttar Pradesh, Uttarakhand, Odisha, West Bengal, Assam, Jammu & Kashmir, Rajasthan, Madhya Pradesh, Delhi, Himachal Pradesh, Punjab, Goa, Chhattisgarh, Haryana, Bihar, Jharkhand and Tripura. More temples can be added easily (see *Adding a temple*).
+> **Honest scope (v1.3):** Aalayam does **not** literally contain every temple in India — that is hundreds of thousands of temples. v1.3 ships a curated list of **294 temples**, including all **108 Divya Desams** (106 earthly + Thirupparkadal & Thiruparamapadam, the 2 celestial), the **Arupadai Veedu** (6 Murugan abodes), **Navagraha temples of Tamil Nadu (9)**, **Pancha Bhoota Sthalams (5)**, **Jyotirlingas (12)**, **Shakti Peethams in app (21 of the traditional 51/108)**, **Sapta Puri (7)**, **Char Dham (4)**, **Pancharama Kshetras (5)**, **Ashta Vinayak (8)** and **Sapta Vidanga Thyagaraja temples (7)**, across across Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala, Maharashtra, Gujarat, Uttar Pradesh, Uttarakhand, Odisha, West Bengal, Assam, Jammu & Kashmir, Rajasthan, Madhya Pradesh, Delhi, Himachal Pradesh, Punjab, Goa, Chhattisgarh, Haryana, Bihar, Jharkhand and Tripura. More temples can be added easily (see *Adding a temple*).
 
 > ⚠️ **Timings disclaimer:** All timings are approximate, based on commonly published darshan hours. Temple timings change on festivals, eclipses, special pooja days and seasons. **Please verify before visiting** — ideally on the temple's official site / trust office.
 
 ## Features
 
 - 🔍 Search by temple name, city, state or deity (e.g. `Murugan`, `Chennai`, `Shiva`)
-- 🏷️ Collection chips: All Temples / Arupadai Veedu (6) / Divya Desams (108), plus filter chips by state
+- 🏷️ Collection chips (horizontal scroll): All Temples / Arupadai Veedu (6) / Divya Desams (108) / Navagraha (9) / Pancha Bhoota (5) / Jyotirlingas (12) / Shakti Peethams (21) / Sapta Puri (7) / Char Dham (4) / Pancharama (5) / Ashta Vinayak (8) / Sapta Vidanga (7), plus filter chips by state. Detail screen shows all group memberships (e.g. Thirunallar = Navagraha Sani + Sapta Vidanga)
 - 📍 "Open in Google Maps" button on every earthly temple (coordinates where known, otherwise temple+city search; opens Maps app, no API key, no permission)
 - 🛕 Temple cards with city, deity and opening hours
 - 📄 Detail screen: deity, darshan hours, main poojas/aartis, good-to-know notes
@@ -81,7 +81,7 @@ Every push runs [GitHub Actions](.github/workflows/build-apk.yml): unit tests + 
 app/src/main/java/com/aravind/aalayam/
 ├── MainActivity.java   # UI built in code: list, search, state chips, detail screen
 ├── Temple.java         # Plain data model (name, city, state, deity, hours, poojas, note)
-├── TempleData.java     # Curated dataset + 108 Divya Desams merge (269 temples in v1.2)
+├── TempleData.java     # Curated dataset + 108 Divya Desams merge + temple groups (294 temples in v1.3)
 └── SearchLogic.java    # Pure search/filter logic (unit-tested)
 app/src/test/java/com/aravind/aalayam/
 └── SearchLogicTest.java
