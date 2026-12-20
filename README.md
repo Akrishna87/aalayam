@@ -1,0 +1,108 @@
+# 🛕 Aalayam
+
+**Hindu temples of India — darshan & pooja timings, offline.**
+
+Aalayam is a small native Android app to browse famous Hindu temples across India and see their approximate opening / darshan hours and main pooja / aarti times. Built for Aravind, by Chitti (the app factory 🏭).
+
+> **Honest scope (v1):** Aalayam does **not** literally contain every temple in India — that is hundreds of thousands of temples. v1 ships a curated list of **58 major/famous temples** across Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala, Maharashtra, Gujarat, Uttar Pradesh, Uttarakhand, Odisha, West Bengal, Assam, Jammu & Kashmir, Rajasthan, Madhya Pradesh, Delhi, Himachal Pradesh and Punjab. More temples can be added easily (see *Adding a temple*).
+
+> ⚠️ **Timings disclaimer:** All timings are approximate, based on commonly published darshan hours. Temple timings change on festivals, eclipses, special pooja days and seasons. **Please verify before visiting** — ideally on the temple's official site / trust office.
+
+## Features
+
+- 🔍 Search by temple name, city, state or deity (e.g. `Murugan`, `Chennai`, `Shiva`)
+- 🏷️ Filter chips by state
+- 🛕 Temple cards with city, deity and opening hours
+- 📄 Detail screen: deity, darshan hours, main poojas/aartis, good-to-know notes
+- 📴 Fully offline, no account, no ads, **no Android permissions**
+- 🪶 Tiny dependency-free APK (plain Java, UI built in code)
+
+## Screenshots
+
+<!-- TODO: add screenshots after first device install -->
+| Temple list | Temple detail |
+|---|---|
+| _screenshot placeholder_ | _screenshot placeholder_ |
+
+## Requirements
+
+- Android **8.0 (API 26)** or newer
+- Target SDK 34 (Android 14)
+
+## Install (debug APK)
+
+1. Download `aalayam-debug.apk` (from GitHub Actions artifacts or a release).
+2. Copy it to your Android phone's Downloads folder and open it from the Files app.
+3. Allow **"Install unknown apps"** for Files if prompted.
+4. If Play Protect warns, choose **Install anyway** (this is a debug-signed personal build, not a Play Store release).
+
+## Build from source
+
+No Gradle. The build is a plain shell pipeline (`aapt2` → `javac` → `d8` → `zipalign` → `apksigner`), which keeps it fast and dependency-free.
+
+Prerequisites: JDK 17 and Android SDK with `platforms/android-34` + `build-tools/34.0.0`.
+
+```bash
+export JAVA_HOME=/path/to/jdk17
+export ANDROID_HOME=/path/to/android-sdk
+./build.sh
+# Output: build/aalayam-debug.apk
+```
+
+On the factory machine the defaults already point at `~/workspace/android-toolchain/`, so just `./build.sh` works there.
+
+### Run the unit tests
+
+Pure search/filter logic is unit-tested with plain `javac`/`java` (no emulator needed):
+
+```bash
+javac -d /tmp/aalayam-test \
+  app/src/main/java/com/aravind/aalayam/Temple.java \
+  app/src/main/java/com/aravind/aalayam/TempleData.java \
+  app/src/main/java/com/aravind/aalayam/SearchLogic.java \
+  app/src/test/java/com/aravind/aalayam/SearchLogicTest.java
+java -cp /tmp/aalayam-test com.aravind.aalayam.SearchLogicTest
+```
+
+### CI
+
+Every push runs [GitHub Actions](.github/workflows/build-apk.yml): unit tests + APK build, with the APK uploaded as a workflow artifact.
+
+## Architecture
+
+```
+app/src/main/java/com/aravind/aalayam/
+├── MainActivity.java   # UI built in code: list, search, state chips, detail screen
+├── Temple.java         # Plain data model (name, city, state, deity, hours, poojas, note)
+├── TempleData.java     # The curated temple dataset (58 temples in v1)
+└── SearchLogic.java    # Pure search/filter logic (unit-tested)
+app/src/test/java/com/aravind/aalayam/
+└── SearchLogicTest.java
+build.sh                # Gradle-free build pipeline
+docs/
+├── DATA_SOURCES.md     # Where timings come from and how to verify them
+└── ROADMAP.md          # Planned improvements
+```
+
+Design choices: plain Java, zero dependencies, no permissions, offline-first. That keeps the APK tiny and the build reproducible anywhere with just a JDK + SDK.
+
+## Adding a temple
+
+Add one line in `TempleData.java`:
+
+```java
+l.add(new Temple("Temple Name","City","State","Deity",
+    "Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 9:00 PM",
+    "Main poojas / aartis",
+    "Good-to-know note"));
+```
+
+Rules: use approximate (`~`) timings unless verified from the temple's official source, note seasonal closures, and never invent precise pooja times. See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
+
+## Roadmap
+
+See [docs/ROADMAP.md](docs/ROADMAP.md). Headlines: more temples (district-wise Tamil Nadu first), favourites, festival calendar notes, maps/directions links, and eventually a verified live data source.
+
+## License
+
+Personal project. Temple names and timings are factual public information.
