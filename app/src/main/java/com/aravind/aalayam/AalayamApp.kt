@@ -1,8 +1,19 @@
 package com.aravind.aalayam
 
+import android.Manifest
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.location.Geocoder
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
 import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -277,16 +288,20 @@ private data class TempleUi(
     val isFav: Boolean,
     val status: OpenNow.Status,
     val firstTag: String,
-    val avatarColor: Color
+    val avatarColor: Color,
+    val distanceKm: Double? = null
 )
 
-private fun Temple.toUi(favs: Set<String>, statusMap: Map<String, OpenNow.Status>): TempleUi {
+private fun Temple.toUi(
+    favs: Set<String>, statusMap: Map<String, OpenNow.Status>, distanceKm: Double? = null
+): TempleUi {
     val k = UserData.key(this)
     return TempleUi(
         temple = this, key = k, isFav = favs.contains(k),
         status = statusMap[k] ?: OpenNow.Status.UNKNOWN,
         firstTag = if (tags.isEmpty()) "" else tags.substringBefore("  -  "),
-        avatarColor = AvatarPalette[Math.floorMod(name.hashCode(), AvatarPalette.size)]
+        avatarColor = AvatarPalette[Math.floorMod(name.hashCode(), AvatarPalette.size)],
+        distanceKm = distanceKm
     )
 }
 
@@ -319,8 +334,8 @@ fun setAalayamContent(activity: ComponentActivity) {
 }
 
 private enum class Tab(val label: String, val icon: String) {
-    HOME("Home", "⌂"), GROUPS("Groups", "❖"), FAVOURITES("Favourites", "★"),
-    RECENT("Recent", "◷"), SETTINGS("Settings", "⚙")
+    HOME("Home", "⌂"), NEARBY("Near me", "◎"), GROUPS("Groups", "❖"),
+    FAVOURITES("Favourites", "★"), RECENT("Recent", "◷"), SETTINGS("Settings", "⚙")
 }
 
 @Composable
@@ -429,7 +444,12 @@ private fun AalayamApp(appearance: AppearanceState, onAppearance: (AppearanceSta
                     collection = collection,
                     onCollection = { collection = it },
                     sortByState = sortByState, onToggleSort = { sortByState = !sortByState },
-                    favs = favs, onToggleFav = onToggleFav, onOpen = onOpen
+                    favs = favs, onToggleFav = onToggleFav, onOpen = onOpen,
+                    onNearMe = { tab = Tab.NEARBY }
+                )
+                Tab.NEARBY -> NearbyScreen(
+                    all = all, favs = favs, statusMap = statusMap,
+                    onToggleFav = onToggleFav, onOpen = onOpen
                 )
                 Tab.GROUPS -> GroupsScreen(collections, groupCounts) { col ->
                     collection = col; selectedState = "All"; tab = Tab.HOME
@@ -554,7 +574,8 @@ private fun HomeScreen(
     selectedState: String, onState: (String) -> Unit,
     collection: String, onCollection: (String) -> Unit,
     sortByState: Boolean, onToggleSort: () -> Unit,
-    favs: Set<String>, onToggleFav: (Temple) -> Unit, onOpen: (Temple) -> Unit
+    favs: Set<String>, onToggleFav: (Temple) -> Unit, onOpen: (Temple) -> Unit,
+    onNearMe: () -> Unit
 ) {
     // Filtering runs only when its inputs change; typing state lives above but
     // remember() keys keep the 294-temple filter out of unrelated recompositions.
@@ -589,6 +610,30 @@ private fun HomeScreen(
                     HeroStat("${all.size}", "temples")
                     HeroStat("$openCount", "open now")
                     HeroStat("${groupCounts.size - 1}", "collections")
+                }
+                Spacer(Modifier.height(12.dp))
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = Color.White.copy(alpha = 0.18f),
+                    modifier = Modifier.fillMaxWidth().clickable { onNearMe() }
+                ) {
+                    Row(
+                        Modifier.padding(horizontal = 16.dp, vertical = 13.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("📍", fontSize = 18.sp)
+                        Spacer(Modifier.width(10.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("Temples near me",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = Color.White)
+                            Text("Nearest temples from your current location",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = Color(0xFFF3D9BE))
+                        }
+                        Text("→", color = Color.White, fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold)
+                    }
                 }
             }
         }
@@ -734,6 +779,335 @@ private fun SimpleListScreen(
     }
 }
 
+// ---------- Near me (v2.4): location permission only when tapped ----------
+// Location is read on the phone to sort temples by approximate distance.
+// It is never stored, never shared, and the rest of the app works fully
+// without the permission.
+private fun hasLocationPermission(context: Context): Boolean =
+    context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
+        PackageManager.PERMISSION_GRANTED ||
+    context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) ==
+        PackageManager.PERMISSION_GRANTED
+
+@Composable
+private fun NearbyScreen(
+    all: List<Temple>, favs: Set<String>, statusMap: Map<String, OpenNow.Status>,
+    onToggleFav: (Temple) -> Unit, onOpen: (Temple) -> Unit
+) {
+    val context = LocalContext.current
+    var granted by remember { mutableStateOf(hasLocationPermission(context)) }
+    var deniedOnce by remember { mutableStateOf(false) }
+    var loading by remember { mutableStateOf(false) }
+    var location by remember { mutableStateOf<Location?>(null) }
+    var cityName by remember { mutableStateOf("") }
+    var error by remember { mutableStateOf<String?>(null) }
+    var locationOff by remember { mutableStateOf(false) }
+    var radius by remember { mutableStateOf(50) }
+    var refreshTick by remember { mutableStateOf(0) }
+    val listenerRef = remember { mutableStateOf<LocationListener?>(null) }
+
+    fun stopUpdates() {
+        val lm = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
+        listenerRef.value?.let { lm?.removeUpdates(it) }
+        listenerRef.value = null
+    }
+    DisposableEffect(Unit) { onDispose { stopUpdates() } }
+
+    fun fetchLocation() {
+        if (!hasLocationPermission(context)) { granted = false; return }
+        val lm = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
+        if (lm == null) { error = "Location is not available on this phone."; return }
+        val providers = listOf(
+            LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER,
+            LocationManager.PASSIVE_PROVIDER
+        ).filter { try { lm.isProviderEnabled(it) } catch (e: Exception) { false } }
+        if (providers.isEmpty()) {
+            locationOff = true; loading = false
+            error = "Location (GPS) is turned off on this phone."
+            return
+        }
+        locationOff = false; error = null
+        // Instant answer from the last known fix, then a fresh update.
+        var best: Location? = null
+        for (p in providers) {
+            try {
+                val l = lm.getLastKnownLocation(p)
+                if (l != null && (best == null || l.time > best.time)) best = l
+            } catch (e: SecurityException) { granted = false; return }
+        }
+        if (best != null) location = best
+        loading = best == null
+        stopUpdates()
+        val listener = object : LocationListener {
+            override fun onLocationChanged(l: Location) {
+                location = l; loading = false; error = null; stopUpdates()
+            }
+            @Deprecated("Deprecated in Java")
+            override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+            override fun onProviderEnabled(provider: String) {}
+            override fun onProviderDisabled(provider: String) {}
+        }
+        listenerRef.value = listener
+        try {
+            for (p in providers) {
+                if (p != LocationManager.PASSIVE_PROVIDER) {
+                    lm.requestLocationUpdates(p, 0L, 0f, listener, Looper.getMainLooper())
+                }
+            }
+        } catch (e: SecurityException) { granted = false; loading = false; return }
+        // Don't spin forever indoors: after 20s keep the last known fix
+        // if we have one, else explain.
+        Handler(Looper.getMainLooper()).postDelayed({
+            if (listenerRef.value === listener) {
+                stopUpdates(); loading = false
+                if (location == null) {
+                    error = "Couldn't get your location yet. Try again outdoors " +
+                        "or near a window — GPS can be slow inside buildings."
+                }
+            }
+        }, 20_000)
+    }
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { result ->
+        if (result.values.any { it }) {
+            granted = true; deniedOnce = false; refreshTick++
+        } else {
+            granted = false; deniedOnce = true
+        }
+    }
+
+    // Fetch only after permission is granted (never on app launch), and
+    // again when the user taps Refresh.
+    LaunchedEffect(granted, refreshTick) { if (granted) fetchLocation() }
+
+    // City name: offline nearest-temple-town fallback first, then Android's
+    // Geocoder refines it when it has an answer (it may need network).
+    LaunchedEffect(location) {
+        val loc = location ?: return@LaunchedEffect
+        cityName = Nearby.nearestCityName(loc.latitude, loc.longitude)
+        try {
+            val geocoder = Geocoder(context, Locale.getDefault())
+            if (Build.VERSION.SDK_INT >= 33) {
+                geocoder.getFromLocation(loc.latitude, loc.longitude, 1) { addresses ->
+                    val name = addresses.firstOrNull()?.let {
+                        it.locality ?: it.subAdminArea ?: it.adminArea
+                    }
+                    if (!name.isNullOrBlank()) cityName = name
+                }
+            } else {
+                Thread {
+                    try {
+                        @Suppress("DEPRECATION")
+                        val addresses = geocoder.getFromLocation(
+                            loc.latitude, loc.longitude, 1)
+                        val name = addresses?.firstOrNull()?.let {
+                            it.locality ?: it.subAdminArea ?: it.adminArea
+                        }
+                        if (!name.isNullOrBlank()) cityName = name
+                    } catch (e: Exception) { /* keep offline fallback */ }
+                }.start()
+            }
+        } catch (e: Exception) { /* keep offline fallback */ }
+    }
+
+    val rows = remember(all, location, radius, favs, statusMap) {
+        val loc = location ?: return@remember emptyList<TempleUi>()
+        Nearby.sortedByDistance(all, loc.latitude, loc.longitude, radius)
+            .map { it.temple.toUi(favs, statusMap, it.km) }
+    }
+    val nearestOverall = remember(all, location) {
+        val loc = location ?: return@remember null
+        Nearby.sortedByDistance(all, loc.latitude, loc.longitude, 0).firstOrNull()
+    }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 28.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        item(key = "header", contentType = "header") {
+            Column {
+                Text("📍  Near me", style = MaterialTheme.typography.headlineLarge)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    if (location != null && cityName.isNotEmpty())
+                        "Temples near $cityName, nearest first"
+                    else "Temples near your current location, nearest first",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+
+        if (!granted) {
+            item(key = "permission", contentType = "card") {
+                DetailCard("📍", "See temples near you") {
+                    BodyText(
+                        "Allow location and Aalayam will show the nearest " +
+                            "temples from where you are — handy in a new city."
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        "Your location is used only on this phone to sort " +
+                            "temples by distance. It is never stored and never " +
+                            "shared. Everything else in the app works without it.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(16.dp))
+                    Button(
+                        onClick = {
+                            permissionLauncher.launch(arrayOf(
+                                Manifest.permission.ACCESS_FINE_LOCATION,
+                                Manifest.permission.ACCESS_COARSE_LOCATION
+                            ))
+                        },
+                        modifier = Modifier.fillMaxWidth().height(54.dp),
+                        shape = RoundedCornerShape(18.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary)
+                    ) {
+                        Text("📍"); Spacer(Modifier.width(8.dp)); Text("Allow location")
+                    }
+                    if (deniedOnce) {
+                        Spacer(Modifier.height(10.dp))
+                        Text(
+                            "No problem — the app works fully without location. " +
+                                "If you change your mind, allow it in app settings:",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        OutlinedButton(
+                            onClick = {
+                                try {
+                                    context.startActivity(Intent(
+                                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                        Uri.parse("package:" + context.packageName)))
+                                } catch (e: Exception) {
+                                    Toast.makeText(context,
+                                        "Open Settings → Apps → Aalayam → Permissions",
+                                        Toast.LENGTH_LONG).show()
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth().height(54.dp),
+                            shape = RoundedCornerShape(18.dp)
+                        ) { Text("Open app settings") }
+                    }
+                }
+            }
+        } else {
+            item(key = "status", contentType = "card") {
+                DetailCard("◎", if (cityName.isNotEmpty()) "Near $cityName" else "Your location") {
+                    when {
+                        loading -> Row(verticalAlignment = Alignment.CenterVertically) {
+                            CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 3.dp)
+                            Spacer(Modifier.width(12.dp))
+                            Text("Finding your location…",
+                                style = MaterialTheme.typography.bodyLarge)
+                        }
+                        location != null -> {
+                            val loc = location!!
+                            Text(
+                                "Showing temples nearest to you" +
+                                    if (loc.hasAccuracy())
+                                        "  •  location accuracy ~${loc.accuracy.toInt()} m"
+                                    else "",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        error != null -> Text(error!!,
+                            style = MaterialTheme.typography.bodyLarge)
+                        else -> Text("Tap Refresh to find your location.",
+                            style = MaterialTheme.typography.bodyLarge)
+                    }
+                    if (error != null && location != null) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(error!!, style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Spacer(Modifier.height(14.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Button(
+                            onClick = { refreshTick++ },
+                            modifier = Modifier.weight(1f).height(50.dp),
+                            shape = RoundedCornerShape(16.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.primary)
+                        ) {
+                            Text("↻"); Spacer(Modifier.width(6.dp)); Text("Refresh location")
+                        }
+                        if (locationOff) {
+                            OutlinedButton(
+                                onClick = {
+                                    try {
+                                        context.startActivity(
+                                            Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+                                    } catch (e: Exception) {
+                                        Toast.makeText(context,
+                                            "Open Settings → Location and turn it on",
+                                            Toast.LENGTH_LONG).show()
+                                    }
+                                },
+                                modifier = Modifier.weight(1f).height(50.dp),
+                                shape = RoundedCornerShape(16.dp)
+                            ) { Text("Turn on GPS") }
+                        }
+                    }
+                }
+            }
+
+            if (location != null) {
+                item(key = "radius", contentType = "chips") {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            items(Nearby.RADII_KM.toList(), key = { it },
+                                contentType = { "radius-chip" }) { r ->
+                                FilterChip(
+                                    selected = radius == r,
+                                    onClick = { radius = r },
+                                    label = { Text(if (r == 0) "All, sorted" else "Within $r km") }
+                                )
+                            }
+                        }
+                        Text(
+                            when {
+                                rows.isNotEmpty() ->
+                                    "${rows.size} temple${if (rows.size == 1) "" else "s"}" +
+                                        if (radius > 0) " within $radius km" else ", nearest first"
+                                radius > 0 && nearestOverall != null ->
+                                    "No temples within $radius km. Nearest is " +
+                                        "${nearestOverall.temple.name} " +
+                                        "(${Nearby.formatDistance(nearestOverall.km)}) — " +
+                                        "try a bigger radius."
+                                else -> "No temples found."
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+                items(rows, key = { it.key }, contentType = { "temple" }) { ui ->
+                    TempleCard(ui, onToggleFav, onOpen)
+                }
+                item(key = "note", contentType = "note") {
+                    Text(
+                        "Distances are approximate (temple town/city centre, " +
+                            "straight line) — use the Maps button on a temple " +
+                            "for exact directions. Your location is never " +
+                            "stored or shared.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+    }
+}
+
 // ---------- Groups ----------
 @Composable
 private fun GroupsScreen(
@@ -825,6 +1199,17 @@ private fun TempleCard(ui: TempleUi, onToggleFav: (Temple) -> Unit, onOpen: (Tem
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     StatusPill(ui.status)
+                    if (ui.distanceKm != null) {
+                        Surface(shape = RoundedCornerShape(50),
+                            color = MaterialTheme.colorScheme.primaryContainer) {
+                            Text("📍 ${Nearby.formatDistance(ui.distanceKm)}",
+                                Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
                     if (ui.firstTag.isNotEmpty()) {
                         Surface(shape = RoundedCornerShape(50),
                             color = MaterialTheme.colorScheme.tertiaryContainer) {
@@ -1162,7 +1547,10 @@ private fun SettingsScreen(
                 Text(
                     "Darshan and pooja timings are approximate and change on " +
                         "festivals — verify before visiting. The app works fully " +
-                        "offline and asks for no permissions.",
+                        "offline. The only permission it asks for is location, " +
+                        "only when you open Near me, to sort temples by " +
+                        "distance on this phone — your location is never " +
+                        "stored and never shared.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
