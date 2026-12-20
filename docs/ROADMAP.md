@@ -26,4 +26,4 @@
 ## Later / ideas
 - Verified live timings from official sources where available
 - Pilgrimage trip planner (temples by route, e.g. Char Dham, Sapta Puri)
-- Nearby temples (would need location permission — only if Aravind asks)
+- [x] Nearby temples (v2.4, Aravind asked): Near me tab, location permission on tap only, approximate city-centre distances, radius filters
