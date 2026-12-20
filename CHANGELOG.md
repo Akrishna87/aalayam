@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.1 — 2026-12-20
+- Bottom navigation fix (Aravind's screenshot: six tabs cramped, "Favourites" wrapped to two lines): short labels (Home / Near / Groups / Saved / Recent / Settings — screen titles keep full names), equal-weight cells, compact indicator pill, single-line 11sp labels that never wrap on narrow screens or large font scales
+- Temple card truncation fix: status / distance / group pills now wrap to the next line (FlowRow) instead of squeezing the 📍 distance pill off the card edge; city • state and deity lines wrap to two lines instead of truncating ("Ta…")
+- Version 2.4.1 (versionCode 12), same package/signing key, installs over 2.4
+
 ## 2.4 — 2026-12-20
 - Nearby temples (Aravind: "get the location app access and show the near temple from the current user or current city temples"): new **Near me** tab + Home hero shortcut — temples sorted nearest-first from your current location with approximate distance pills (📍 ~3.2 km), open-now status, and radius filter chips (10 / 25 / 50 / 100 km / All sorted)
 - "Temples near <city>": city name from Android Geocoder when available, with an offline nearest-temple-town fallback so it still works without network
