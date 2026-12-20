@@ -11,7 +11,7 @@ Aalayam is a small native Android app to browse famous Hindu temples across Indi
 ## Features
 
 - 📍 Near me (v2.4): nearest temples from your current location, sorted by approximate distance with radius filters (10/25/50/100 km) and "Temples near <city>"; location permission is asked only when you open Near me, used only on the phone, never stored or shared — the app works fully without it
-- ✨ Modern UI (v2.1): Kotlin + Jetpack Compose + Material 3 — gradient hero header, Material search bar, filter chips, elevated cards with initial avatars, bottom navigation (Home / Near me / Groups / Favourites / Recent / Settings), dark mode following system
+- ✨ Modern UI (v2.1): Kotlin + Jetpack Compose + Material 3 — gradient hero header, Material search bar, filter chips, elevated cards with initial avatars, bottom navigation (Home / Near / Groups / Saved / Recent / Settings), dark mode following system
 - ⚙️ Settings (v2.3, themes + version + backup): app version, temple/favourite counts, and favourites import/export — save favourites + recently viewed to a JSON file (or share it via WhatsApp/Drive) and import it on a new phone with Merge or Replace; no permission needed
 - ⭐ Favourites (star, saved on phone), 🕘 recently viewed, ↗ share temple, ⇅ sort by name/state
 - 🟢 "Open now?" pill (approx, from phone time; seasonal/celestial show "Hours vary")
