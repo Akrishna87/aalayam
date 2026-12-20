@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.4 — 2026-12-20
+- Nearby temples (Aravind: "get the location app access and show the near temple from the current user or current city temples"): new **Near me** tab + Home hero shortcut — temples sorted nearest-first from your current location with approximate distance pills (📍 ~3.2 km), open-now status, and radius filter chips (10 / 25 / 50 / 100 km / All sorted)
+- "Temples near <city>": city name from Android Geocoder when available, with an offline nearest-temple-town fallback so it still works without network
+- Location permission (coarse + fine) is the app's first user-facing permission: requested only when you open Near me and tap Allow location, never on launch; graceful denial (app works fully without it, with a shortcut to app settings); GPS-off and slow-fix states explained with retry
+- Coordinates: curated approximate town/city centres for every temple city (100% coverage of the 292 earthly temples, unit-tested; celestial Divya Desams excluded), temple's own coordinates where known (Arupadai Veedu); distances are straight-line approximations — Maps button still gives exact directions
+- Privacy: location is used only on the phone to sort by distance, never stored and never shared (stated in Near me and Settings → About)
+- Pure logic in Nearby.java (haversine, sorting, radius filter, nearest-city, distance formatting) with NearbyTest; build.sh now runs all unit tests so CI runs them without a workflow change
+- Version 2.4 (versionCode 11), same package/signing key, installs over 2.3
+
 ## 2.3 — 2026-12-20
 - Themes & colour customisation (Settings → Appearance), modelled on Aravind's Sievr app: 12 app-colour skins (Aalayam maroon default, Temple Gold, Peacock, Lotus, Sunset, Forest, Ruby, Lagoon, Sandalwood, Slate, Ocean, Royal Indigo) — one accent recolours headers, buttons, chips and cards app-wide, instantly, with live preview
 - Background tint None / Light / Strong; theme mode Follow phone / Light / Dark / Pure black; text size (Small–Extra large, multiplies phone font scale) and font choices (Aalayam, System, Serif, Condensed, Monospace, Handwritten) — all persisted on phone
