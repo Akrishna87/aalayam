@@ -4,7 +4,7 @@ public class SearchLogicTest{
  static void check(boolean c,String m){ if(!c) throw new AssertionError(m); System.out.println("PASS "+m); }
  public static void main(String[] a){
   List<Temple> all=TempleData.all();
-  check(all.size()>=40,"at least 40 temples: "+all.size());
+  check(all.size()>=120,"at least 120 temples: "+all.size());
   check(SearchLogic.filter(all,"murugan","All").size()>=2,"search murugan");
   check(SearchLogic.filter(all,"chennai","All").size()>=1,"search chennai");
   check(SearchLogic.filter(all,"","Tamil Nadu").size()>=10,"filter Tamil Nadu");
