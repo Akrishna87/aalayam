@@ -1,5 +1,8 @@
 # Roadmap
 
+## v2.4
+- Nearby temples: Near me tab + Home shortcut, location permission only on tap, approximate distances + radius filters, "Temples near <city>" with offline fallback
+
 ## v2.0
 - UI rebuilt in Kotlin + Jetpack Compose + Material 3; all v1.4 features and data preserved, same signing key
 
