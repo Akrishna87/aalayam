@@ -6,7 +6,10 @@ import android.net.Uri
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.FileProvider
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -39,8 +42,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.io.File
+import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Date
 import java.util.LinkedHashSet
+import java.util.Locale
 
 // ---------- Premium palette: deep maroon, warm ivory, restrained saffron/gold ----------
 private val MaroonDeep = Color(0xFF3E0A13)
@@ -166,7 +173,8 @@ fun setAalayamContent(activity: ComponentActivity) {
 }
 
 private enum class Tab(val label: String, val icon: String) {
-    HOME("Home", "⌂"), GROUPS("Groups", "❖"), FAVOURITES("Favourites", "★"), RECENT("Recent", "◷")
+    HOME("Home", "⌂"), GROUPS("Groups", "❖"), FAVOURITES("Favourites", "★"),
+    RECENT("Recent", "◷"), SETTINGS("Settings", "⚙")
 }
 
 @Composable
@@ -221,6 +229,9 @@ fun AalayamApp() {
     fun openDetail(t: Temple) {
         recents = UserData.addRecent(recents, t); save()
         detail = t
+    }
+    fun applyImport(newFavs: LinkedHashSet<String>, newRecents: List<String>) {
+        favs = newFavs; recents = newRecents; save()
     }
     // Stable lambdas so list items don't recompose on unrelated state changes.
     val onToggleFav = remember { { t: Temple -> toggleFav(t) } }
@@ -294,6 +305,10 @@ fun AalayamApp() {
                     emptyText = "Nothing viewed yet — open a temple and it will appear here.",
                     favs = favs, statusMap = statusMap,
                     onToggleFav = onToggleFav, onOpen = onOpen
+                )
+                Tab.SETTINGS -> SettingsScreen(
+                    all = all, favs = favs, recents = recents,
+                    onApplyImport = { f, r -> applyImport(f, r) }
                 )
             }
         }
@@ -856,6 +871,201 @@ private fun DetailScreen(ui: TempleUi, onBack: () -> Unit, onToggleFav: (Temple)
                         color = if (ui.isFav) Gold else LocalContentColor.current)
                     Spacer(Modifier.width(6.dp)); Text(if (ui.isFav) "Saved" else "Save")
                 }
+            }
+        }
+    }
+}
+
+// ---------- Settings: about + favourites backup (v2.2) ----------
+@Composable
+private fun SettingsScreen(
+    all: List<Temple>, favs: LinkedHashSet<String>, recents: List<String>,
+    onApplyImport: (LinkedHashSet<String>, List<String>) -> Unit
+) {
+    val context = LocalContext.current
+    val versionName = remember {
+        try {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "?"
+        } catch (e: Exception) { "?" }
+    }
+    var pendingBackup by remember { mutableStateOf<UserData.Backup?>(null) }
+
+    fun backupJson(): String {
+        val iso = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX", Locale.US).format(Date())
+        return UserData.exportJson(favs, recents, versionName, iso)
+    }
+    fun toast(msg: String) = Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+
+    // Export: user picks where the file goes (Storage Access Framework,
+    // no permission needed). Suggested name carries the date.
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri != null) {
+            try {
+                context.contentResolver.openOutputStream(uri)?.use {
+                    it.write(backupJson().toByteArray(Charsets.UTF_8))
+                } ?: throw IllegalStateException("Could not open file")
+                toast("Backup saved: ${favs.size} favourites, ${recents.size} recent ✓")
+            } catch (e: Exception) {
+                toast("Could not save backup: ${e.message}")
+            }
+        }
+    }
+    // Import: pick the backup file, parse it, then ask Merge or Replace.
+    val importLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            try {
+                val text = context.contentResolver.openInputStream(uri)?.use {
+                    it.readBytes().toString(Charsets.UTF_8)
+                } ?: throw IllegalStateException("Could not open file")
+                pendingBackup = UserData.parseBackup(text)
+            } catch (e: IllegalArgumentException) {
+                toast("That file is not an Aalayam backup 🙏")
+            } catch (e: Exception) {
+                toast("Could not read that file: ${e.message}")
+            }
+        }
+    }
+    fun shareBackup() {
+        try {
+            val dir = File(context.cacheDir, "backups").apply { mkdirs() }
+            val date = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+            val file = File(dir, "aalayam-favourites-$date.json")
+            file.writeText(backupJson(), Charsets.UTF_8)
+            val uri = FileProvider.getUriForFile(
+                context, context.packageName + ".fileprovider", file)
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = "application/json"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                putExtra(Intent.EXTRA_SUBJECT, "Aalayam favourites backup")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            context.startActivity(Intent.createChooser(intent, "Share Aalayam backup"))
+        } catch (e: Exception) {
+            toast("Could not share backup: ${e.message}")
+        }
+    }
+    fun doImport(backup: UserData.Backup, replace: Boolean) {
+        val result = UserData.applyImport(all, backup, favs, recents, replace)
+        onApplyImport(result.favourites, result.recents)
+        pendingBackup = null
+        val skipped = result.favSkipped + result.recentSkipped
+        toast(
+            "Import done: ${result.favAdded} new favourites added" +
+                (if (result.favAlready > 0) ", ${result.favAlready} already there" else "") +
+                (if (skipped > 0) ", $skipped not in this app version (skipped)" else "") +
+                " ✓"
+        )
+    }
+
+    pendingBackup?.let { backup ->
+        AlertDialog(
+            onDismissRequest = { pendingBackup = null },
+            title = { Text("Import backup?") },
+            text = {
+                Text(
+                    "This file has ${backup.favourites.size} favourites and " +
+                        "${backup.recents.size} recently viewed" +
+                        (if (backup.exportedAt.isNotEmpty())
+                            "\nExported: ${backup.exportedAt.take(10)}" else "") +
+                        (if (backup.appVersion.isNotEmpty())
+                            " (Aalayam ${backup.appVersion})" else "") +
+                        "\n\nMerge keeps your current favourites and adds these. " +
+                        "Replace removes your current favourites first."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { doImport(backup, replace = false) }) { Text("Merge") }
+            },
+            dismissButton = {
+                Row {
+                    TextButton(onClick = { doImport(backup, replace = true) }) { Text("Replace") }
+                    TextButton(onClick = { pendingBackup = null }) { Text("Cancel") }
+                }
+            }
+        )
+    }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 28.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        item(key = "hero", contentType = "hero") {
+            HeroHeader("Settings", "Aalayam  •  Version $versionName")
+        }
+        item(key = "about", contentType = "card") {
+            DetailCard("🛕", "About Aalayam") {
+                BodyText("Version $versionName")
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    "${all.size} temples  •  ${favs.size} favourites  •  " +
+                        "${recents.size} recently viewed",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    "Darshan and pooja timings are approximate and change on " +
+                        "festivals — verify before visiting. The app works fully " +
+                        "offline and asks for no permissions.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+        item(key = "backup", contentType = "card") {
+            DetailCard("⭐", "Favourites backup") {
+                Text(
+                    "Save your favourites (and recently viewed) to a small file, " +
+                        "then import it on a new phone. Nothing leaves your phone " +
+                        "unless you share the file yourself.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(16.dp))
+                Button(
+                    onClick = {
+                        val date = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+                        exportLauncher.launch("aalayam-favourites-$date.json")
+                    },
+                    modifier = Modifier.fillMaxWidth().height(54.dp),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Maroon)
+                ) {
+                    Text("⬇"); Spacer(Modifier.width(8.dp)); Text("Export favourites to file")
+                }
+                Spacer(Modifier.height(10.dp))
+                OutlinedButton(
+                    onClick = { shareBackup() },
+                    modifier = Modifier.fillMaxWidth().height(54.dp),
+                    shape = RoundedCornerShape(18.dp)
+                ) {
+                    Text("↗"); Spacer(Modifier.width(8.dp)); Text("Share backup (WhatsApp, Drive…)")
+                }
+                Spacer(Modifier.height(10.dp))
+                OutlinedButton(
+                    onClick = { importLauncher.launch(arrayOf("*/*")) },
+                    modifier = Modifier.fillMaxWidth().height(54.dp),
+                    shape = RoundedCornerShape(18.dp)
+                ) {
+                    Text("⬆"); Spacer(Modifier.width(8.dp)); Text("Import favourites from file")
+                }
+            }
+        }
+        item(key = "transfer", contentType = "card") {
+            DetailCard("📱", "Moving to a new phone?") {
+                BodyText(
+                    "1. On the old phone: Settings → Export favourites to file " +
+                        "(or Share backup to yourself).\n" +
+                        "2. Install Aalayam on the new phone and copy the file over.\n" +
+                        "3. On the new phone: Settings → Import favourites from " +
+                        "file → choose Merge.\n\n" +
+                        "Your starred temples will be back exactly as they were."
+                )
             }
         }
     }
