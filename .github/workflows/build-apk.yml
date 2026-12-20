@@ -1,0 +1,42 @@
+name: Aalayam APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Unit tests (search/filter logic)
+        run: |
+          mkdir -p /tmp/aalayam-test
+          javac -d /tmp/aalayam-test \
+            app/src/main/java/com/aravind/aalayam/Temple.java \
+            app/src/main/java/com/aravind/aalayam/TempleData.java \
+            app/src/main/java/com/aravind/aalayam/SearchLogic.java \
+            app/src/test/java/com/aravind/aalayam/SearchLogicTest.java
+          java -cp /tmp/aalayam-test com.aravind.aalayam.SearchLogicTest
+
+      - name: Build debug APK
+        run: |
+          # ubuntu-latest ships the Android SDK; ANDROID_HOME is preset.
+          # Ensure the platform/build-tools versions build.sh expects.
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-34" "build-tools;34.0.0" >/dev/null || true
+          ./build.sh
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aalayam-apk
+          path: build/aalayam-debug.apk
