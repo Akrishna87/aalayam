@@ -7,15 +7,17 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,51 +26,91 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import java.util.Calendar
 import java.util.LinkedHashSet
 
-// ---------- Brand theme: deep maroon + saffron + gold on warm cream ----------
+// ---------- Premium palette: deep maroon, warm ivory, restrained saffron/gold ----------
+private val MaroonDeep = Color(0xFF3E0A13)
 private val Maroon = Color(0xFF5C141C)
-private val Saffron = Color(0xFFE87722)
-private val Gold = Color(0xFFC9942C)
-private val Cream = Color(0xFFFFF8EB)
+private val MaroonSoft = Color(0xFF7A2430)
+private val Saffron = Color(0xFFD96C1E)
+private val SaffronSoft = Color(0xFFF0A04B)
+private val Gold = Color(0xFFB8862B)
+private val Ivory = Color(0xFFFBF6EC)
+private val Ink = Color(0xFF2B1A12)
 
 private val LightColors = lightColorScheme(
-    primary = Maroon, onPrimary = Color.White,
+    primary = Maroon, onPrimary = Color(0xFFFFF3E0),
+    primaryContainer = Color(0xFFF6DFC8), onPrimaryContainer = MaroonDeep,
     secondary = Saffron, onSecondary = Color.White,
-    tertiary = Gold,
-    background = Cream, onBackground = Color(0xFF332018),
-    surface = Color.White, onSurface = Color(0xFF332018),
-    surfaceVariant = Color(0xFFFFE8CC), onSurfaceVariant = Color(0xFF6B4A35),
-    outline = Color(0xFFD8BFA8)
+    secondaryContainer = Color(0xFFFFE9D2), onSecondaryContainer = Color(0xFF6B3205),
+    tertiary = Gold, onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFF3E5C3), onTertiaryContainer = Color(0xFF4D3605),
+    background = Ivory, onBackground = Ink,
+    surface = Color(0xFFFFFDF8), onSurface = Ink,
+    surfaceVariant = Color(0xFFF3E7D3), onSurfaceVariant = Color(0xFF6E5138),
+    surfaceContainerLowest = Color.White,
+    surfaceContainerLow = Color(0xFFFFFBF2),
+    surfaceContainer = Color(0xFFF8EFE0),
+    surfaceContainerHigh = Color(0xFFF2E4CC),
+    outline = Color(0xFFCDB493), outlineVariant = Color(0xFFE7D8BE),
+    error = Color(0xFFA62B25), onError = Color.White
 )
+
+// Dark theme designed on its own terms: deep plum-brown, warm cream text,
+// saffron/gold accents — not an inversion of the light palette.
 private val DarkColors = darkColorScheme(
     primary = Color(0xFFFFB59A), onPrimary = Color(0xFF4A0E14),
-    secondary = Color(0xFFFFB26B), onSecondary = Color(0xFF4A2400),
-    tertiary = Color(0xFFE8C47A),
-    background = Color(0xFF1A1114), onBackground = Color(0xFFF5E8DC),
-    surface = Color(0xFF2A1E22), onSurface = Color(0xFFF5E8DC),
-    surfaceVariant = Color(0xFF40302C), onSurfaceVariant = Color(0xFFD8BFA8),
-    outline = Color(0xFF5A443C)
+    primaryContainer = Color(0xFF5C1F28), onPrimaryContainer = Color(0xFFFFD9C4),
+    secondary = Color(0xFFF0A04B), onSecondary = Color(0xFF3D1E00),
+    secondaryContainer = Color(0xFF54300F), onSecondaryContainer = Color(0xFFFFDFB8),
+    tertiary = Color(0xFFE3BE78), onTertiary = Color(0xFF3A2A05),
+    tertiaryContainer = Color(0xFF4A3A14), onTertiaryContainer = Color(0xFFF3E0B0),
+    background = Color(0xFF140D0F), onBackground = Color(0xFFF3E7DA),
+    surface = Color(0xFF211619), onSurface = Color(0xFFF3E7DA),
+    surfaceVariant = Color(0xFF2E2126), onSurfaceVariant = Color(0xFFD3BBA6),
+    surfaceContainerLowest = Color(0xFF100A0C),
+    surfaceContainerLow = Color(0xFF1C1215),
+    surfaceContainer = Color(0xFF24181C),
+    surfaceContainerHigh = Color(0xFF2E2126),
+    outline = Color(0xFF7A5F52), outlineVariant = Color(0xFF453239),
+    error = Color(0xFFFFB4A8), onError = Color(0xFF5F1410)
 )
 
-private val AvatarColors = listOf(
-    Color(0xFFE87722), Color(0xFFA02832), Color(0xFFC9942C), Color(0xFF2E7D5A),
-    Color(0xFF465AA0), Color(0xFF823C8C), Color(0xFFBE501E)
+private val AalayamTypography = Typography(
+    displayLarge = TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 40.sp, lineHeight = 44.sp, letterSpacing = (-0.5).sp),
+    displayMedium = TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 34.sp, lineHeight = 38.sp, letterSpacing = (-0.4).sp),
+    headlineLarge = TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 30.sp, lineHeight = 35.sp, letterSpacing = (-0.3).sp),
+    headlineMedium = TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 25.sp, lineHeight = 30.sp),
+    headlineSmall = TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold, fontSize = 21.sp, lineHeight = 26.sp),
+    titleLarge = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 19.sp, lineHeight = 24.sp),
+    titleMedium = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 21.sp, letterSpacing = 0.1.sp),
+    titleSmall = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 18.sp, letterSpacing = 0.2.sp),
+    bodyLarge = TextStyle(fontSize = 16.sp, lineHeight = 24.sp),
+    bodyMedium = TextStyle(fontSize = 14.sp, lineHeight = 20.sp),
+    bodySmall = TextStyle(fontSize = 12.5.sp, lineHeight = 17.sp),
+    labelLarge = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 17.sp, letterSpacing = 0.4.sp),
+    labelMedium = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 11.5.sp, lineHeight = 15.sp, letterSpacing = 0.6.sp),
+    labelSmall = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 10.5.sp, lineHeight = 14.sp, letterSpacing = 0.7.sp)
 )
 
-private fun statusNow(t: Temple): OpenNow.Status {
-    val c = Calendar.getInstance()
-    val mins = c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE)
-    val dow = ((c.get(Calendar.DAY_OF_WEEK) + 5) % 7) + 1 // Mon=1..Sun=7
-    return OpenNow.status(t.hours, mins, dow)
-}
+private val AvatarPalette = listOf(
+    Color(0xFF8C2B34), Color(0xFFC75B1B), Color(0xFF9A7422), Color(0xFF2F6B4F),
+    Color(0xFF3E5C8A), Color(0xFF6E3E7E), Color(0xFFA03C19), Color(0xFF5C6B2F)
+)
 
 private val GroupIcons: Map<String, String> = mapOf(
     SearchLogic.ALL to "🛕", SearchLogic.ARUPADAI to "🦚", SearchLogic.DIVYA to "🪷",
@@ -79,23 +121,73 @@ private val GroupIcons: Map<String, String> = mapOf(
     SearchLogic.SAPTA_VIDANGA to "💃"
 )
 
+private val GroupGradients: List<List<Color>> = listOf(
+    listOf(Color(0xFF5C141C), Color(0xFF9A3B2E)),
+    listOf(Color(0xFF14524A), Color(0xFF2E8B74)),
+    listOf(Color(0xFF6B2140), Color(0xFFB04A6E)),
+    listOf(Color(0xFF2B2A5E), Color(0xFF5A4E9E)),
+    listOf(Color(0xFF7A3B12), Color(0xFFC97B2D)),
+    listOf(Color(0xFF33475B), Color(0xFF5B7E99)),
+    listOf(Color(0xFF7A1F2B), Color(0xFFC2543A)),
+    listOf(Color(0xFF3E4A1F), Color(0xFF71863A))
+)
+
+/** Immutable row model: cards receive stable values, no work in composition. */
+@Immutable
+private data class TempleUi(
+    val temple: Temple,
+    val key: String,
+    val isFav: Boolean,
+    val status: OpenNow.Status,
+    val firstTag: String,
+    val avatarColor: Color
+)
+
+private fun Temple.toUi(favs: Set<String>, statusMap: Map<String, OpenNow.Status>): TempleUi {
+    val k = UserData.key(this)
+    return TempleUi(
+        temple = this, key = k, isFav = favs.contains(k),
+        status = statusMap[k] ?: OpenNow.Status.UNKNOWN,
+        firstTag = if (tags.isEmpty()) "" else tags.substringBefore("  -  "),
+        avatarColor = AvatarPalette[Math.floorMod(name.hashCode(), AvatarPalette.size)]
+    )
+}
+
 /** Entry point called from MainActivity (Java) — keeps the launcher class stable. */
 fun setAalayamContent(activity: ComponentActivity) {
     activity.setContent {
-        MaterialTheme(colorScheme = if (isSystemInDarkTheme()) DarkColors else LightColors) {
+        MaterialTheme(
+            colorScheme = if (isSystemInDarkTheme()) DarkColors else LightColors,
+            typography = AalayamTypography
+        ) {
             AalayamApp()
         }
     }
 }
 
-private enum class Tab(val label: String) { HOME("Home"), GROUPS("Groups"), FAVOURITES("Favourites"), RECENT("Recent") }
+private enum class Tab(val label: String, val icon: String) {
+    HOME("Home", "⌂"), GROUPS("Groups", "❖"), FAVOURITES("Favourites", "★"), RECENT("Recent", "◷")
+}
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AalayamApp() {
     val context = LocalContext.current
     val all = remember { TempleData.all() }
     val prefs = remember { context.getSharedPreferences("aalayam", Context.MODE_PRIVATE) }
+
+    // Precompute once: open-now status for every temple, state list, group counts.
+    val statusMap = remember(all) {
+        val c = Calendar.getInstance()
+        val mins = c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE)
+        val dow = ((c.get(Calendar.DAY_OF_WEEK) + 5) % 7) + 1 // Mon=1..Sun=7
+        all.associate { UserData.key(it) to OpenNow.status(it.hours, mins, dow) }
+    }
+    val openCount = remember(statusMap) { statusMap.values.count { it == OpenNow.Status.OPEN } }
+    val states = remember(all) { SearchLogic.states(all) }
+    val collections = remember { SearchLogic.collections() }
+    val groupCounts = remember(all, collections) {
+        collections.associateWith { SearchLogic.filter(all, "", "All", it).size }
+    }
 
     var tab by remember { mutableStateOf(Tab.HOME) }
     var detail by remember { mutableStateOf<Temple?>(null) }
@@ -122,7 +214,7 @@ fun AalayamApp() {
         favs = copy; save()
         Toast.makeText(
             context,
-            if (now) "Added to favourites ⭐" else "Removed from favourites",
+            if (now) "Added to favourites ★" else "Removed from favourites",
             Toast.LENGTH_SHORT
         ).show()
     }
@@ -130,75 +222,162 @@ fun AalayamApp() {
         recents = UserData.addRecent(recents, t); save()
         detail = t
     }
+    // Stable lambdas so list items don't recompose on unrelated state changes.
+    val onToggleFav = remember { { t: Temple -> toggleFav(t) } }
+    val onOpen = remember { { t: Temple -> openDetail(t) } }
 
     BackHandler(enabled = detail != null) { detail = null }
     BackHandler(enabled = detail == null && tab != Tab.HOME) { tab = Tab.HOME }
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
-            NavigationBar {
-                NavigationBarItem(
-                    selected = tab == Tab.HOME && detail == null,
-                    onClick = { tab = Tab.HOME; detail = null },
-                    icon = { Text("🏠") },
-                    label = { Text("Home") }
-                )
-                NavigationBarItem(
-                    selected = tab == Tab.GROUPS && detail == null,
-                    onClick = { tab = Tab.GROUPS; detail = null },
-                    icon = { Text("🏷️") },
-                    label = { Text("Groups") }
-                )
-                NavigationBarItem(
-                    selected = tab == Tab.FAVOURITES && detail == null,
-                    onClick = { tab = Tab.FAVOURITES; detail = null },
-                    icon = { Text("⭐") },
-                    label = { Text("Favourites") }
-                )
-                NavigationBarItem(
-                    selected = tab == Tab.RECENT && detail == null,
-                    onClick = { tab = Tab.RECENT; detail = null },
-                    icon = { Text("🕘") },
-                    label = { Text("Recent") }
-                )
+            NavigationBar(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                tonalElevation = 0.dp
+            ) {
+                Tab.values().forEach { tb ->
+                    NavigationBarItem(
+                        selected = tab == tb && detail == null,
+                        onClick = { tab = tb; detail = null },
+                        icon = {
+                            Text(tb.icon, fontSize = 20.sp,
+                                color = if (tab == tb && detail == null)
+                                    MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.onSurfaceVariant)
+                        },
+                        label = { Text(tb.label) },
+                        colors = NavigationBarItemDefaults.colors(
+                            indicatorColor = MaterialTheme.colorScheme.primaryContainer
+                        )
+                    )
+                }
             }
         }
     ) { padding ->
-        Box(Modifier.padding(padding).fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        Box(Modifier.padding(padding).fillMaxSize()) {
             val current = detail
             if (current != null) {
                 DetailScreen(
-                    t = current,
-                    isFav = favs.contains(UserData.key(current)),
+                    ui = remember(current, favs) { current.toUi(favs, statusMap) },
                     onBack = { detail = null },
-                    onToggleFav = { toggleFav(current) }
+                    onToggleFav = onToggleFav
                 )
             } else when (tab) {
                 Tab.HOME -> HomeScreen(
-                    all = all, query = query, onQuery = { query = it },
+                    all = all, statusMap = statusMap, openCount = openCount,
+                    states = states, groupCounts = groupCounts,
+                    query = query, onQuery = { query = it },
                     selectedState = selectedState, onState = { selectedState = it },
-                    collection = collection, onClearCollection = { collection = SearchLogic.ALL },
+                    collection = collection,
+                    onCollection = { collection = it },
                     sortByState = sortByState, onToggleSort = { sortByState = !sortByState },
-                    favs = favs, onToggleFav = ::toggleFav, onOpen = ::openDetail
+                    favs = favs, onToggleFav = onToggleFav, onOpen = onOpen
                 )
-                Tab.GROUPS -> GroupsScreen(all) { col ->
+                Tab.GROUPS -> GroupsScreen(collections, groupCounts) { col ->
                     collection = col; selectedState = "All"; tab = Tab.HOME
                 }
                 Tab.FAVOURITES -> SimpleListScreen(
-                    title = "⭐ Favourites",
+                    title = "Favourites", icon = "★",
                     subtitle = "Temples you starred, saved on this phone",
-                    temples = UserData.sorted(UserData.resolve(all, favs), UserData.Sort.NAME),
+                    temples = remember(all, favs) {
+                        UserData.sorted(UserData.resolve(all, favs), UserData.Sort.NAME)
+                    },
                     emptyText = "No favourites yet — tap ☆ on any temple.",
-                    favs = favs, onToggleFav = ::toggleFav, onOpen = ::openDetail
+                    favs = favs, statusMap = statusMap,
+                    onToggleFav = onToggleFav, onOpen = onOpen
                 )
                 Tab.RECENT -> SimpleListScreen(
-                    title = "🕘 Recently viewed",
+                    title = "Recently viewed", icon = "◷",
                     subtitle = "Last temples you opened",
-                    temples = UserData.resolve(all, recents),
+                    temples = remember(all, recents) { UserData.resolve(all, recents) },
                     emptyText = "Nothing viewed yet — open a temple and it will appear here.",
-                    favs = favs, onToggleFav = ::toggleFav, onOpen = ::openDetail
+                    favs = favs, statusMap = statusMap,
+                    onToggleFav = onToggleFav, onOpen = onOpen
                 )
             }
+        }
+    }
+}
+
+// ---------- Decorative temple touches (cheap Canvas, drawn once per hero) ----------
+@Composable
+private fun GopuramSilhouette(modifier: Modifier = Modifier, color: Color) {
+    Canvas(modifier.semantics { contentDescription = "" }) {
+        val w = size.width; val h = size.height
+        // Stepped gopuram tower, right-aligned, with kalasam finial.
+        val tiers = 6
+        val tierH = h * 0.82f / tiers
+        for (i in 0 until tiers) {
+            val frac = 1f - i * 0.13f
+            val tw = w * 0.72f * frac
+            val x = w - tw
+            val y = h - (i + 1) * tierH
+            drawRect(color, topLeft = Offset(x, y), size = androidx.compose.ui.geometry.Size(tw, tierH * 0.92f))
+        }
+        val cx = w - w * 0.72f * (1f - (tiers - 1) * 0.13f) / 2f
+        val topY = h - tiers * tierH
+        val finial = Path().apply {
+            moveTo(cx, topY - h * 0.16f)
+            lineTo(cx - w * 0.035f, topY)
+            lineTo(cx + w * 0.035f, topY)
+            close()
+        }
+        drawPath(finial, color)
+        drawCircle(color, radius = w * 0.018f, center = Offset(cx, topY - h * 0.17f))
+        // Kolam dots along the base.
+        var dx = w * 0.04f
+        while (dx < w * 0.30f) {
+            drawCircle(color, radius = 2.2f, center = Offset(dx, h * 0.94f))
+            dx += w * 0.055f
+        }
+    }
+}
+
+@Composable
+private fun HeroHeader(
+    title: String, subtitle: String, modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit = {}
+) {
+    Surface(
+        shape = RoundedCornerShape(30.dp),
+        shadowElevation = 8.dp,
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Box(
+            Modifier.background(
+                Brush.linearGradient(
+                    listOf(MaroonDeep, Maroon, Color(0xFF8A3324), Color(0xFFB85A1E))
+                )
+            )
+        ) {
+            GopuramSilhouette(
+                Modifier.align(Alignment.BottomEnd).width(150.dp).height(150.dp),
+                color = Color.White.copy(alpha = 0.14f)
+            )
+            Column(Modifier.padding(horizontal = 24.dp, vertical = 24.dp)) {
+                Text(title, style = MaterialTheme.typography.displayMedium, color = Color(0xFFFFF3E0))
+                Spacer(Modifier.height(4.dp))
+                Text(subtitle, style = MaterialTheme.typography.bodyLarge, color = Color(0xFFF3D9BE))
+                content()
+            }
+        }
+    }
+}
+
+@Composable
+private fun SectionHeader(title: String, trailing: String = "") {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier.width(4.dp).height(20.dp).clip(RoundedCornerShape(2.dp))
+                .background(MaterialTheme.colorScheme.secondary)
+        )
+        Spacer(Modifier.width(10.dp))
+        Text(title, style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f))
+        if (trailing.isNotEmpty()) {
+            Text(trailing, style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -207,45 +386,51 @@ fun AalayamApp() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun HomeScreen(
-    all: List<Temple>, query: String, onQuery: (String) -> Unit,
+    all: List<Temple>, statusMap: Map<String, OpenNow.Status>, openCount: Int,
+    states: List<String>, groupCounts: Map<String, Int>,
+    query: String, onQuery: (String) -> Unit,
     selectedState: String, onState: (String) -> Unit,
-    collection: String, onClearCollection: () -> Unit,
+    collection: String, onCollection: (String) -> Unit,
     sortByState: Boolean, onToggleSort: () -> Unit,
     favs: Set<String>, onToggleFav: (Temple) -> Unit, onOpen: (Temple) -> Unit
 ) {
-    val shown = remember(query, selectedState, collection, sortByState) {
-        UserData.sorted(
-            SearchLogic.filter(all, query, selectedState, collection),
-            if (sortByState) UserData.Sort.STATE else UserData.Sort.NAME
-        )
+    // Filtering runs only when its inputs change; typing state lives above but
+    // remember() keys keep the 294-temple filter out of unrelated recompositions.
+    val shown by remember(all, query, selectedState, collection, sortByState, favs, statusMap) {
+        derivedStateOf {
+            UserData.sorted(
+                SearchLogic.filter(all, query, selectedState, collection),
+                if (sortByState) UserData.Sort.STATE else UserData.Sort.NAME
+            ).map { it.toUi(favs, statusMap) }
+        }
     }
+    val greeting = remember {
+        when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {
+            in 4..11 -> "Vanakkam, good morning"
+            in 12..16 -> "Vanakkam, good afternoon"
+            else -> "Vanakkam, good evening"
+        }
+    }
+    val featured = remember {
+        listOf(SearchLogic.ARUPADAI, SearchLogic.DIVYA, SearchLogic.NAVAGRAHA, SearchLogic.JYOTIRLINGA)
+    }
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 28.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        item {
-            Surface(
-                shape = RoundedCornerShape(28.dp),
-                shadowElevation = 6.dp,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    Modifier
-                        .background(Brush.linearGradient(listOf(Maroon, Color(0xFFA03C19), Saffron)))
-                        .padding(22.dp)
-                ) {
-                    Text("🛕 Aalayam", style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.Bold, color = Color.White)
-                    Text("Hindu temples of India — darshan & pooja timings",
-                        style = MaterialTheme.typography.bodyLarge, color = Color(0xFFFFEBD2))
-                    Spacer(Modifier.height(6.dp))
-                    Text("${all.size} temples • 108 Divya Desams • Arupadai Veedu • Navagraha • Offline",
-                        style = MaterialTheme.typography.bodySmall, color = Color(0xFFFFDCB4))
+        item(key = "hero", contentType = "hero") {
+            HeroHeader("Aalayam", "$greeting 🙏") {
+                Spacer(Modifier.height(14.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    HeroStat("${all.size}", "temples")
+                    HeroStat("$openCount", "open now")
+                    HeroStat("${groupCounts.size - 1}", "collections")
                 }
             }
         }
-        item {
+        item(key = "search", contentType = "search") {
             SearchBar(
                 query = query,
                 onQueryChange = onQuery,
@@ -253,30 +438,61 @@ private fun HomeScreen(
                 active = false,
                 onActiveChange = {},
                 placeholder = { Text("Search temple, city, deity, group…") },
-                leadingIcon = { Text("🔍") },
+                leadingIcon = { Text("⌕", fontSize = 20.sp) },
                 trailingIcon = {
-                    AnimatedVisibility(query.isNotEmpty(), enter = fadeIn(), exit = fadeOut()) {
-                        IconButton(onClick = { onQuery("") }) {
-                            Text("✕")
-                        }
+                    if (query.isNotEmpty()) {
+                        IconButton(onClick = { onQuery("") }) { Text("✕") }
                     }
                 },
+                colors = SearchBarDefaults.colors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+                ),
                 modifier = Modifier.fillMaxWidth()
             ) {}
         }
+        item(key = "featured", contentType = "featured") {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                SectionHeader("Sacred collections")
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    items(featured, key = { it }, contentType = { "featured-card" }) { col ->
+                        val idx = Math.floorMod(col.hashCode(), GroupGradients.size)
+                        Surface(
+                            shape = RoundedCornerShape(20.dp),
+                            shadowElevation = 4.dp,
+                            modifier = Modifier.width(168.dp).clickable { onCollection(col) }
+                        ) {
+                            Column(
+                                Modifier
+                                    .background(Brush.linearGradient(GroupGradients[idx]))
+                                    .padding(16.dp)
+                            ) {
+                                Text(GroupIcons[col] ?: "🛕", fontSize = 26.sp)
+                                Spacer(Modifier.height(8.dp))
+                                Text(col, style = MaterialTheme.typography.titleSmall,
+                                    color = Color.White, maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis)
+                                Text("${groupCounts[col] ?: 0} temples",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = Color.White.copy(alpha = 0.82f))
+                            }
+                        }
+                    }
+                }
+            }
+        }
         if (collection != SearchLogic.ALL) {
-            item {
+            item(key = "collection-chip", contentType = "chip") {
                 InputChip(
                     selected = true,
-                    onClick = onClearCollection,
-                    label = { Text("🏷️ $collection") },
+                    onClick = { onCollection(SearchLogic.ALL) },
+                    label = { Text("❖ $collection") },
                     trailingIcon = { Text("✕") }
                 )
             }
         }
-        item {
+        item(key = "states", contentType = "states") {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(SearchLogic.states(all)) { st ->
+                items(states, key = { it }, contentType = { "state-chip" }) { st ->
                     FilterChip(
                         selected = st == selectedState,
                         onClick = { onState(st) },
@@ -285,92 +501,121 @@ private fun HomeScreen(
                 }
             }
         }
-        item {
+        item(key = "count", contentType = "count") {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    if (shown.isEmpty()) "No temples match. Try another search."
-                    else "${shown.size} temple${if (shown.size == 1) "" else "s"}",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.weight(1f)
-                )
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        if (shown.isEmpty()) "No temples match"
+                        else "${shown.size} temple${if (shown.size == 1) "" else "s"}",
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                    Text(
+                        if (shown.isEmpty()) "Try another search or state."
+                        else "Tap a temple for darshan & pooja details",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
                 AssistChip(
                     onClick = onToggleSort,
-                    label = { Text("Sort: ${if (sortByState) "State" else "Name A–Z"}") },
+                    label = { Text("⇅ ${if (sortByState) "State" else "Name A–Z"}") }
                 )
             }
         }
-        items(shown, key = { UserData.key(it) }) { t ->
-            TempleCard(t, favs.contains(UserData.key(t)), { onToggleFav(t) }, { onOpen(t) })
+        items(shown, key = { it.key }, contentType = { "temple" }) { ui ->
+            TempleCard(ui, onToggleFav, onOpen)
+        }
+    }
+}
+
+@Composable
+private fun HeroStat(value: String, label: String) {
+    Surface(shape = RoundedCornerShape(14.dp), color = Color.White.copy(alpha = 0.16f)) {
+        Column(Modifier.padding(horizontal = 14.dp, vertical = 9.dp)) {
+            Text(value, style = MaterialTheme.typography.titleLarge, color = Color.White)
+            Text(label, style = MaterialTheme.typography.labelSmall,
+                color = Color(0xFFF3D9BE))
         }
     }
 }
 
 @Composable
 private fun SimpleListScreen(
-    title: String, subtitle: String, temples: List<Temple>, emptyText: String,
-    favs: Set<String>, onToggleFav: (Temple) -> Unit, onOpen: (Temple) -> Unit
+    title: String, icon: String, subtitle: String, temples: List<Temple>, emptyText: String,
+    favs: Set<String>, statusMap: Map<String, OpenNow.Status>,
+    onToggleFav: (Temple) -> Unit, onOpen: (Temple) -> Unit
 ) {
+    val rows = remember(temples, favs, statusMap) { temples.map { it.toUi(favs, statusMap) } }
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 28.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        item {
+        item(key = "header", contentType = "header") {
             Column {
-                Text(title, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                Text("$icon  $title", style = MaterialTheme.typography.headlineLarge)
+                Spacer(Modifier.height(4.dp))
                 Text(subtitle, style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(4.dp))
-                Text(if (temples.isEmpty()) emptyText else "${temples.size} temple${if (temples.size == 1) "" else "s"}",
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    if (rows.isEmpty()) emptyText
+                    else "${rows.size} temple${if (rows.size == 1) "" else "s"}",
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
-        items(temples, key = { UserData.key(it) }) { t ->
-            TempleCard(t, favs.contains(UserData.key(t)), { onToggleFav(t) }, { onOpen(t) })
+        items(rows, key = { it.key }, contentType = { "temple" }) { ui ->
+            TempleCard(ui, onToggleFav, onOpen)
         }
     }
 }
 
 // ---------- Groups ----------
 @Composable
-private fun GroupsScreen(all: List<Temple>, onPick: (String) -> Unit) {
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        item {
-            Column {
-                Text("🏷️ Temple groups", style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold)
-                Text("Sacred collections — tap one to explore",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+private fun GroupsScreen(
+    collections: List<String>, groupCounts: Map<String, Int>, onPick: (String) -> Unit
+) {
+    val groups = remember(collections) { collections.filter { it != SearchLogic.ALL } }
+    Column(Modifier.fillMaxSize()) {
+        Column(Modifier.padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 6.dp)) {
+            Text("Temple groups", style = MaterialTheme.typography.headlineLarge)
+            Spacer(Modifier.height(4.dp))
+            Text("Sacred collections — tap one to explore",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        items(SearchLogic.collections()) { col ->
-            val n = remember(col) { SearchLogic.filter(all, "", "All", col).size }
-            ElevatedCard(onClick = { onPick(col) }, shape = RoundedCornerShape(20.dp),
-                modifier = Modifier.fillMaxWidth()) {
-                Row(
-                    Modifier.padding(18.dp),
-                    verticalAlignment = Alignment.CenterVertically
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(18.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            gridItems(groups, key = { it }, contentType = { "group" }) { col ->
+                val idx = Math.floorMod(col.hashCode(), GroupGradients.size)
+                Surface(
+                    shape = RoundedCornerShape(24.dp),
+                    shadowElevation = 5.dp,
+                    modifier = Modifier.fillMaxWidth().height(148.dp).clickable { onPick(col) }
                 ) {
-                    Box(
-                        Modifier.size(52.dp).clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surfaceVariant),
-                        contentAlignment = Alignment.Center
-                    ) { Text(GroupIcons[col] ?: "🛕", style = MaterialTheme.typography.headlineSmall) }
-                    Spacer(Modifier.width(14.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(col, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                        Text("$n temples", style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Box(Modifier.background(Brush.linearGradient(GroupGradients[idx]))) {
+                        GopuramSilhouette(
+                            Modifier.align(Alignment.BottomEnd).width(84.dp).height(84.dp),
+                            color = Color.White.copy(alpha = 0.16f)
+                        )
+                        Column(Modifier.padding(16.dp)) {
+                            Text(GroupIcons[col] ?: "🛕", fontSize = 30.sp)
+                            Spacer(Modifier.weight(1f))
+                            Text(col, style = MaterialTheme.typography.titleMedium,
+                                color = Color.White, maxLines = 2,
+                                overflow = TextOverflow.Ellipsis)
+                            Text("${groupCounts[col] ?: 0} temples",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = Color.White.copy(alpha = 0.85f))
+                        }
                     }
-                    Text("›", style = MaterialTheme.typography.headlineSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
@@ -379,131 +624,199 @@ private fun GroupsScreen(all: List<Temple>, onPick: (String) -> Unit) {
 
 // ---------- Temple card ----------
 @Composable
-private fun TempleCard(t: Temple, isFav: Boolean, onToggleFav: () -> Unit, onOpen: () -> Unit) {
-    ElevatedCard(
-        onClick = onOpen,
-        shape = RoundedCornerShape(22.dp),
-        modifier = Modifier.fillMaxWidth().animateContentSize()
+private fun TempleCard(ui: TempleUi, onToggleFav: (Temple) -> Unit, onOpen: (Temple) -> Unit) {
+    val t = ui.temple
+    Card(
+        onClick = { onOpen(t) },
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        modifier = Modifier.fillMaxWidth()
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(24.dp))
     ) {
-        Row(Modifier.padding(16.dp)) {
+        Row(Modifier.padding(start = 18.dp, top = 18.dp, bottom = 18.dp, end = 8.dp)) {
+            // Monogram medallion: cheap, image-free, stable colour per temple.
             Box(
-                Modifier.size(52.dp).clip(CircleShape)
-                    .background(AvatarColors[Math.abs(t.name.hashCode()) % AvatarColors.size]),
+                Modifier.size(56.dp).clip(CircleShape)
+                    .background(Brush.linearGradient(listOf(ui.avatarColor, ui.avatarColor.copy(alpha = 0.72f)))),
                 contentAlignment = Alignment.Center
             ) {
                 Text(t.name.take(1), color = Color.White,
                     style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             }
-            Spacer(Modifier.width(14.dp))
+            Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
                 Text(t.name, style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text("${t.city} • ${t.state}", style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.SemiBold)
+                    maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Spacer(Modifier.height(2.dp))
+                Text("${t.city}  •  ${t.state}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.secondary,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(t.deity, style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Spacer(Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    StatusPill(t)
-                    if (t.tags.isNotEmpty()) {
+                Spacer(Modifier.height(10.dp))
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    StatusPill(ui.status)
+                    if (ui.firstTag.isNotEmpty()) {
                         Surface(shape = RoundedCornerShape(50),
-                            color = MaterialTheme.colorScheme.surfaceVariant) {
-                            Text(t.tags.split("  -  ").first(),
+                            color = MaterialTheme.colorScheme.tertiaryContainer) {
+                            Text(ui.firstTag,
                                 Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = MaterialTheme.colorScheme.onTertiaryContainer,
                                 maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
-                Spacer(Modifier.height(6.dp))
-                Text("🕐 ${t.hours}", style = MaterialTheme.typography.bodySmall,
+                Spacer(Modifier.height(8.dp))
+                Text("◷  ${t.hours}", style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
-            IconButton(onClick = onToggleFav) {
-                Text(if (isFav) "★" else "☆",
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = if (isFav) Gold else MaterialTheme.colorScheme.onSurfaceVariant)
+            IconButton(onClick = { onToggleFav(t) }) {
+                Text(if (ui.isFav) "★" else "☆", fontSize = 24.sp,
+                    color = if (ui.isFav) Gold else MaterialTheme.colorScheme.outline)
             }
         }
     }
 }
 
 @Composable
-private fun StatusPill(t: Temple) {
-    val st = statusNow(t)
-    val bg = when (st) {
-        OpenNow.Status.OPEN -> Color(0xFF2E8B57)
-        OpenNow.Status.CLOSED -> Color(0xFFB23C32)
-        else -> Color(0xFF8C8278)
+private fun StatusPill(status: OpenNow.Status) {
+    val (bg, fg, dot) = when (status) {
+        OpenNow.Status.OPEN -> Triple(Color(0xFFDFF2E4), Color(0xFF14532D), Color(0xFF2E8B57))
+        OpenNow.Status.CLOSED -> Triple(Color(0xFFF9E2DE), Color(0xFF6E1710), Color(0xFFB23C32))
+        else -> Triple(Color(0xFFEDE6DA), Color(0xFF5A4A36), Color(0xFF8C8278))
     }
-    Surface(shape = RoundedCornerShape(50), color = bg) {
-        Text(OpenNow.label(st), Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
-            style = MaterialTheme.typography.labelSmall, color = Color.White,
-            fontWeight = FontWeight.SemiBold)
+    val dark = isSystemInDarkTheme()
+    Surface(shape = RoundedCornerShape(50), color = if (dark) bg.copy(alpha = 0.22f) else bg) {
+        Row(
+            Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(Modifier.size(7.dp).clip(CircleShape).background(dot))
+            Spacer(Modifier.width(6.dp))
+            Text(OpenNow.label(status),
+                style = MaterialTheme.typography.labelSmall,
+                color = if (dark) Color(0xFFF3E7DA) else fg,
+                fontWeight = FontWeight.SemiBold)
+        }
     }
 }
 
 // ---------- Detail ----------
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DetailScreen(t: Temple, isFav: Boolean, onBack: () -> Unit, onToggleFav: () -> Unit) {
+private fun DetailScreen(ui: TempleUi, onBack: () -> Unit, onToggleFav: (Temple) -> Unit) {
+    val t = ui.temple
     val context = LocalContext.current
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        item {
-            TextButton(onClick = onBack, contentPadding = PaddingValues(0.dp)) {
-                Text("←")
-                Spacer(Modifier.width(6.dp)); Text("Back")
-            }
-        }
-        item {
-            Surface(shape = RoundedCornerShape(28.dp), shadowElevation = 6.dp,
-                modifier = Modifier.fillMaxWidth()) {
-                Column(
-                    Modifier
-                        .background(Brush.linearGradient(listOf(Maroon, Color(0xFFA03C19), Saffron)))
-                        .padding(22.dp)
-                ) {
-                    Text("🛕", style = MaterialTheme.typography.displaySmall)
-                    Text(t.name, style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold, color = Color.White)
-                    Text("${t.city} • ${t.state}", style = MaterialTheme.typography.titleMedium,
-                        color = Color(0xFFFFEBD2), fontWeight = FontWeight.SemiBold)
-                    Spacer(Modifier.height(10.dp))
-                    StatusPill(t)
+    Column(Modifier.fillMaxSize()) {
+        LazyColumn(
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            item(key = "back", contentType = "back") {
+                TextButton(onClick = onBack, contentPadding = PaddingValues(horizontal = 4.dp)) {
+                    Text("←", fontSize = 18.sp)
+                    Spacer(Modifier.width(6.dp)); Text("Back")
                 }
             }
-        }
-        if (t.tags.isNotEmpty()) {
-            item {
-                DetailCard("GROUPS / COLLECTIONS") {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        t.tags.split("  -  ").forEach { tag ->
-                            Surface(shape = RoundedCornerShape(50),
-                                color = MaterialTheme.colorScheme.surfaceVariant) {
-                                Text("🏷️ $tag", Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    fontWeight = FontWeight.SemiBold)
+            item(key = "hero", contentType = "hero") {
+                Surface(shape = RoundedCornerShape(30.dp), shadowElevation = 8.dp,
+                    modifier = Modifier.fillMaxWidth()) {
+                    Box(
+                        Modifier.background(
+                            Brush.linearGradient(
+                                listOf(MaroonDeep, Maroon, Color(0xFF8A3324), Color(0xFFB85A1E))
+                            )
+                        )
+                    ) {
+                        GopuramSilhouette(
+                            Modifier.align(Alignment.BottomEnd).width(170.dp).height(170.dp),
+                            color = Color.White.copy(alpha = 0.15f)
+                        )
+                        Column(Modifier.padding(24.dp)) {
+                            Box(
+                                Modifier.size(68.dp).clip(CircleShape)
+                                    .background(Color.White.copy(alpha = 0.18f))
+                                    .border(1.dp, Color.White.copy(alpha = 0.45f), CircleShape),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(t.name.take(1), color = Color(0xFFFFF3E0),
+                                    style = MaterialTheme.typography.displaySmall,
+                                    fontWeight = FontWeight.Bold)
+                            }
+                            Spacer(Modifier.height(16.dp))
+                            Text(t.name, style = MaterialTheme.typography.headlineLarge,
+                                color = Color(0xFFFFF3E0))
+                            Spacer(Modifier.height(4.dp))
+                            Text("${t.city}  •  ${t.state}",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = Color(0xFFF3D9BE))
+                            Spacer(Modifier.height(14.dp))
+                            StatusPill(ui.status)
+                        }
+                    }
+                }
+            }
+            if (t.tags.isNotEmpty()) {
+                item(key = "groups", contentType = "card") {
+                    DetailCard("❖", "Groups / collections") {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            t.tags.split("  -  ").forEach { tag ->
+                                Surface(shape = RoundedCornerShape(50),
+                                    color = MaterialTheme.colorScheme.tertiaryContainer) {
+                                    Text(tag, Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = MaterialTheme.colorScheme.onTertiaryContainer)
+                                }
                             }
                         }
                     }
                 }
             }
+            item(key = "deity", contentType = "card") {
+                DetailCard("🪷", "Deity") { BodyText(t.deity) }
+            }
+            item(key = "hours", contentType = "card") {
+                DetailCard("◷", "Opening / darshan hours (approx)") { BodyText(t.hours) }
+            }
+            item(key = "poojas", contentType = "card") {
+                DetailCard("🪔", "Main poojas / aartis") { BodyText(t.poojas) }
+            }
+            item(key = "note", contentType = "card") {
+                DetailCard("ℹ", "Good to know") { BodyText(t.note) }
+            }
+            item(key = "warn", contentType = "warn") {
+                Surface(shape = RoundedCornerShape(18.dp),
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    modifier = Modifier.fillMaxWidth()) {
+                    Text("⚠️  Timings are approximate and change on festivals — verify before visiting.",
+                        Modifier.padding(16.dp), style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer)
+                }
+            }
         }
-        item { DetailCard("DEITY") { BodyText(t.deity) } }
-        item { DetailCard("🕐 OPENING / DARSHAN HOURS (approx)") { BodyText(t.hours) } }
-        item { DetailCard("🪔 MAIN POOJAS / AARTIS") { BodyText(t.poojas) } }
-        item { DetailCard("ℹ️ GOOD TO KNOW") { BodyText(t.note) } }
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+
+        // Sticky action bar: Maps / Share / Save always within thumb reach.
+        Surface(
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            shadowElevation = 10.dp
+        ) {
+            Row(
+                Modifier.fillMaxWidth()
+                    .padding(horizontal = 18.dp, vertical = 14.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
                 if (!t.isCelestial) {
                     Button(
                         onClick = {
@@ -513,11 +826,11 @@ private fun DetailScreen(t: Temple, isFav: Boolean, onBack: () -> Unit, onToggle
                                 Toast.makeText(context, "No maps app found", Toast.LENGTH_SHORT).show()
                             }
                         },
-                        modifier = Modifier.weight(1f).height(52.dp),
-                        shape = RoundedCornerShape(16.dp)
+                        modifier = Modifier.weight(1.2f).height(54.dp),
+                        shape = RoundedCornerShape(18.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Maroon)
                     ) {
-                        Text("📍")
-                        Spacer(Modifier.width(6.dp)); Text("Maps")
+                        Text("📍"); Spacer(Modifier.width(6.dp)); Text("Maps")
                     }
                 }
                 OutlinedButton(
@@ -529,42 +842,46 @@ private fun DetailScreen(t: Temple, isFav: Boolean, onBack: () -> Unit, onToggle
                         }
                         context.startActivity(Intent.createChooser(i, "Share temple"))
                     },
-                    modifier = Modifier.weight(1f).height(52.dp),
-                    shape = RoundedCornerShape(16.dp)
+                    modifier = Modifier.weight(1f).height(54.dp),
+                    shape = RoundedCornerShape(18.dp)
                 ) {
-                    Text("↗")
-                    Spacer(Modifier.width(6.dp)); Text("Share")
+                    Text("↗"); Spacer(Modifier.width(6.dp)); Text("Share")
                 }
                 OutlinedButton(
-                    onClick = onToggleFav,
-                    modifier = Modifier.weight(1f).height(52.dp),
-                    shape = RoundedCornerShape(16.dp)
+                    onClick = { onToggleFav(t) },
+                    modifier = Modifier.weight(1f).height(54.dp),
+                    shape = RoundedCornerShape(18.dp)
                 ) {
-                    Text(if (isFav) "★" else "☆",
-                        color = if (isFav) Gold else LocalContentColor.current)
-                    Spacer(Modifier.width(6.dp)); Text(if (isFav) "Saved" else "Save")
+                    Text(if (ui.isFav) "★" else "☆",
+                        color = if (ui.isFav) Gold else LocalContentColor.current)
+                    Spacer(Modifier.width(6.dp)); Text(if (ui.isFav) "Saved" else "Save")
                 }
-            }
-        }
-        item {
-            Surface(shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant, modifier = Modifier.fillMaxWidth()) {
-                Text("⚠️ Timings are approximate and change on festivals — verify before visiting.",
-                    Modifier.padding(14.dp), style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
 }
 
 @Composable
-private fun DetailCard(title: String, content: @Composable () -> Unit) {
-    ElevatedCard(shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(18.dp)) {
-            Text(title, style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(6.dp))
+private fun DetailCard(icon: String, title: String, content: @Composable () -> Unit) {
+    Card(
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        modifier = Modifier.fillMaxWidth()
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(24.dp))
+    ) {
+        Column(Modifier.padding(20.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(34.dp).clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.secondaryContainer),
+                    contentAlignment = Alignment.Center
+                ) { Text(icon, fontSize = 16.sp) }
+                Spacer(Modifier.width(10.dp))
+                Text(title.uppercase(), style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.secondary)
+            }
+            Spacer(Modifier.height(12.dp))
             content()
         }
     }
@@ -572,5 +889,6 @@ private fun DetailCard(title: String, content: @Composable () -> Unit) {
 
 @Composable
 private fun BodyText(s: String) {
-    Text(s, style = MaterialTheme.typography.bodyLarge)
+    Text(s, style = MaterialTheme.typography.bodyLarge,
+        color = MaterialTheme.colorScheme.onSurface)
 }
