@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2 — 2026-12-20
+- Settings tab (5th bottom-nav item): app name, version, temple/favourite/recent counts, about + timings note
+- Favourites import/export for moving to a new phone: export favourites + recently viewed to a JSON file (Storage Access Framework, no permission), share the backup via the share sheet (WhatsApp/Drive/…), import from file with Merge or Replace choice and a summary (added / already there / skipped unknown temples)
+- Backup format v1: temples identified by stable key (name|city|state, with name|city fallback on import), includes app version + export date; invalid files are rejected with a friendly message
+- Version bump to 2.2 (versionCode 9); same package and persistent debug signing key, installs over 2.1
+
 ## 2.1 — 2026-12-20
 - Design overhaul (Aravind: colours, layout/cards, speed all needed work): premium ivory/maroon palette with restrained saffron/gold, serif display typography, gopuram-silhouette + kolam-dot hero art (Canvas), properly designed dark theme
 - Layout: Home hero with greeting + temple/open-now/collection stats, featured sacred-collection shortcut cards, cleaner temple cards (monogram medallion, clear name > city > deity hierarchy, tidy status/tag pills), Groups as 2-column gradient cards, detail hero with large monogram and sticky Maps/Share/Save action bar
