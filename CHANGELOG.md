@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1 — 2026-12-20
+- Design overhaul (Aravind: colours, layout/cards, speed all needed work): premium ivory/maroon palette with restrained saffron/gold, serif display typography, gopuram-silhouette + kolam-dot hero art (Canvas), properly designed dark theme
+- Layout: Home hero with greeting + temple/open-now/collection stats, featured sacred-collection shortcut cards, cleaner temple cards (monogram medallion, clear name > city > deity hierarchy, tidy status/tag pills), Groups as 2-column gradient cards, detail hero with large monogram and sticky Maps/Share/Save action bar
+- Speed: open-now status, state list and group counts precomputed once; filtering keyed with derivedStateOf; immutable row models + stable lambdas; LazyColumn/Grid keys + contentType; removed list-item size animations; R8 minify + resource shrinking (release build, same debug signing key)
+- Version bump to 2.1 (versionCode 8); same package and persistent debug signing key, installs over 2.0
+
 ## 2.0 — 2026-12-20
 - UI rebuilt in Kotlin + Jetpack Compose + Material 3 (Aravind: v1.4 UI felt two decades old): Material search bar, filter chips, elevated cards, bottom navigation, gradient hero headers, animations, dark mode following system
 - All v1.4 features preserved: 294 temples, temple groups, favourites, recently viewed, share, sort, "open now?" indicator, Google Maps links, offline, no permissions
