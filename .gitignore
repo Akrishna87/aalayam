@@ -4,3 +4,4 @@ build/
 *.keystore
 .gradle/
 local.properties
+# signing/*.keystore binary is ignored; the .b64 copy IS committed on purpose (debug key)
