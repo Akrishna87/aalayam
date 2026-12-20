@@ -4,7 +4,7 @@
 
 Aalayam is a small native Android app to browse famous Hindu temples across India and see their approximate opening / darshan hours and main pooja / aarti times. Built for Aravind, by Chitti (the app factory 🏭).
 
-> **Honest scope (v1.2):** Aalayam does **not** literally contain every temple in India — that is hundreds of thousands of temples. v1.2 ships a curated list of **269 temples**, including all **108 Divya Desams** (106 earthly + Thirupparkadal & Thiruparamapadam, the 2 celestial) and the **Arupadai Veedu** (6 Murugan abodes), across across Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala, Maharashtra, Gujarat, Uttar Pradesh, Uttarakhand, Odisha, West Bengal, Assam, Jammu & Kashmir, Rajasthan, Madhya Pradesh, Delhi, Himachal Pradesh, Punjab, Goa, Chhattisgarh, Haryana, Bihar, Jharkhand and Tripura. More temples can be added easily (see *Adding a temple*).
+> **Honest scope (v1.2.1):** Aalayam does **not** literally contain every temple in India — that is hundreds of thousands of temples. v1.2.1 ships a curated list of **269 temples**, including all **108 Divya Desams** (106 earthly + Thirupparkadal & Thiruparamapadam, the 2 celestial) and the **Arupadai Veedu** (6 Murugan abodes), across across Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala, Maharashtra, Gujarat, Uttar Pradesh, Uttarakhand, Odisha, West Bengal, Assam, Jammu & Kashmir, Rajasthan, Madhya Pradesh, Delhi, Himachal Pradesh, Punjab, Goa, Chhattisgarh, Haryana, Bihar, Jharkhand and Tripura. More temples can be added easily (see *Adding a temple*).
 
 > ⚠️ **Timings disclaimer:** All timings are approximate, based on commonly published darshan hours. Temple timings change on festivals, eclipses, special pooja days and seasons. **Please verify before visiting** — ideally on the temple's official site / trust office.
 
@@ -36,6 +36,12 @@ Aalayam is a small native Android app to browse famous Hindu temples across Indi
 2. Copy it to your Android phone's Downloads folder and open it from the Files app.
 3. Allow **"Install unknown apps"** for Files if prompted.
 4. If Play Protect warns, choose **Install anyway** (this is a debug-signed personal build, not a Play Store release).
+
+> **Updating:** From v1.2.1 onwards every build (local and CI) is signed with the same persistent debug key, so new APKs install over the old version. If you installed a pre-1.2.1 build and the update fails with a signature mismatch, uninstall Aalayam once, install 1.2.1, and future updates will install over it.
+
+### Signing (debug key, intentionally public)
+
+`build.sh` signs with a persistent **debug** keystore kept in `signing/` and committed base64-encoded as `signing/aalayam-debug.keystore.b64` (decoded automatically if the binary is missing). This is deliberate: it guarantees local and GitHub Actions builds share one signature so sideloaded updates work. It is **not** a release key — never use it for the Play Store. A Play Store release needs a private release keystore kept out of the repo (e.g. a GitHub Actions secret).
 
 ## Build from source
 
