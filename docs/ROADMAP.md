@@ -1,6 +1,9 @@
 # Roadmap
 
-## v1.4 (local build, push pending approval)
+## v2.0
+- UI rebuilt in Kotlin + Jetpack Compose + Material 3; all v1.4 features and data preserved, same signing key
+
+## v1.4
 - Modern UI: gradient header, rounded cards + avatars, bottom navigation (Home/Groups/Favourites/Recent), dark mode
 - Favourites, recently viewed, share, sort, "open now?" indicator (approx)
 
