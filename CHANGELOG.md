@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 — 2026-12-20
+- Signing fix: persistent debug keystore in `signing/` (base64-committed) used by local + CI builds, so every APK has the same signature and updates install over the previous version. Previously the key was generated inside `build/` and changed whenever it was cleaned / on CI runners.
+- Note: builds before 1.2.1 may have a different signature — uninstall the old Aalayam once, install 1.2.1, and future updates will install over it.
+- Version bump to 1.2.1 (versionCode 4)
+
 ## 1.2 — 2026-12-20
 - All 108 Divya Desams added/tagged (Chola 40, Nadu 2, Thondai 22, Vada 11, Malai 13, Pandya 18, celestial 2); overlaps deduplicated, 269 temples total
 - Arupadai Veedu collection filter (6 Murugan abodes) + Divya Desams collection filter
