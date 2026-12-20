@@ -1,8 +1,21 @@
 package com.aravind.aalayam;
 import java.util.*;
 public class SearchLogic {
-    public static final String ALL="All Temples", ARUPADAI="Arupadai Veedu (6)", DIVYA="Divya Desams (108)";
-    public static List<String> collections(){ return Arrays.asList(ALL, ARUPADAI, DIVYA); }
+    public static final String ALL="All Temples", ARUPADAI="Arupadai Veedu (6)", DIVYA="Divya Desams (108)",
+        NAVAGRAHA="Navagraha (9)", PANCHA_BHOOTA="Pancha Bhoota (5)", JYOTIRLINGA="Jyotirlingas (12)",
+        SHAKTI="Shakti Peethams (21)", SAPTA_PURI="Sapta Puri (7)", CHAR_DHAM="Char Dham (4)",
+        PANCHARAMA="Pancharama (5)", ASHTA_VINAYAK="Ashta Vinayak (8)", SAPTA_VIDANGA="Sapta Vidanga (7)";
+    public static List<String> collections(){ return Arrays.asList(ALL, ARUPADAI, DIVYA, NAVAGRAHA,
+        PANCHA_BHOOTA, JYOTIRLINGA, SHAKTI, SAPTA_PURI, CHAR_DHAM, PANCHARAMA, ASHTA_VINAYAK, SAPTA_VIDANGA); }
+    /** Tag substring that identifies a collection chip. */
+    static String groupKey(String collection){
+        if(collection==null || ALL.equals(collection)) return null;
+        if(DIVYA.equals(collection)) return "Divya Desam";
+        if(JYOTIRLINGA.equals(collection)) return "Jyotirlinga";
+        if(SHAKTI.equals(collection)) return "Shakti Peetham";
+        if(PANCHARAMA.equals(collection)) return "Pancharama";
+        return collection.replaceAll(" \\(\\d+\\)$","");
+    }
     public static List<Temple> filter(List<Temple> all, String query, String state){
         return filter(all, query, state, ALL);
     }
@@ -10,8 +23,8 @@ public class SearchLogic {
         String q = query==null?"":query.trim().toLowerCase(Locale.ROOT);
         List<Temple> out=new ArrayList<>();
         for(Temple t: all){
-            if(ARUPADAI.equals(collection) && !t.isArupadai()) continue;
-            if(DIVYA.equals(collection) && !t.isDivyaDesam()) continue;
+            String gk=groupKey(collection);
+            if(gk!=null && !t.inGroup(gk)) continue;
             if(state!=null && !state.equals("All") && !t.state.equals(state)) continue;
             if(q.isEmpty() || t.name.toLowerCase(Locale.ROOT).contains(q)
                 || t.city.toLowerCase(Locale.ROOT).contains(q)
