@@ -33,6 +33,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -96,6 +100,132 @@ private val DarkColors = darkColorScheme(
     outline = Color(0xFF7A5F52), outlineVariant = Color(0xFF453239),
     error = Color(0xFFFFB4A8), onError = Color(0xFF5F1410)
 )
+
+
+// ---------- Appearance (v2.3): skins / tint / modes, modelled on Sievr ----------
+// Sievr offers 12 app-colour skins with a light/strong background tint,
+// light/dark/pure-black modes, font and text-size choices, all persisted.
+// Aalayam keeps its maroon as the default skin and adds a custom hue colour.
+@Immutable
+private data class AppearanceState(
+    val mode: String = Appearance.MODE_SYSTEM,
+    val skin: Long = 0L,
+    val tint: Int = 1,
+    val font: String = "aalayam",
+    val fontScale: Float = 1f
+)
+
+private fun loadAppearance(prefs: android.content.SharedPreferences) = AppearanceState(
+    mode = Appearance.validMode(prefs.getString(Appearance.KEY_MODE, Appearance.MODE_SYSTEM)),
+    skin = Appearance.validSkin(prefs.getLong(Appearance.KEY_SKIN, 0L)),
+    tint = Appearance.clampTint(prefs.getInt(Appearance.KEY_TINT, 1)),
+    font = Appearance.validFont(prefs.getString(Appearance.KEY_FONT, "aalayam")),
+    fontScale = Appearance.clampFontScale(prefs.getFloat(Appearance.KEY_FONT_SCALE, 1f))
+)
+
+private fun saveAppearance(prefs: android.content.SharedPreferences, a: AppearanceState) {
+    prefs.edit()
+        .putString(Appearance.KEY_MODE, a.mode)
+        .putLong(Appearance.KEY_SKIN, a.skin)
+        .putInt(Appearance.KEY_TINT, a.tint)
+        .putString(Appearance.KEY_FONT, a.font)
+        .putFloat(Appearance.KEY_FONT_SCALE, a.fontScale)
+        .apply()
+}
+
+/** Hero gradient for the current skin; default keeps the maroon hero. */
+private val LocalHeroGradient = staticCompositionLocalOf {
+    listOf(MaroonDeep, Maroon, Color(0xFF8A3324), Color(0xFFB85A1E))
+}
+
+private fun heroGradientFor(skin: Long): List<Color> {
+    if (skin == 0L) return listOf(MaroonDeep, Maroon, Color(0xFF8A3324), Color(0xFFB85A1E))
+    val c = Color(skin)
+    return listOf(
+        lerp(c, Color.Black, 0.45f), lerp(c, Color.Black, 0.22f),
+        c, lerp(c, Color(0xFFF0A04B), 0.35f)
+    )
+}
+
+/**
+ * Base scheme recoloured around a skin accent (Sievr's approach): the accent
+ * becomes primary/buttons/chips and, with tint 1 (light) or 2 (strong), the
+ * backgrounds and cards take on a wash of it. Status colours stay their own.
+ */
+private fun skinned(base: ColorScheme, c: Color, tint: Int): ColorScheme {
+    val dark = base.surface.luminance() < 0.5f
+    val accent = if (dark) lerp(c, Color.White, 0.35f) else c
+    val amount = when (tint) {
+        0 -> 0f
+        1 -> if (dark) 0.10f else 0.07f
+        else -> if (dark) 0.20f else 0.16f
+    }
+    fun wash(x: Color, k: Float = 1f) = lerp(x, c, (amount * k).coerceAtMost(0.5f))
+    return base.copy(
+        primary = accent,
+        onPrimary = Color(Appearance.onColorFor(accent.value.toLong().let {
+            // Color.value packs into ULong; rebuild ARGB for the contrast pick.
+            ((accent.alpha * 255).toInt().toLong() shl 24) or
+                ((accent.red * 255).toInt().toLong() shl 16) or
+                ((accent.green * 255).toInt().toLong() shl 8) or
+                (accent.blue * 255).toInt().toLong()
+        }.toInt())),
+        primaryContainer = lerp(base.surface, c, if (dark) 0.35f else 0.22f),
+        onPrimaryContainer = base.onSurface,
+        secondaryContainer = lerp(base.surface, c, if (dark) 0.32f else 0.20f),
+        onSecondaryContainer = base.onSurface,
+        background = wash(base.background),
+        surface = wash(base.surface),
+        surfaceVariant = wash(base.surfaceVariant, 1.3f),
+        surfaceContainerLowest = wash(base.surfaceContainerLowest),
+        surfaceContainerLow = wash(base.surfaceContainerLow, 1.3f),
+        surfaceContainer = wash(base.surfaceContainer, 1.4f),
+        surfaceContainerHigh = wash(base.surfaceContainerHigh, 1.5f),
+        surfaceContainerHighest = wash(base.surfaceContainerHighest, 1.6f)
+    )
+}
+
+private fun schemeFor(a: AppearanceState, systemDark: Boolean): ColorScheme {
+    var scheme = if (Appearance.isDark(a.mode, systemDark)) DarkColors else LightColors
+    if (a.mode == Appearance.MODE_BLACK) scheme = scheme.copy(
+        background = Color.Black, surface = Color.Black,
+        surfaceContainerLowest = Color.Black,
+        surfaceContainerLow = Color(0xFF0A0A0A), surfaceContainer = Color(0xFF121212),
+        surfaceContainerHigh = Color(0xFF1A1A1A),
+        surfaceContainerHighest = Color(0xFF222222), surfaceVariant = Color(0xFF1A1A1A)
+    )
+    if (a.skin != 0L) scheme = skinned(scheme, Color(a.skin), a.tint)
+    return scheme
+}
+
+private fun fontFamilyFor(id: String): FontFamily? = when (id) {
+    "serif" -> FontFamily.Serif
+    "mono" -> FontFamily.Monospace
+    "handwritten" -> FontFamily.Cursive
+    "system" -> FontFamily.Default
+    "condensed" -> FontFamily(
+        androidx.compose.ui.text.font.Typeface(
+            android.graphics.Typeface.create("sans-serif-condensed", android.graphics.Typeface.NORMAL)
+        )
+    )
+    else -> null // "aalayam": keep the designed mixed typography
+}
+
+private fun typographyFor(font: String): Typography {
+    val family = fontFamilyFor(font) ?: return AalayamTypography
+    val b = AalayamTypography
+    fun TextStyle.f() = copy(fontFamily = family)
+    return b.copy(
+        displayLarge = b.displayLarge.f(), displayMedium = b.displayMedium.f(),
+        displaySmall = b.displaySmall.f(), headlineLarge = b.headlineLarge.f(),
+        headlineMedium = b.headlineMedium.f(), headlineSmall = b.headlineSmall.f(),
+        titleLarge = b.titleLarge.f(), titleMedium = b.titleMedium.f(),
+        titleSmall = b.titleSmall.f(), bodyLarge = b.bodyLarge.f(),
+        bodyMedium = b.bodyMedium.f(), bodySmall = b.bodySmall.f(),
+        labelLarge = b.labelLarge.f(), labelMedium = b.labelMedium.f(),
+        labelSmall = b.labelSmall.f()
+    )
+}
 
 private val AalayamTypography = Typography(
     displayLarge = TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 40.sp, lineHeight = 44.sp, letterSpacing = (-0.5).sp),
@@ -163,11 +293,27 @@ private fun Temple.toUi(favs: Set<String>, statusMap: Map<String, OpenNow.Status
 /** Entry point called from MainActivity (Java) — keeps the launcher class stable. */
 fun setAalayamContent(activity: ComponentActivity) {
     activity.setContent {
-        MaterialTheme(
-            colorScheme = if (isSystemInDarkTheme()) DarkColors else LightColors,
-            typography = AalayamTypography
+        val context = LocalContext.current
+        val prefs = remember { context.getSharedPreferences("aalayam", Context.MODE_PRIVATE) }
+        var appearance by remember { mutableStateOf(loadAppearance(prefs)) }
+        val density = LocalDensity.current
+        // Text size multiplies the phone's own font scale (accessibility-safe).
+        val scaled = remember(density, appearance.fontScale) {
+            Density(density.density, density.fontScale * appearance.fontScale)
+        }
+        CompositionLocalProvider(
+            LocalDensity provides scaled,
+            LocalHeroGradient provides heroGradientFor(appearance.skin)
         ) {
-            AalayamApp()
+            MaterialTheme(
+                colorScheme = schemeFor(appearance, isSystemInDarkTheme()),
+                typography = typographyFor(appearance.font)
+            ) {
+                AalayamApp(appearance) { updated ->
+                    appearance = updated
+                    saveAppearance(prefs, updated)
+                }
+            }
         }
     }
 }
@@ -178,7 +324,7 @@ private enum class Tab(val label: String, val icon: String) {
 }
 
 @Composable
-fun AalayamApp() {
+private fun AalayamApp(appearance: AppearanceState, onAppearance: (AppearanceState) -> Unit) {
     val context = LocalContext.current
     val all = remember { TempleData.all() }
     val prefs = remember { context.getSharedPreferences("aalayam", Context.MODE_PRIVATE) }
@@ -308,6 +454,7 @@ fun AalayamApp() {
                 )
                 Tab.SETTINGS -> SettingsScreen(
                     all = all, favs = favs, recents = recents,
+                    appearance = appearance, onAppearance = onAppearance,
                     onApplyImport = { f, r -> applyImport(f, r) }
                 )
             }
@@ -362,7 +509,7 @@ private fun HeroHeader(
         Box(
             Modifier.background(
                 Brush.linearGradient(
-                    listOf(MaroonDeep, Maroon, Color(0xFF8A3324), Color(0xFFB85A1E))
+                    LocalHeroGradient.current
                 )
             )
         ) {
@@ -749,7 +896,7 @@ private fun DetailScreen(ui: TempleUi, onBack: () -> Unit, onToggleFav: (Temple)
                     Box(
                         Modifier.background(
                             Brush.linearGradient(
-                                listOf(MaroonDeep, Maroon, Color(0xFF8A3324), Color(0xFFB85A1E))
+                                LocalHeroGradient.current
                             )
                         )
                     ) {
@@ -843,7 +990,7 @@ private fun DetailScreen(ui: TempleUi, onBack: () -> Unit, onToggleFav: (Temple)
                         },
                         modifier = Modifier.weight(1.2f).height(54.dp),
                         shape = RoundedCornerShape(18.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Maroon)
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                     ) {
                         Text("📍"); Spacer(Modifier.width(6.dp)); Text("Maps")
                     }
@@ -880,6 +1027,7 @@ private fun DetailScreen(ui: TempleUi, onBack: () -> Unit, onToggleFav: (Temple)
 @Composable
 private fun SettingsScreen(
     all: List<Temple>, favs: LinkedHashSet<String>, recents: List<String>,
+    appearance: AppearanceState, onAppearance: (AppearanceState) -> Unit,
     onApplyImport: (LinkedHashSet<String>, List<String>) -> Unit
 ) {
     val context = LocalContext.current
@@ -997,6 +1145,9 @@ private fun SettingsScreen(
         item(key = "hero", contentType = "hero") {
             HeroHeader("Settings", "Aalayam  •  Version $versionName")
         }
+        item(key = "appearance", contentType = "card") {
+            AppearanceCard(appearance, onAppearance)
+        }
         item(key = "about", contentType = "card") {
             DetailCard("🛕", "About Aalayam") {
                 BodyText("Version $versionName")
@@ -1034,7 +1185,7 @@ private fun SettingsScreen(
                     },
                     modifier = Modifier.fillMaxWidth().height(54.dp),
                     shape = RoundedCornerShape(18.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Maroon)
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                 ) {
                     Text("⬇"); Spacer(Modifier.width(8.dp)); Text("Export favourites to file")
                 }
@@ -1066,6 +1217,184 @@ private fun SettingsScreen(
                         "file → choose Merge.\n\n" +
                         "Your starred temples will be back exactly as they were."
                 )
+            }
+        }
+    }
+}
+
+
+// ---------- Settings: appearance — skins, tint, mode, font (v2.3) ----------
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AppearanceCard(a: AppearanceState, onChange: (AppearanceState) -> Unit) {
+    DetailCard("🎨", "Appearance") {
+        Text("Theme", style = MaterialTheme.typography.titleSmall)
+        Spacer(Modifier.height(8.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(
+                Appearance.MODE_SYSTEM to "Follow phone",
+                Appearance.MODE_LIGHT to "Light",
+                Appearance.MODE_DARK to "Dark",
+                Appearance.MODE_BLACK to "Pure black"
+            ).forEach { (id, label) ->
+                FilterChip(a.mode == id, { onChange(a.copy(mode = id)) }, { Text(label) })
+            }
+        }
+        Spacer(Modifier.height(18.dp))
+        Text("App colour", style = MaterialTheme.typography.titleSmall)
+        Text(
+            "One colour recolours the whole app — headers, buttons, chips and cards.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(Modifier.height(10.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Appearance.SKIN_COLORS.indices.forEach { i ->
+                val c = Appearance.SKIN_COLORS[i]
+                val selected = a.skin == c
+                Column(
+                    Modifier.width(64.dp).padding(bottom = 8.dp)
+                        .clickable { onChange(a.copy(skin = c)) },
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Box(
+                        Modifier.size(44.dp).clip(CircleShape)
+                            .background(Color(if (c == 0L) Appearance.DEFAULT_SWATCH else c))
+                            .then(
+                                if (selected) Modifier.border(
+                                    3.dp, MaterialTheme.colorScheme.onSurface, CircleShape
+                                ) else Modifier
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        if (selected) Text("✓", color = Color.White,
+                            fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    Text(Appearance.SKIN_NAMES[i],
+                        style = MaterialTheme.typography.labelSmall,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+            // Custom colour (bonus beyond Sievr's presets): hue slider below.
+            val customSelected = !Appearance.isPresetSkin(a.skin)
+            Column(
+                Modifier.width(64.dp).padding(bottom = 8.dp)
+                    .clickable {
+                        if (!customSelected) onChange(
+                            a.copy(skin = Appearance.hueToArgb(280f))
+                        )
+                    },
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                val customBg: Modifier = if (customSelected) {
+                    Modifier.background(Color(a.skin))
+                } else {
+                    Modifier.background(
+                        Brush.sweepGradient(
+                            listOf(Color.Red, Color.Yellow, Color.Green,
+                                Color.Cyan, Color.Blue, Color.Magenta, Color.Red)
+                        )
+                    )
+                }
+                Box(
+                    Modifier.size(44.dp).clip(CircleShape).then(customBg)
+                        .then(
+                            if (customSelected) Modifier.border(
+                                3.dp, MaterialTheme.colorScheme.onSurface, CircleShape
+                            ) else Modifier
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (customSelected) Text("✓", color = Color.White,
+                        fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                }
+                Spacer(Modifier.height(4.dp))
+                Text("Custom", style = MaterialTheme.typography.labelSmall, maxLines = 1)
+            }
+        }
+        if (!Appearance.isPresetSkin(a.skin)) {
+            Text("Custom colour", style = MaterialTheme.typography.labelMedium)
+            Slider(
+                value = Appearance.hueOf(a.skin),
+                onValueChange = { onChange(a.copy(skin = Appearance.hueToArgb(it))) },
+                valueRange = 0f..360f
+            )
+        }
+        Spacer(Modifier.height(10.dp))
+        Text("Background tint", style = MaterialTheme.typography.labelMedium)
+        Spacer(Modifier.height(6.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(0 to "None", 1 to "Light", 2 to "Strong").forEach { (v, label) ->
+                FilterChip(a.tint == v, { onChange(a.copy(tint = v)) }, { Text(label) })
+            }
+        }
+        Spacer(Modifier.height(18.dp))
+        Text("Text size", style = MaterialTheme.typography.titleSmall)
+        Spacer(Modifier.height(8.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Appearance.TEXT_SIZE_NAMES.indices.forEach { i ->
+                val scale = Appearance.TEXT_SIZE_SCALES[i]
+                FilterChip(
+                    kotlin.math.abs(a.fontScale - scale) < 0.01f,
+                    { onChange(a.copy(fontScale = scale)) },
+                    { Text(Appearance.TEXT_SIZE_NAMES[i]) }
+                )
+            }
+        }
+        Spacer(Modifier.height(18.dp))
+        Text("Font", style = MaterialTheme.typography.titleSmall)
+        Spacer(Modifier.height(8.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Appearance.FONT_IDS.indices.forEach { i ->
+                val id = Appearance.FONT_IDS[i]
+                FilterChip(
+                    a.font == id, { onChange(a.copy(font = id)) },
+                    { Text(Appearance.FONT_NAMES[i], fontFamily = fontFamilyFor(id)) }
+                )
+            }
+        }
+        Spacer(Modifier.height(18.dp))
+        // Live preview: everything above applies instantly, this just shows it.
+        Text("Preview", style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(8.dp))
+        Surface(
+            shape = RoundedCornerShape(18.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            modifier = Modifier.fillMaxWidth()
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(18.dp))
+        ) {
+            Column {
+                Box(
+                    Modifier.fillMaxWidth()
+                        .background(Brush.linearGradient(LocalHeroGradient.current))
+                        .padding(horizontal = 16.dp, vertical = 12.dp)
+                ) {
+                    Text("Aalayam 🛕", style = MaterialTheme.typography.titleLarge,
+                        color = Color(0xFFFFF3E0))
+                }
+                Column(Modifier.padding(16.dp)) {
+                    Text("Kapaleeshwarar Temple, Mylapore",
+                        style = MaterialTheme.typography.titleMedium)
+                    Text("Morning 6:00–12:00  •  Evening 4:00–9:00",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(10.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Surface(shape = RoundedCornerShape(50),
+                            color = MaterialTheme.colorScheme.primaryContainer) {
+                            Text("● Open now",
+                                Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer)
+                        }
+                        Spacer(Modifier.width(10.dp))
+                        Button(onClick = {}, shape = RoundedCornerShape(14.dp)) {
+                            Text("Maps")
+                        }
+                    }
+                }
             }
         }
     }
