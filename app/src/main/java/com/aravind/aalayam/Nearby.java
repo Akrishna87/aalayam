@@ -1,0 +1,458 @@
+package com.aravind.aalayam;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+/**
+ * Pure "temples near me" logic (v2.4), unit-tested without Android.
+ *
+ * Coordinates are approximate town/city centres curated by hand (a few
+ * well-known temples carry their own lat/lng in TempleData, e.g. the
+ * Arupadai Veedu). Distances are therefore approximate ("~12 km"), good
+ * enough to sort and filter by radius, not for navigation — the Maps
+ * button still opens Google Maps for exact directions.
+ *
+ * The user's location is only ever passed in here to compute distances
+ * on the phone; nothing is stored or sent anywhere.
+ */
+public class Nearby {
+
+    /** A temple plus its approximate distance from the user. */
+    public static class Scored {
+        public final Temple temple;
+        public final double km;
+        public Scored(Temple temple, double km) { this.temple = temple; this.km = km; }
+    }
+
+    /** Radius filter chips shown in the UI; 0 means "all, sorted". */
+    public static final int[] RADII_KM = {10, 25, 50, 100, 0};
+
+    /** Great-circle distance in kilometres. */
+    public static double haversineKm(double lat1, double lng1, double lat2, double lng2) {
+        double r = 6371.0;
+        double dLat = Math.toRadians(lat2 - lat1);
+        double dLng = Math.toRadians(lng2 - lng1);
+        double a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+            + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
+            * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        return 2 * r * Math.asin(Math.min(1.0, Math.sqrt(a)));
+    }
+
+    /** "~850 m", "~3.2 km", "~42 km" — always approximate, by design. */
+    public static String formatDistance(double km) {
+        if (km < 1.0) return "~" + Math.max(50, Math.round(km * 1000 / 50.0) * 50) + " m";
+        if (km < 10.0) return String.format(Locale.US, "~%.1f km", km);
+        return "~" + Math.round(km) + " km";
+    }
+
+    /**
+     * Approximate coordinates for a temple: its own lat/lng when known,
+     * else the curated city/town centre. Null for celestial temples (and
+     * for any future city missing from the table — the coverage test
+     * guards against that).
+     */
+    public static double[] coordsOf(Temple t) {
+        if (t == null || t.isCelestial()) return null;
+        if (t.lat != 0 && t.lng != 0) return new double[]{t.lat, t.lng};
+        return coordsOfCity(t.city);
+    }
+
+    public static double[] coordsOfCity(String city) {
+        if (city == null) return null;
+        for (String candidate : candidates(city)) {
+            double[] c = CITY_COORDS.get(candidate);
+            if (c != null) return c;
+        }
+        return null;
+    }
+
+    /** Lookup keys to try, most specific first. */
+    static List<String> candidates(String city) {
+        List<String> out = new ArrayList<>();
+        String full = norm(city);
+        out.add(full);
+        // "Thirumogur, Madurai" -> village first, then district town.
+        if (city.contains(",")) {
+            out.add(norm(city.substring(0, city.indexOf(','))));
+            out.add(norm(city.substring(city.indexOf(',') + 1)));
+        }
+        // "Chennai (Mylapore)" -> neighbourhood entry above, else the city.
+        if (city.contains("(")) {
+            out.add(norm(city.substring(0, city.indexOf('('))));
+            String inside = city.substring(city.indexOf('(') + 1).replace(")", "");
+            out.add(norm(inside));
+        }
+        // "Tirupati / Tirumala" -> either side.
+        if (city.contains("/")) {
+            for (String part : city.split("/")) out.add(norm(part));
+        }
+        return out;
+    }
+
+    private static String norm(String s) {
+        return s.trim().toLowerCase(Locale.US).replaceAll("\\s+", " ");
+    }
+
+    /**
+     * Earthly temples sorted nearest-first from (lat, lng).
+     * radiusKm <= 0 means no radius limit. Ties break by temple name so
+     * the order is stable.
+     */
+    public static List<Scored> sortedByDistance(List<Temple> all, double lat, double lng,
+                                                int radiusKm) {
+        List<Scored> out = new ArrayList<>();
+        for (Temple t : all) {
+            double[] c = coordsOf(t);
+            if (c == null) continue;
+            double km = haversineKm(lat, lng, c[0], c[1]);
+            if (radiusKm > 0 && km > radiusKm) continue;
+            out.add(new Scored(t, km));
+        }
+        Collections.sort(out, new Comparator<Scored>() {
+            @Override public int compare(Scored a, Scored b) {
+                int d = Double.compare(a.km, b.km);
+                return d != 0 ? d : a.temple.name.compareTo(b.temple.name);
+            }
+        });
+        return out;
+    }
+
+    /**
+     * Name of the nearest known temple town/city — the offline fallback
+     * for "Temples near &lt;city&gt;" when Android's Geocoder is
+     * unavailable or has no answer. Returns "" only if the table is empty.
+     */
+    public static String nearestCityName(double lat, double lng) {
+        String best = "";
+        double bestKm = Double.MAX_VALUE;
+        for (Map.Entry<String, double[]> e : CITY_COORDS.entrySet()) {
+            double km = haversineKm(lat, lng, e.getValue()[0], e.getValue()[1]);
+            if (km < bestKm) { bestKm = km; best = e.getKey(); }
+        }
+        return displayName(best);
+    }
+
+    /** "chennai (mylapore)" -> "Chennai", "thirumogur" -> "Thirumogur". */
+    static String displayName(String key) {
+        if (key == null || key.isEmpty()) return "";
+        String base = key;
+        int cut = base.length();
+        for (String sep : new String[]{" (", ",", " /"}) {
+            int i = base.indexOf(sep);
+            if (i >= 0) cut = Math.min(cut, i);
+        }
+        base = base.substring(0, cut).trim();
+        StringBuilder sb = new StringBuilder();
+        for (String word : base.split(" ")) {
+            if (word.isEmpty()) continue;
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
+        }
+        return sb.toString();
+    }
+
+    // ------------------------------------------------------------------
+    // Approximate town/city centres (lat, lng), curated by hand.
+    // Keys are normalised (lowercase). Village entries are used for the
+    // smaller Divya Desams; otherwise the district town stands in.
+    // ------------------------------------------------------------------
+    private static final Map<String, double[]> CITY_COORDS = new HashMap<>();
+    private static void put(String city, double lat, double lng) {
+        CITY_COORDS.put(norm(city), new double[]{lat, lng});
+    }
+    static {
+        // Chennai & Tamil Nadu north
+        put("Chennai", 13.0827, 80.2707);
+        put("Chennai (Mylapore)", 13.0339, 80.2697);
+        put("Chennai (Triplicane)", 13.0569, 80.2764);
+        put("Triplicane", 13.0569, 80.2764);
+        put("Chennai (Vadapalani)", 13.0500, 80.2121);
+        put("Chennai (Thiruvanmiyur)", 12.9820, 80.2594);
+        put("Chennai (Thiruverkadu)", 13.0722, 80.1208);
+        put("Chennai (Besant Nagar)", 12.9990, 80.2670);
+        put("Thiruneermalai", 12.9667, 80.1000);
+        put("Thiruvidanthai", 12.7833, 80.2333);
+        put("Mahabalipuram", 12.6208, 80.1945);
+        put("Chengalpattu", 12.6819, 79.9888);
+        put("Thiruvallur", 13.1436, 79.9086);
+        put("Thiruninravur", 13.1239, 80.0272);
+        put("Sholinghur", 13.1167, 79.4167);
+        put("Thiruttani", 13.1765, 79.6100);
+        put("Kanchipuram", 12.8342, 79.7036);
+        put("Thiruputkuzhi", 12.8333, 79.6167);
+        put("Thoopul", 12.8430, 79.6950);
+        put("Tiruvannamalai", 12.2253, 79.0747);
+        put("Thirukkoyilur", 11.9667, 79.2167);
+        put("Thiruvanthipuram", 11.7667, 79.6333);
+        put("Cuddalore", 11.7480, 79.7714);
+        put("Chidambaram", 11.3993, 79.6936);
+        put("Puducherry", 11.9416, 79.8083);
+        // Sirkazhi / Mayiladuthurai belt (Chola Nadu Divya Desams)
+        put("Sirkazhi", 11.2396, 79.7368);
+        put("Thirunangur", 11.2000, 79.7500);
+        put("Annan Koil", 11.2000, 79.7600);
+        put("Thiruvali / Thirunagari", 11.2167, 79.7833);
+        put("Parthanpalli", 11.1833, 79.8000);
+        put("Thirukarayil", 11.2167, 79.7167);
+        put("Thalaichangadu", 11.1500, 79.7333);
+        put("Thiruchirupuliyur", 11.1167, 79.7167);
+        put("Thiruvengadu", 11.1833, 79.8167);
+        put("Keezhperumpallam", 11.1333, 79.8333);
+        put("Thirukadaiyur", 11.0667, 79.8333);
+        put("Vaitheeswaran Koil", 11.2000, 79.7167);
+        put("Mayiladuthurai", 11.1018, 79.6550);
+        put("Therazhundur", 11.0333, 79.5833);
+        put("Indalur", 11.0833, 79.6333);
+        put("Thiruvelliyangudi", 11.0167, 79.4500);
+        put("Aduthurai", 10.9667, 79.4833);
+        // Kumbakonam / Thanjavur
+        put("Kumbakonam", 10.9617, 79.3881);
+        put("Swamimalai", 10.9550, 79.3333);
+        put("Thirunageswaram", 10.9690, 79.4310);
+        put("Oppiliappan Koil", 10.9667, 79.4333);
+        put("Nachiyar Koil", 10.9167, 79.4333);
+        put("Nathan Kovil", 10.9333, 79.3667);
+        put("Thirucherai", 10.8833, 79.3667);
+        put("Suryanar Koil", 10.9833, 79.4667);
+        put("Kanjanur", 10.9833, 79.4500);
+        put("Thanjavur", 10.7870, 79.1378);
+        put("Adanur", 10.9200, 79.4000);
+        put("Kabisthalam", 10.9333, 79.3167);
+        put("Kandiyur", 10.8833, 79.1000);
+        put("Koviladi", 10.8500, 78.9500);
+        put("Pullamboothangudi", 10.9000, 79.2333);
+        put("Thingalur", 10.8667, 79.0667);
+        put("Thirukkarugavur", 10.9000, 79.2833);
+        // Thiruvarur / Nagapattinam coast
+        put("Thiruvarur", 10.7667, 79.6333);
+        put("Alangudi", 10.8000, 79.4167);
+        put("Thirukkannamangai", 10.7833, 79.6833);
+        put("Thiruvaimur", 10.6333, 79.7167);
+        put("Nagapattinam", 10.7672, 79.8440);
+        put("Thirukkuvalai", 10.6167, 79.7167);
+        put("Thirukkannangudi", 10.7333, 79.7667);
+        put("Thirukkannapuram", 10.8333, 79.8000);
+        put("Vedaranyam", 10.3833, 79.8500);
+        put("Thirunallar", 10.9220, 79.7980);
+        // Trichy / central TN
+        put("Trichy", 10.7905, 78.7047);
+        put("Srirangam", 10.8624, 78.6933);
+        put("Thiruvanaikaval", 10.8533, 78.7050);
+        put("Uraiyur", 10.8267, 78.6833);
+        put("Uthamar Kovil", 10.8833, 78.6833);
+        put("Anbil", 10.8667, 78.6333);
+        put("Thiruvellarai", 10.9667, 78.6667);
+        put("Namakkal", 11.2189, 78.1672);
+        put("Coimbatore", 11.0168, 76.9558);
+        put("Perur", 10.9667, 76.9167);
+        put("Palani", 10.4500, 77.5167);
+        // Madurai / south TN
+        put("Madurai", 9.9252, 78.1198);
+        put("Alagar Kovil", 10.0667, 78.2167);
+        put("Madurai (Alagar Hills)", 10.0667, 78.2167);
+        put("Thirumogur", 9.9167, 78.1833);
+        put("Pillayarpatti", 10.1167, 78.6667);
+        put("Thirukoshtiyur", 10.0000, 78.6500);
+        put("Thirumeyyam", 10.2333, 78.7500);
+        put("Pudukkottai", 10.3833, 78.8167);
+        put("Rameswaram", 9.2876, 79.3129);
+        put("Thiruppullani", 9.2700, 78.9800);
+        put("Ramanathapuram", 9.3639, 78.8395);
+        put("Srivilliputhur", 9.5125, 77.6333);
+        put("Thiruthangal", 9.4833, 77.8000);
+        put("Virudhunagar", 9.5810, 77.9624);
+        put("Sankarankovil", 9.1667, 77.5333);
+        put("Courtallam", 8.9333, 77.2667);
+        put("Tirunelveli", 8.7139, 77.7567);
+        put("Nanguneri", 8.4833, 77.6500);
+        put("Thirukkurungudi", 8.4333, 77.5833);
+        put("Srivaikuntam", 8.6333, 77.9167);
+        put("Thoothukudi", 8.7642, 78.1348);
+        put("Alwarthirunagari", 8.5667, 77.8833);
+        put("Perungulam", 8.5667, 77.9333);
+        put("Thenthiruperai", 8.5667, 77.9667);
+        put("Thirukkolur", 8.6000, 77.9333);
+        put("Thiruppulingudi", 8.5833, 77.9167);
+        put("Natham", 8.5333, 77.8667);
+        put("Tholaivillimangalam", 8.5500, 77.9000);
+        put("Tiruchendur", 8.4833, 78.1167);
+        put("Suchindram", 8.1667, 77.4667);
+        put("Kanyakumari", 8.0883, 77.5385);
+        put("Thiruppathisaram", 8.2167, 77.4500);
+        put("Thiruvattar", 8.3333, 77.2667);
+        // Kerala
+        put("Thiruvananthapuram", 8.5241, 76.9366);
+        put("Guruvayur", 10.5946, 76.0407);
+        put("Thrissur", 10.5276, 76.2144);
+        put("Kodungallur", 10.2333, 76.2167);
+        put("Chottanikkara", 9.9333, 76.3667);
+        put("Aranmula", 9.3333, 76.6833);
+        put("Chengannur", 9.3167, 76.6167);
+        put("Haripad", 9.2833, 76.4667);
+        put("Thiruvalla", 9.3833, 76.5667);
+        put("Thiruvanvandoor", 9.3333, 76.5833);
+        put("Thrippuliyur", 9.3000, 76.5833);
+        put("Thrikkodithanam", 9.4500, 76.6000);
+        put("Thirumoozhikkulam", 10.1833, 76.3333);
+        put("Thrikkakara", 10.0333, 76.3333);
+        put("Thiruvithuvakodu", 10.7667, 76.2833);
+        put("Tirunavaya", 10.8667, 75.9833);
+        put("Parassinikadavu", 11.9833, 75.4000);
+        put("Sabarimala", 9.4333, 77.0833);
+        put("Ernakulam", 9.9816, 76.2999);
+        put("Alappuzha", 9.4981, 76.3388);
+        put("Kottayam", 9.5916, 76.5222);
+        put("Palakkad", 10.7867, 76.6548);
+        put("Malappuram", 11.0510, 76.0711);
+        // Karnataka
+        put("Udupi", 13.3409, 74.7421);
+        put("Kukke Subramanya", 12.6633, 75.6167);
+        put("Dharmasthala", 12.9167, 75.3833);
+        put("Kollur", 13.8667, 74.8167);
+        put("Mysuru", 12.2958, 76.6394);
+        put("Nanjangud", 12.1167, 76.6833);
+        put("Melkote", 12.6667, 76.6500);
+        put("Sringeri", 13.4167, 75.2500);
+        put("Horanadu", 13.2833, 75.3500);
+        put("Kateel", 13.0167, 74.8667);
+        put("Murudeshwar", 14.0940, 74.4849);
+        put("Gokarna", 14.5479, 74.3188);
+        put("Hampi", 15.3350, 76.4600);
+        // Andhra Pradesh / Telangana
+        put("Tirupati", 13.6288, 79.4192);
+        put("Tirumala", 13.6833, 79.3500);
+        put("Tirupati / Tirumala", 13.6833, 79.3500);
+        put("Tirumala / Tirupati", 13.6833, 79.3500);
+        put("Srikalahasti", 13.7500, 79.7000);
+        put("Ahobilam", 15.1333, 78.7167);
+        put("Srisailam", 16.0733, 78.8683);
+        put("Vijayawada", 16.5062, 80.6480);
+        put("Amaravati", 16.5730, 80.3575);
+        put("Draksharamam", 16.7833, 82.0667);
+        put("Samalkot", 17.0500, 82.1667);
+        put("Palakollu", 16.5333, 81.7333);
+        put("Bhimavaram", 16.5449, 81.5212);
+        put("Annavaram", 17.2667, 82.4000);
+        put("Visakhapatnam", 17.6868, 83.2185);
+        put("Lepakshi", 13.8000, 77.6000);
+        put("Hyderabad", 17.3850, 78.4867);
+        put("Hyderabad (Chilkur)", 17.3500, 78.3000);
+        put("Yadagirigutta", 17.5833, 78.9333);
+        put("Bhadrachalam", 17.6667, 80.8833);
+        put("Basara", 18.8833, 77.9500);
+        put("Alampur", 15.8833, 78.1333);
+        // Maharashtra / Goa
+        put("Mumbai", 19.0760, 72.8777);
+        put("Shirdi", 19.7645, 74.4762);
+        put("Nashik", 19.9975, 73.7898);
+        put("Trimbak", 19.9333, 73.5333);
+        put("Bhimashankar", 19.0720, 73.5350);
+        put("Kolhapur", 16.7050, 74.2433);
+        put("Pandharpur", 17.6770, 75.3270);
+        put("Jejuri", 18.2667, 74.1667);
+        put("Pune", 18.5204, 73.8567);
+        put("Ranjangaon", 18.7500, 74.2333);
+        put("Theur", 18.4833, 74.0333);
+        put("Morgaon", 18.2667, 74.3333);
+        put("Siddhatek", 18.4667, 74.7333);
+        put("Ozar", 19.1833, 73.9500);
+        put("Lenyadri", 19.2333, 73.8833);
+        put("Junnar", 19.2000, 73.8833);
+        put("Pali", 18.5333, 73.2167);
+        put("Mahad", 18.0833, 73.4167);
+        put("Ellora", 20.0269, 75.1790);
+        put("Tuljapur", 18.0167, 76.0667);
+        put("Ganpatipule", 17.1483, 73.2667);
+        put("Shingnapur", 19.0400, 74.6500);
+        put("Kavlem", 15.4167, 74.0167);
+        put("Mangeshi", 15.4333, 74.0167);
+        put("Ponda", 15.4013, 74.0070);
+        // Gujarat / Rajasthan / Madhya Pradesh
+        put("Prabhas Patan", 20.8880, 70.4013);
+        put("Dwarka", 22.2394, 68.9678);
+        put("Ambaji", 24.3333, 72.8500);
+        put("Dakor", 22.7500, 73.1167);
+        put("Pavagadh", 22.4667, 73.5333);
+        put("Salangpur", 22.1667, 71.8667);
+        put("Jaipur", 26.9124, 75.7873);
+        put("Pushkar", 26.4897, 74.5511);
+        put("Nathdwara", 24.9333, 73.8167);
+        put("Khatu", 27.3667, 75.4000);
+        put("Salasar", 27.7167, 74.7167);
+        put("Deshnok", 27.8000, 73.3333);
+        put("Bikaner", 28.0229, 73.3119);
+        put("Mehandipur", 26.9700, 76.7900);
+        put("Udaipur (Kailashpuri)", 24.7333, 73.7333);
+        put("Kailashpuri", 24.7333, 73.7333);
+        put("Ujjain", 23.1765, 75.7885);
+        put("Omkareshwar", 22.2417, 76.1511);
+        put("Maihar", 24.2667, 80.7667);
+        put("Datia", 25.6667, 78.4667);
+        put("Orchha", 25.3500, 78.6333);
+        // Uttar Pradesh / Delhi / Haryana
+        put("Varanasi", 25.3176, 82.9739);
+        put("Ayodhya", 26.7922, 82.1998);
+        put("Mathura", 27.4924, 77.6737);
+        put("Vrindavan", 27.5650, 77.6593);
+        put("Barsana", 27.6500, 77.3833);
+        put("Gokul", 27.4333, 77.7167);
+        put("Naimisharanya", 27.3500, 80.4833);
+        put("Mirzapur", 25.1500, 82.5667);
+        put("Vindhyachal", 25.1667, 82.5000);
+        put("Delhi", 28.6139, 77.2090);
+        put("Delhi (Karol Bagh)", 28.6519, 77.1907);
+        put("Gurugram", 28.4595, 77.0266);
+        put("Panchkula", 30.6942, 76.8606);
+        // Uttarakhand / Himalaya / J&K / Himachal / Punjab
+        put("Haridwar", 29.9457, 78.1642);
+        put("Rishikesh", 30.0869, 78.2676);
+        put("Devprayag", 30.1450, 78.5983);
+        put("Joshimath", 30.5500, 79.5667);
+        put("Badrinath", 30.7448, 79.4912);
+        put("Kedarnath", 30.7346, 79.0669);
+        put("Gangotri", 30.9947, 78.9398);
+        put("Yamunotri", 31.0167, 78.4500);
+        put("Tungnath", 30.4883, 79.2167);
+        put("Jageshwar", 29.6333, 79.8500);
+        put("Katra", 32.9910, 74.9310);
+        put("Pahalgam route", 34.2150, 75.5000);
+        put("Jammu", 32.7266, 74.8570);
+        put("Tulmul", 34.2167, 74.7833);
+        put("Ganderbal", 34.2269, 74.7802);
+        put("Shimla", 31.1048, 77.1734);
+        put("Manali", 32.2396, 77.1887);
+        put("Kangra", 32.1000, 76.2667);
+        put("Chamunda", 32.1167, 76.3833);
+        put("Jwalamukhi", 31.8833, 76.3167);
+        put("Chintpurni", 31.8000, 76.1167);
+        put("Amritsar", 31.6340, 74.8723);
+        // Odisha / West Bengal / Assam / Bihar / Jharkhand / Chhattisgarh / Tripura / Nepal
+        put("Puri", 19.8135, 85.8312);
+        put("Bhubaneswar", 20.2961, 85.8245);
+        put("Konark", 19.8876, 86.0945);
+        put("Jajpur", 20.8500, 86.3333);
+        put("Sambalpur", 21.4669, 83.9812);
+        put("Ganjam", 19.3500, 85.0800);
+        put("Kolkata", 22.5726, 88.3639);
+        put("Howrah (Belur)", 22.6322, 88.3575);
+        put("Belur", 22.6322, 88.3575);
+        put("Mayapur", 23.4233, 88.3883);
+        put("Tarakeshwar", 22.8833, 88.0167);
+        put("Tarapith", 24.1167, 87.8000);
+        put("Guwahati", 26.1445, 91.7362);
+        put("Guwahati (Peacock Island)", 26.1933, 91.7500);
+        put("Deoghar", 24.4823, 86.6960);
+        put("Rajrappa", 23.6333, 85.7000);
+        put("Patna", 25.5941, 85.1376);
+        put("Gaya", 24.7914, 85.0002);
+        put("Dantewada", 18.9000, 81.3500);
+        put("Dongargarh", 21.1833, 80.7500);
+        put("Udaipur", 23.5333, 91.4833); // Tripura Sundari, Udaipur (Tripura)
+        put("Muktinath", 28.8167, 83.8667);
+    }
+}
