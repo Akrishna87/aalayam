@@ -1,0 +1,20 @@
+# Data sources & verification
+
+## What the data is
+Each temple entry has: name, city, state, deity, approximate opening/darshan hours, main poojas/aartis, and a good-to-know note.
+
+## Where v1 timings came from
+v1 timings are **approximate, commonly published darshan hours** for major temples, written conservatively (ranges with `~`, seasonal closures noted for Kedarnath, Badrinath and Sabarimala). Precise pooja times were deliberately **not** invented where they are not widely published; those entries describe the poojas generically (e.g. "morning / evening poojas").
+
+## Known limits
+- Timings change on festivals, eclipses, Brahmotsavam/Utsavam days, and by season (many temples shift ~30-60 minutes in winter).
+- Some temples run multiple sessions with breaks (e.g. Padmanabhaswamy, Eklingji) — summarised, not exhaustive.
+- Ticketed sevas/aartis (Tirupati, Kashi Mangala Aarti, Mahakaleshwar Bhasma Aarti) need advance booking; the app notes this but does not book anything.
+
+## How to verify / improve an entry
+1. Prefer the temple's official website / trust / HR&CE / TTD / devasthanam page.
+2. Cross-check with a second source (state tourism or a recent visitor report).
+3. Update `TempleData.java`, keep the `~` unless the official source is exact, and mention the source in the commit message.
+
+## Future live data
+A future version could fetch verified timings from official temple APIs/feeds where they exist. Until then, offline curated data + the in-app "verify before visiting" warning is the honest approach.
