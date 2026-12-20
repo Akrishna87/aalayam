@@ -181,5 +181,151 @@ public class TempleData {
   l.add(new Temple("Kalkaji Temple","Delhi","Delhi","Goddess Kalika","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Navratri crowded."));
   l.add(new Temple("Chhatarpur Temple","Delhi","Delhi","Goddess Katyayani","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Large South Delhi temple complex."));
   l.add(new Temple("Laxminarayan Temple (Birla Mandir)","Delhi","Delhi","Lord Vishnu & Goddess Lakshmi","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Connaught Place landmark."));
+  // Arupadai Veedu: the six abodes of Lord Murugan
+  tagArupadai(l,"Thiruparankundram",9.8719,78.0700);
+  tagArupadai(l,"Tiruchendur Murugan",8.4958,78.1286);
+  tagArupadai(l,"Palani Murugan",10.4393,77.5183);
+  tagArupadai(l,"Swamimalai Murugan",10.9605,79.3283);
+  tagArupadai(l,"Thiruthani Murugan",13.1753,79.6048);
+  tagArupadai(l,"Pazhamudircholai Murugan",10.0833,78.2167);
+  // 108 Divya Desams: tag overlaps, append the rest (incl. 2 celestial)
+  DivyaDesamData.mergeInto(l);
   return l; }
+ static void tagArupadai(List<Temple> l,String namePart,double lat,double lng){
+  for(Temple t:l) if(t.name.contains(namePart)){ t.addTag("Arupadai Veedu"); t.lat=lat; t.lng=lng; return; }
+ }
+}
+
+/** The 108 Divya Desams (106 earthly + 2 celestial), regional order:
+ *  Chola Nadu 40, Nadu Nadu 2, Thondai Nadu 22, Vada Nadu 11,
+ *  Malai Nadu 13, Pandya Nadu 18, Celestial 2. Existing temples in
+ *  TempleData are tagged in place (match field) instead of duplicated. */
+class DivyaDesamData {
+ static class Entry { final int no; final String divya,region,city,state,deity,match;
+  Entry(int n,String d,String r,String c,String s,String de,String m){no=n;divya=d;region=r;city=c;state=s;deity=de;match=m;} }
+ public static List<Entry> entries(){ List<Entry> l=new ArrayList<>();
+  l.add(new Entry(1,"Thiruvarangam","Chola Nadu","Srirangam, Trichy","Tamil Nadu","Lord Vishnu (Ranganatha)","Ranganathaswamy Temple"));
+  l.add(new Entry(2,"Thirukkozhi","Chola Nadu","Uraiyur, Trichy","Tamil Nadu","Lord Vishnu (Azhagiya Manavala)",null));
+  l.add(new Entry(3,"Thirukkarambanur","Chola Nadu","Uthamar Kovil, Trichy","Tamil Nadu","Lord Vishnu (Purushottama)",null));
+  l.add(new Entry(4,"Thiruvellarai","Chola Nadu","Thiruvellarai, Trichy","Tamil Nadu","Lord Vishnu (Pundarikaksha)","Thiruvellarai Pundarikakshan"));
+  l.add(new Entry(5,"Thiru Anbil","Chola Nadu","Anbil, Trichy","Tamil Nadu","Lord Vishnu (Vadivazhagiya Nambi)",null));
+  l.add(new Entry(6,"Thirupper Nagar","Chola Nadu","Koviladi, Thanjavur","Tamil Nadu","Lord Vishnu (Appakkudathan)",null));
+  l.add(new Entry(7,"Thirukkandiyur","Chola Nadu","Kandiyur, Thanjavur","Tamil Nadu","Lord Vishnu (Hara Shapa Vimochana)",null));
+  l.add(new Entry(8,"Thirukkoodalur","Chola Nadu","Aduthurai, Thanjavur","Tamil Nadu","Lord Vishnu (Jagathrakshaka)",null));
+  l.add(new Entry(9,"Thirukkavithalam","Chola Nadu","Kabisthalam, Thanjavur","Tamil Nadu","Lord Vishnu (Gajendra Varada)",null));
+  l.add(new Entry(10,"Thiruppullamboothangudi","Chola Nadu","Pullamboothangudi, Thanjavur","Tamil Nadu","Lord Vishnu (Valvil Rama)",null));
+  l.add(new Entry(11,"Thiruaadhanur","Chola Nadu","Adanur, Thanjavur","Tamil Nadu","Lord Vishnu (Aandalakkum Aiyan)",null));
+  l.add(new Entry(12,"Thirukkudanthai","Chola Nadu","Kumbakonam","Tamil Nadu","Lord Vishnu (Sarangapani / Aravamudan)","Sarangapani Temple"));
+  l.add(new Entry(13,"Thiruvinnagar","Chola Nadu","Oppiliappan Koil, Kumbakonam","Tamil Nadu","Lord Vishnu (Oppiliappan)","Oppiliappan Temple"));
+  l.add(new Entry(14,"Thirunaraiyur","Chola Nadu","Nachiyar Koil, Kumbakonam","Tamil Nadu","Lord Vishnu (Thirunaraiyur Nambi)","Nachiyar Koil"));
+  l.add(new Entry(15,"Thirucherai","Chola Nadu","Thirucherai, Kumbakonam","Tamil Nadu","Lord Vishnu (Saranatha)",null));
+  l.add(new Entry(16,"Thirukkannamangai","Chola Nadu","Thirukkannamangai, Thiruvarur","Tamil Nadu","Lord Vishnu (Bhaktavatsala)",null));
+  l.add(new Entry(17,"Thirukkannapuram","Chola Nadu","Thirukkannapuram, Nagapattinam","Tamil Nadu","Lord Vishnu (Sowriraja / Neelamegha)",null));
+  l.add(new Entry(18,"Thirukkannangudi","Chola Nadu","Thirukkannangudi, Nagapattinam","Tamil Nadu","Lord Vishnu (Lokanatha)",null));
+  l.add(new Entry(19,"Thirunagai","Chola Nadu","Nagapattinam","Tamil Nadu","Lord Vishnu (Soundararaja)",null));
+  l.add(new Entry(20,"Thiruthanjai Mamani Koil","Chola Nadu","Thanjavur","Tamil Nadu","Lord Vishnu (Neelamegha, Manikundra, Veera Narasimha)",null));
+  l.add(new Entry(21,"Thirunandhipura Vinnagaram","Chola Nadu","Nathan Kovil, Kumbakonam","Tamil Nadu","Lord Vishnu (Jagannatha)",null));
+  l.add(new Entry(22,"Thiruvelliyangudi","Chola Nadu","Thiruvelliyangudi, Kumbakonam","Tamil Nadu","Lord Vishnu (Kola Valvil Rama)",null));
+  l.add(new Entry(23,"Thiruvazhundur","Chola Nadu","Therazhundur, Mayiladuthurai","Tamil Nadu","Lord Vishnu (Devadhiraja)",null));
+  l.add(new Entry(24,"Thiruchirupuliyur","Chola Nadu","Thiruchirupuliyur, Mayiladuthurai","Tamil Nadu","Lord Vishnu (Arulmaakadal)",null));
+  l.add(new Entry(25,"Thiruthalaichanga Nanmadiyam","Chola Nadu","Thalaichangadu, Mayiladuthurai","Tamil Nadu","Lord Vishnu (Nanmadhiya Perumal)",null));
+  l.add(new Entry(26,"Thiru Indalur","Chola Nadu","Indalur, Mayiladuthurai","Tamil Nadu","Lord Vishnu (Parimala Ranganatha)",null));
+  l.add(new Entry(27,"Thirukkavalampadi","Chola Nadu","Thirunangur, Sirkazhi","Tamil Nadu","Lord Krishna (Gopalakrishna)",null));
+  l.add(new Entry(28,"Thirukkazhi Seerama Vinnagaram","Chola Nadu","Sirkazhi","Tamil Nadu","Lord Vishnu (Trivikrama)",null));
+  l.add(new Entry(29,"Thiru Arimeya Vinnagaram","Chola Nadu","Thirunangur, Sirkazhi","Tamil Nadu","Lord Vishnu (Kudamadu Koothan)",null));
+  l.add(new Entry(30,"Thiruvan Purushothamam","Chola Nadu","Thirunangur, Sirkazhi","Tamil Nadu","Lord Vishnu (Purushottama)",null));
+  l.add(new Entry(31,"Thirusemponsei Koil","Chola Nadu","Thirunangur, Sirkazhi","Tamil Nadu","Lord Vishnu (Perarulalan)",null));
+  l.add(new Entry(32,"Thirumanimada Koil","Chola Nadu","Thirunangur, Sirkazhi","Tamil Nadu","Lord Vishnu (Narayana)",null));
+  l.add(new Entry(33,"Thiru Vaikunta Vinnagaram","Chola Nadu","Thirunangur, Sirkazhi","Tamil Nadu","Lord Vishnu (Vaikunthanatha)",null));
+  l.add(new Entry(34,"Thiruvali-Thirunagari","Chola Nadu","Thiruvali / Thirunagari, Sirkazhi","Tamil Nadu","Lord Vishnu (Lakshmi Narasimha & Vayalali Manavalan)",null));
+  l.add(new Entry(35,"Thirudevanar Thogai","Chola Nadu","Thirunangur, Sirkazhi","Tamil Nadu","Lord Vishnu (Deivanayaka)",null));
+  l.add(new Entry(36,"Thiruthetriyambalam","Chola Nadu","Thirunangur, Sirkazhi","Tamil Nadu","Lord Vishnu (Lakshmiranga)",null));
+  l.add(new Entry(37,"Thirumanikoodam","Chola Nadu","Thirunangur, Sirkazhi","Tamil Nadu","Lord Vishnu (Varadaraja)",null));
+  l.add(new Entry(38,"Thiruvellakulam","Chola Nadu","Annan Koil, Thirunangur","Tamil Nadu","Lord Vishnu (Srinivasa)",null));
+  l.add(new Entry(39,"Thiruparthanpalli","Chola Nadu","Parthanpalli, Sirkazhi","Tamil Nadu","Lord Vishnu (Thamaraiyal Kelvan)",null));
+  l.add(new Entry(40,"Thiruchitrakootam","Chola Nadu","Chidambaram","Tamil Nadu","Lord Vishnu (Govindaraja)",null));
+  l.add(new Entry(41,"Thiruvahindrapuram","Nadu Nadu","Thiruvanthipuram, Cuddalore","Tamil Nadu","Lord Vishnu (Devanatha)",null));
+  l.add(new Entry(42,"Thirukkovalur","Nadu Nadu","Thirukkoyilur","Tamil Nadu","Lord Vishnu (Trivikrama)",null));
+  l.add(new Entry(43,"Thirukkachi Athigiri","Thondai Nadu","Kanchipuram","Tamil Nadu","Lord Vishnu (Varadaraja)","Varadaraja Perumal Temple"));
+  l.add(new Entry(44,"Thiru Ashtabhuyakaram","Thondai Nadu","Kanchipuram","Tamil Nadu","Lord Vishnu (Adi Kesava)",null));
+  l.add(new Entry(45,"Thiruthanka","Thondai Nadu","Thoopul, Kanchipuram","Tamil Nadu","Lord Vishnu (Deepa Prakasa)",null));
+  l.add(new Entry(46,"Thiruvelukkai","Thondai Nadu","Kanchipuram","Tamil Nadu","Lord Narasimha (Azhagiya Singar)",null));
+  l.add(new Entry(47,"Thiruneeragam","Thondai Nadu","Kanchipuram","Tamil Nadu","Lord Vishnu (Jagadeeshwara)",null));
+  l.add(new Entry(48,"Thiruppadagam","Thondai Nadu","Kanchipuram","Tamil Nadu","Lord Vishnu (Pandava Thoothar)",null));
+  l.add(new Entry(49,"Thirunilathingal Thundam","Thondai Nadu","Kanchipuram","Tamil Nadu","Lord Vishnu (Chandrasooda)",null));
+  l.add(new Entry(50,"Thiru Ooragam","Thondai Nadu","Kanchipuram","Tamil Nadu","Lord Vishnu (Ulagalanda / Trivikrama)",null));
+  l.add(new Entry(51,"Thiruvehka","Thondai Nadu","Kanchipuram","Tamil Nadu","Lord Vishnu (Yathoktakari)",null));
+  l.add(new Entry(52,"Thirukkaragam","Thondai Nadu","Kanchipuram","Tamil Nadu","Lord Vishnu (Karunakara)",null));
+  l.add(new Entry(53,"Thirukkarvanam","Thondai Nadu","Kanchipuram","Tamil Nadu","Lord Vishnu (Kalvan)",null));
+  l.add(new Entry(54,"Thirukalvanur","Thondai Nadu","Kanchipuram","Tamil Nadu","Lord Vishnu (Adi Varaha)",null));
+  l.add(new Entry(55,"Thiruppavalavannam","Thondai Nadu","Kanchipuram","Tamil Nadu","Lord Vishnu (Pavalavanna)",null));
+  l.add(new Entry(56,"Thiru Parameshwara Vinnagaram","Thondai Nadu","Kanchipuram","Tamil Nadu","Lord Vishnu (Vaikunthanatha)",null));
+  l.add(new Entry(57,"Thiruputkuzhi","Thondai Nadu","Thiruputkuzhi, Kanchipuram","Tamil Nadu","Lord Vishnu (Vijayaraghava)",null));
+  l.add(new Entry(58,"Thiruninravur","Thondai Nadu","Thiruninravur, Tiruvallur","Tamil Nadu","Lord Vishnu (Bhaktavatsala)",null));
+  l.add(new Entry(59,"Thiru Evvul","Thondai Nadu","Thiruvallur","Tamil Nadu","Lord Vishnu (Veeraraghava)",null));
+  l.add(new Entry(60,"Thiruvallikeni","Thondai Nadu","Triplicane, Chennai","Tamil Nadu","Lord Krishna (Parthasarathy)","Parthasarathy Temple"));
+  l.add(new Entry(61,"Thiruneermalai","Thondai Nadu","Thiruneermalai, Chennai","Tamil Nadu","Lord Vishnu (Neervanna)",null));
+  l.add(new Entry(62,"Thiru Idaventhai","Thondai Nadu","Thiruvidanthai, Chengalpattu","Tamil Nadu","Lord Vishnu (Lakshmi Adi Varaha)",null));
+  l.add(new Entry(63,"Thirukadalmallai","Thondai Nadu","Mahabalipuram","Tamil Nadu","Lord Vishnu (Sthalasayana)",null));
+  l.add(new Entry(64,"Thirukadigai","Thondai Nadu","Sholinghur","Tamil Nadu","Lord Narasimha (Yoga Narasimha)",null));
+  l.add(new Entry(65,"Thiru Ayodhi","Vada Nadu","Ayodhya","Uttar Pradesh","Lord Rama","Ram Mandir"));
+  l.add(new Entry(66,"Thiru Naimisaranyam","Vada Nadu","Naimisharanya","Uttar Pradesh","Lord Vishnu (Devaraja)",null));
+  l.add(new Entry(67,"Thiruppirudhi","Vada Nadu","Joshimath","Uttarakhand","Lord Vishnu (Paramapurusha)",null));
+  l.add(new Entry(68,"Thirukandamennum Kadinagar","Vada Nadu","Devprayag","Uttarakhand","Lord Vishnu (Neelamegha)",null));
+  l.add(new Entry(69,"Thiruvadariyasramam","Vada Nadu","Badrinath","Uttarakhand","Lord Vishnu (Badri Narayana)","Badrinath Temple"));
+  l.add(new Entry(70,"Thirusalagramam","Vada Nadu","Muktinath","Nepal","Lord Vishnu (Sri Murthy)",null));
+  l.add(new Entry(71,"Thiruvadamathurai","Vada Nadu","Mathura","Uttar Pradesh","Lord Krishna (Govardhanesan)",null));
+  l.add(new Entry(72,"Thiruvaayppadi","Vada Nadu","Gokul","Uttar Pradesh","Lord Krishna (Navamohana)",null));
+  l.add(new Entry(73,"Thiru Dwarakai","Vada Nadu","Dwarka","Gujarat","Lord Krishna (Dwarkadhish)","Dwarkadhish Temple"));
+  l.add(new Entry(74,"Thiru Singavelkundram","Vada Nadu","Ahobilam","Andhra Pradesh","Lord Narasimha (Prahlada Varada)","Ahobilam Narasimha Temple"));
+  l.add(new Entry(75,"Thiruvenkatam","Vada Nadu","Tirumala / Tirupati","Andhra Pradesh","Lord Venkateswara (Srinivasa)","Venkateswara Temple"));
+  l.add(new Entry(76,"Thirunavay","Malai Nadu","Tirunavaya, Malappuram","Kerala","Lord Vishnu (Navamukunda)",null));
+  l.add(new Entry(77,"Thiruvithuvakodu","Malai Nadu","Thiruvithuvakodu, Palakkad","Kerala","Lord Vishnu (Uyya Vandha)",null));
+  l.add(new Entry(78,"Thirukatkarai","Malai Nadu","Thrikkakara, Ernakulam","Kerala","Lord Vishnu (Vamana / Katkaraiappan)",null));
+  l.add(new Entry(79,"Thirumoozhikalam","Malai Nadu","Thirumoozhikkulam, Ernakulam","Kerala","Lord Vishnu (Sookthinatha)",null));
+  l.add(new Entry(80,"Thiruvallavazh","Malai Nadu","Thiruvalla","Kerala","Lord Vishnu (Srivallabha)",null));
+  l.add(new Entry(81,"Thirukadithanam","Malai Nadu","Thrikkodithanam, Kottayam","Kerala","Lord Vishnu (Amrutha Narayana)",null));
+  l.add(new Entry(82,"Thiruchengunrur","Malai Nadu","Chengannur","Kerala","Lord Vishnu (Imayavarappan)",null));
+  l.add(new Entry(83,"Thirupuliyur","Malai Nadu","Thrippuliyur, Alappuzha","Kerala","Lord Vishnu (Mayapiran)",null));
+  l.add(new Entry(84,"Thiruvaranvilai","Malai Nadu","Aranmula","Kerala","Lord Krishna (Parthasarathy)","Aranmula Parthasarathy Temple"));
+  l.add(new Entry(85,"Thiruvanvandoor","Malai Nadu","Thiruvanvandoor, Alappuzha","Kerala","Lord Vishnu (Pambanaiappan)",null));
+  l.add(new Entry(86,"Thiruvananthapuram","Malai Nadu","Thiruvananthapuram","Kerala","Lord Vishnu (Anantha Padmanabha)","Padmanabhaswamy Temple"));
+  l.add(new Entry(87,"Thiruvattaru","Malai Nadu","Thiruvattar, Kanyakumari","Tamil Nadu","Lord Vishnu (Adikesava)",null));
+  l.add(new Entry(88,"Thiruvanparisaram","Malai Nadu","Thiruppathisaram, Kanyakumari","Tamil Nadu","Lord Vishnu (Thiruvazhmarban)",null));
+  l.add(new Entry(89,"Thirukurungudi","Pandya Nadu","Thirukkurungudi, Tirunelveli","Tamil Nadu","Lord Vishnu (Nindra Nambi)",null));
+  l.add(new Entry(90,"Thiru Srivaramangai","Pandya Nadu","Nanguneri, Tirunelveli","Tamil Nadu","Lord Vishnu (Thothadrinatha)",null));
+  l.add(new Entry(91,"Thiruvaikuntham","Pandya Nadu","Srivaikuntam, Thoothukudi","Tamil Nadu","Lord Vishnu (Vaikunthanatha)",null));
+  l.add(new Entry(92,"Thiruvaragunamangai","Pandya Nadu","Natham, Thoothukudi","Tamil Nadu","Lord Vishnu (Vijayasana)",null));
+  l.add(new Entry(93,"Thirupuliankudi","Pandya Nadu","Thiruppulingudi, Thoothukudi","Tamil Nadu","Lord Vishnu (Kaisinavendan)",null));
+  l.add(new Entry(94,"Thirutholaivillimangalam","Pandya Nadu","Tholaivillimangalam, Thoothukudi","Tamil Nadu","Lord Vishnu (Devapiran & Aravindalochana)",null));
+  l.add(new Entry(95,"Thirukulandai","Pandya Nadu","Perungulam, Thoothukudi","Tamil Nadu","Lord Vishnu (Srinivasa)",null));
+  l.add(new Entry(96,"Thirukolur","Pandya Nadu","Thirukkolur, Thoothukudi","Tamil Nadu","Lord Vishnu (Vaithamanidhi)",null));
+  l.add(new Entry(97,"Thiruperai","Pandya Nadu","Thenthiruperai, Thoothukudi","Tamil Nadu","Lord Vishnu (Makara Nedunkuzhaikkadhan)",null));
+  l.add(new Entry(98,"Thirukurugur","Pandya Nadu","Alwarthirunagari, Thoothukudi","Tamil Nadu","Lord Vishnu (Adinatha)",null));
+  l.add(new Entry(99,"Thiruvilliputhur","Pandya Nadu","Srivilliputhur","Tamil Nadu","Lord Vishnu (Vadapatrasayi) & Goddess Andal","Srivilliputhur Andal Temple"));
+  l.add(new Entry(100,"Thiruthangal","Pandya Nadu","Thiruthangal, Virudhunagar","Tamil Nadu","Lord Vishnu (Nindra Narayana)",null));
+  l.add(new Entry(101,"Thirukoodal","Pandya Nadu","Madurai","Tamil Nadu","Lord Vishnu (Koodal Azhagar)","Koodal Azhagar Temple"));
+  l.add(new Entry(102,"Thirumaliruncholai","Pandya Nadu","Alagar Kovil, Madurai","Tamil Nadu","Lord Vishnu (Kallazhagar)","Alagar Kovil"));
+  l.add(new Entry(103,"Thirumogur","Pandya Nadu","Thirumogur, Madurai","Tamil Nadu","Lord Vishnu (Kalamegha)",null));
+  l.add(new Entry(104,"Thirukottiyur","Pandya Nadu","Thirukoshtiyur","Tamil Nadu","Lord Vishnu (Sowmya Narayana)","Thirukoshtiyur Sowmya Narayana Temple"));
+  l.add(new Entry(105,"Thirupullani","Pandya Nadu","Thiruppullani, Ramanathapuram","Tamil Nadu","Lord Vishnu (Kalyana Jagannatha)",null));
+  l.add(new Entry(106,"Thirumeyyam","Pandya Nadu","Thirumeyyam, Pudukkottai","Tamil Nadu","Lord Vishnu (Sathyagirinatha)",null));
+  l.add(new Entry(107,"Thirupparkadal","Celestial","Ocean of Milk (Ksheerabdhi)","Celestial","Lord Vishnu (Ksheerabdhinaatha)",null));
+  l.add(new Entry(108,"Thiruparamapadam","Celestial","Sri Vaikuntham","Celestial","Lord Vishnu (Paramapadanatha)",null));
+  return l; }
+ /** Tag existing temples / append missing Divya Desams. Returns count tagged+added. */
+ public static int mergeInto(List<Temple> all){ int count=0;
+  for(Entry e: entries()){ Temple found=null;
+   if(e.match!=null) for(Temple t: all) if(t.name.contains(e.match)){ found=t; break; }
+   String tag="Divya Desam #"+e.no+" - "+e.region+" - "+e.divya;
+   if(found!=null){ found.addTag(tag); }
+   else if(e.state.equals("Celestial")){ Temple t=new Temple(e.divya+" (Divya Desam)",e.city,e.state,e.deity,
+     "Celestial abode - no earthly darshan hours","-",
+     "One of the 2 celestial Divya Desams, beyond the earthly 106. No map location."); t.addTag(tag); all.add(t); }
+   else { Temple t=new Temple(e.divya+" Temple",e.city,e.state,e.deity,
+     "Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)",
+     "Morning and evening poojas / aarti (approx)",
+     "108 Divya Desam ("+e.region+") sung by the Alvars. Timings approximate - verify before visiting."); t.addTag(tag); all.add(t); }
+   count++; }
+  return count; }
 }
