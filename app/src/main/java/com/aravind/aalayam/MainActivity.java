@@ -124,7 +124,7 @@ public class MainActivity extends Activity {
         header.addView(tv(t.city+" • "+t.state,16,Color.rgb(255,220,180),true));
         root.addView(header);
 
-        if(!t.tags.isEmpty()) section(root,"COLLECTION",t.tags);
+        if(!t.tags.isEmpty()) section(root,"GROUPS / COLLECTIONS",t.tags);
         section(root,"DEITY",t.deity);
         section(root,"OPENING / DARSHAN HOURS (approx)",t.hours);
         section(root,"MAIN POOJAS / AARTIS",t.poojas);
