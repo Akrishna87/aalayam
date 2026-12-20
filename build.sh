@@ -77,6 +77,26 @@ fi
 # AGP needs to know where the SDK is.
 echo "sdk.dir=$ANDROID_HOME" > local.properties
 
+echo "== Unit tests (pure Java logic, incl. Nearby) =="
+# Run here so CI executes them too without a workflow-file change
+# (GitHub blocks apps from editing .github/workflows/).
+TEST_DIR="$(mktemp -d /tmp/aalayam-test.XXXXXX)"
+javac -encoding UTF-8 -d "$TEST_DIR" \
+  app/src/main/java/com/aravind/aalayam/Temple.java \
+  app/src/main/java/com/aravind/aalayam/TempleData.java \
+  app/src/main/java/com/aravind/aalayam/SearchLogic.java \
+  app/src/main/java/com/aravind/aalayam/OpenNow.java \
+  app/src/main/java/com/aravind/aalayam/UserData.java \
+  app/src/main/java/com/aravind/aalayam/Appearance.java \
+  app/src/main/java/com/aravind/aalayam/Nearby.java \
+  app/src/test/java/com/aravind/aalayam/SearchLogicTest.java \
+  app/src/test/java/com/aravind/aalayam/AppearanceTest.java \
+  app/src/test/java/com/aravind/aalayam/NearbyTest.java
+java -cp "$TEST_DIR" com.aravind.aalayam.SearchLogicTest | tail -1
+java -cp "$TEST_DIR" com.aravind.aalayam.AppearanceTest | tail -1
+java -cp "$TEST_DIR" com.aravind.aalayam.NearbyTest | tail -1
+rm -rf "$TEST_DIR"
+
 echo "== Building optimised APK with Gradle (Compose, R8 release, debug-signed) =="
 if [ -n "$INIT_SCRIPT" ]; then
   "$GRADLE" --no-daemon -I "$INIT_SCRIPT" "${OFFLINE_ARGS[@]}" :app:assembleRelease
