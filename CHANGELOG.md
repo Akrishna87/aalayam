@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3 — 2026-12-20
+- Themes & colour customisation (Settings → Appearance), modelled on Aravind's Sievr app: 12 app-colour skins (Aalayam maroon default, Temple Gold, Peacock, Lotus, Sunset, Forest, Ruby, Lagoon, Sandalwood, Slate, Ocean, Royal Indigo) — one accent recolours headers, buttons, chips and cards app-wide, instantly, with live preview
+- Background tint None / Light / Strong; theme mode Follow phone / Light / Dark / Pure black; text size (Small–Extra large, multiplies phone font scale) and font choices (Aalayam, System, Serif, Condensed, Monospace, Handwritten) — all persisted on phone
+- Bonus beyond Sievr's presets: Custom colour via hue slider
+- Pure logic in Appearance.java (unit-tested: skins, modes, tint/font validation, contrast picks, hue round-trip); version 2.3 (versionCode 10), same package/signing key, installs over 2.2
+
 ## 2.2 — 2026-12-20
 - Settings tab (5th bottom-nav item): app name, version, temple/favourite/recent counts, about + timings note
 - Favourites import/export for moving to a new phone: export favourites + recently viewed to a JSON file (Storage Access Framework, no permission), share the backup via the share sheet (WhatsApp/Drive/…), import from file with Merge or Replace choice and a summary (added / already there / skipped unknown temples)
