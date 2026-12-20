@@ -18,3 +18,6 @@ v1 timings are **approximate, commonly published darshan hours** for major templ
 
 ## Future live data
 A future version could fetch verified timings from official temple APIs/feeds where they exist. Until then, offline curated data + the in-app "verify before visiting" warning is the honest approach.
+
+## Divya Desams & maps (v1.2)
+The 108 Divya Desams follow the traditional regional list (Chola Nadu 40, Nadu Nadu 2, Thondai Nadu 22, Vada Nadu 11, Malai Nadu 13, Pandya Nadu 18, celestial 2). Newly added Divya Desams use generic approximate darshan hours (~6 AM-12 PM, ~4-8:30 PM) marked approximate until verified per temple. Google Maps links use stored coordinates where reasonably known (Arupadai Veedu), otherwise a temple+city search query, which Google resolves to the place; no API key or location permission is used.
