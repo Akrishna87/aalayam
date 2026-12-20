@@ -15,8 +15,8 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 MIN_SDK=26          # Android 8.0 Oreo
 TARGET_SDK=34       # Android 14
-VERSION_CODE=4
-VERSION_NAME="1.2.1"
+VERSION_CODE=5
+VERSION_NAME="1.3"
 
 OUT=build
 rm -rf "$OUT"
