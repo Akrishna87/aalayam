@@ -4,7 +4,7 @@
 
 Aalayam is a small native Android app to browse famous Hindu temples across India and see their approximate opening / darshan hours and main pooja / aarti times. Built for Aravind, by Chitti (the app factory 🏭).
 
-> **Honest scope (v2.4):** Aalayam does **not** literally contain every temple in India — that is hundreds of thousands of temples. v2.4 ships a curated list of **294 temples**, including all **108 Divya Desams** (106 earthly + Thirupparkadal & Thiruparamapadam, the 2 celestial), the **Arupadai Veedu** (6 Murugan abodes), **Navagraha temples of Tamil Nadu (9)**, **Pancha Bhoota Sthalams (5)**, **Jyotirlingas (12)**, **Shakti Peethams in app (21 of the traditional 51/108)**, **Sapta Puri (7)**, **Char Dham (4)**, **Pancharama Kshetras (5)**, **Ashta Vinayak (8)** and **Sapta Vidanga Thyagaraja temples (7)**, across across Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala, Maharashtra, Gujarat, Uttar Pradesh, Uttarakhand, Odisha, West Bengal, Assam, Jammu & Kashmir, Rajasthan, Madhya Pradesh, Delhi, Himachal Pradesh, Punjab, Goa, Chhattisgarh, Haryana, Bihar, Jharkhand and Tripura. More temples can be added easily (see *Adding a temple*).
+> **Honest scope (v2.5):** Aalayam does **not** literally contain every temple in India — that is hundreds of thousands of temples. v2.5 ships a curated list of **357 temples**, including all **108 Divya Desams** (106 earthly + Thirupparkadal & Thiruparamapadam, the 2 celestial), the **Arupadai Veedu** (6 Murugan abodes), **Navagraha temples of Tamil Nadu (9)**, **Pancha Bhoota Sthalams (5)**, **Jyotirlingas (12)**, **all 51 Shakti Peethams (Tantra Chudamani list)**, **Sapta Puri (7)**, **Char Dham (4)**, **Pancharama Kshetras (5)**, **Ashta Vinayak (8)** and **Sapta Vidanga Thyagaraja temples (7)**, across across Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala, Maharashtra, Gujarat, Uttar Pradesh, Uttarakhand, Odisha, West Bengal, Assam, Jammu & Kashmir, Rajasthan, Madhya Pradesh, Delhi, Himachal Pradesh, Punjab, Goa, Chhattisgarh, Haryana, Bihar, Jharkhand and Tripura. More temples can be added easily (see *Adding a temple*).
 
 > ⚠️ **Timings disclaimer:** All timings are approximate, based on commonly published darshan hours. Temple timings change on festivals, eclipses, special pooja days and seasons. **Please verify before visiting** — ideally on the temple's official site / trust office.
 
@@ -17,7 +17,7 @@ Aalayam is a small native Android app to browse famous Hindu temples across Indi
 - 🟢 "Open now?" pill (approx, from phone time; seasonal/celestial show "Hours vary")
 
 - 🔍 Search by temple name, city, state or deity (e.g. `Murugan`, `Chennai`, `Shiva`)
-- 🏷️ Collection chips (horizontal scroll): All Temples / Arupadai Veedu (6) / Divya Desams (108) / Navagraha (9) / Pancha Bhoota (5) / Jyotirlingas (12) / Shakti Peethams (21) / Sapta Puri (7) / Char Dham (4) / Pancharama (5) / Ashta Vinayak (8) / Sapta Vidanga (7), plus filter chips by state. Detail screen shows all group memberships (e.g. Thirunallar = Navagraha Sani + Sapta Vidanga)
+- 🏷️ Collection chips (horizontal scroll): All Temples / Arupadai Veedu (6) / Divya Desams (108) / Navagraha (9) / Pancha Bhoota (5) / Jyotirlingas (12) / Shakti Peethams (51) / Sapta Puri (7) / Char Dham (4) / Pancharama (5) / Ashta Vinayak (8) / Sapta Vidanga (7), plus filter chips by state. Detail screen shows all group memberships (e.g. Thirunallar = Navagraha Sani + Sapta Vidanga)
 - 📍 "Open in Google Maps" button on every earthly temple (coordinates where known, otherwise temple+city search; opens Maps app, no API key, no permission needed for the link itself)
 - 🛕 Temple cards with city, deity and opening hours
 - 📄 Detail screen: deity, darshan hours, main poojas/aartis, good-to-know notes
@@ -98,7 +98,7 @@ app/src/main/java/com/aravind/aalayam/
 ├── OpenNow.java        # Pure open-now logic over approximate hours (unit-tested)
 ├── UserData.java       # Pure favourites/recents/sort/share logic (unit-tested)
 ├── Temple.java         # Plain data model (name, city, state, deity, hours, poojas, note)
-├── TempleData.java     # Curated dataset + 108 Divya Desams merge + temple groups (294 temples)
+├── TempleData.java     # Curated dataset + 108 Divya Desams merge + temple groups (357 temples)
 └── SearchLogic.java    # Pure search/filter logic (unit-tested)
 app/src/test/java/com/aravind/aalayam/
 ├── SearchLogicTest.java
