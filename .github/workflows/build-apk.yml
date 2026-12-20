@@ -33,7 +33,7 @@ jobs:
           # Ensure the platform/build-tools versions build.sh expects.
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
             "platforms;android-34" "build-tools;34.0.0" >/dev/null || true
-          ./build.sh
+          bash build.sh
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
