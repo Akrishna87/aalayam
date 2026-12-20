@@ -1,13 +1,14 @@
 # Roadmap
 
-## v1.2 (this release)
-- 269 temples: all 108 Divya Desams + Arupadai Veedu collections, Google Maps link per temple
-- Search + collection/state filters, detail screen, offline, no permissions
+## v1.3 (this release)
+- 294 temples with temple-group collections: Arupadai Veedu, 108 Divya Desams, Navagraha TN (9), Pancha Bhoota (5), Jyotirlingas (12), Shakti Peethams in app (21), Sapta Puri (7), Char Dham (4), Pancharama (5), Ashta Vinayak (8), Sapta Vidanga (7)
+- Search + collection/state filters, Google Maps link per temple, detail screen, offline, no permissions
 
 ## Next
 - [x] More temples: Tamil Nadu expansion, all 12 Jyotirlingas, Arupadai Veedu complete, Pancha Bhoota complete, more Shakti Peethams / Divya Desams (v1.1)
 - [x] 108 Divya Desams checklist + Arupadai Veedu filter + Maps links (v1.2)
-- [ ] Even more temples: district-wise TN deep coverage, remaining Shakti Peethams
+- [x] Temple groups: Navagraha, Pancha Bhoota, Jyotirlingas, Shakti Peethams, Sapta Puri, Char Dham, Pancharama, Ashta Vinayak, Sapta Vidanga (v1.3)
+- [ ] Even more temples: district-wise TN deep coverage, remaining Shakti Peethams, Nava Narasimha, Panch Kedar
 - [ ] Favourites (stored locally on phone)
 - [ ] "Open now?" indicator based on phone time vs approximate hours
 - [ ] Festival / special-day notes per temple
