@@ -77,15 +77,15 @@ fi
 # AGP needs to know where the SDK is.
 echo "sdk.dir=$ANDROID_HOME" > local.properties
 
-echo "== Building debug APK with Gradle (Compose) =="
+echo "== Building optimised APK with Gradle (Compose, R8 release, debug-signed) =="
 if [ -n "$INIT_SCRIPT" ]; then
-  "$GRADLE" --no-daemon -I "$INIT_SCRIPT" "${OFFLINE_ARGS[@]}" :app:assembleDebug
+  "$GRADLE" --no-daemon -I "$INIT_SCRIPT" "${OFFLINE_ARGS[@]}" :app:assembleRelease
 else
-  "$GRADLE" --no-daemon :app:assembleDebug
+  "$GRADLE" --no-daemon :app:assembleRelease
 fi
 
 mkdir -p build
-cp app/build/outputs/apk/debug/app-debug.apk build/aalayam-debug.apk
+cp app/build/outputs/apk/release/app-release.apk build/aalayam-debug.apk
 
 echo "== Verifying =="
 BT="$ANDROID_HOME/build-tools/34.0.0"
