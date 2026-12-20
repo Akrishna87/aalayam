@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4 — 2026-12-20 (local build; GitHub push pending Aravind's approval)
+- Modern UI: gradient header, rounded elevated cards with temple-initial avatars, group/status pills, bottom navigation (Home / Groups / Favourites / Recent), Groups tab with collection cards, dark mode following system
+- Favourites: star any temple, saved on phone (SharedPreferences), Favourites tab
+- "Open now?" indicator (approx): green/red/grey pill from phone time vs approximate hours; seasonal/celestial/unparseable shows "Hours vary", never guessed
+- Recently viewed tab (last 12), share temple (name/city/hours/Maps link), sort by name or state, search clear button, efficient ListView
+- Modern detail screen: status pill, group pills, section cards, Maps / Share / Save actions
+- Version bump to 1.4 (versionCode 6); same persistent debug signing key, installs over v1.3
+
 ## 1.3 — 2026-12-20
 - Temple groups (collections) like Arupadai Veedu, as suggested by Aravind: Navagraha temples of Tamil Nadu (9, graha-tagged), Pancha Bhoota Sthalams (5, element-tagged), Jyotirlingas (12), Shakti Peethams in app (21), Sapta Puri (7), Char Dham (4), Pancharama Kshetras (5), Ashta Vinayak Maharashtra (8), Sapta Vidanga Thyagaraja temples (7)
 - 25 new temples added (294 total); existing temples tagged in place, no duplicates; detail screen shows all group memberships
