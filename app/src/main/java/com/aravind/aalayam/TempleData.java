@@ -181,6 +181,32 @@ public class TempleData {
   l.add(new Temple("Kalkaji Temple","Delhi","Delhi","Goddess Kalika","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Navratri crowded."));
   l.add(new Temple("Chhatarpur Temple","Delhi","Delhi","Goddess Katyayani","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Large South Delhi temple complex."));
   l.add(new Temple("Laxminarayan Temple (Birla Mandir)","Delhi","Delhi","Lord Vishnu & Goddess Lakshmi","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Connaught Place landmark."));
+  // v1.3 group temples: Navagraha, Pancharama, Ashta Vinayak, Sapta Vidanga additions
+  l.add(new Temple("Suryanar Koil","Suryanar Koil, Kumbakonam","Tamil Nadu","Lord Shiva (Suryanarayana) & Surya","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Navagraha Surya sthalam; only TN Navagraha temple with Surya as main graha deity."));
+  l.add(new Temple("Thingalur Chandran Temple (Kailasanathar)","Thingalur, Thanjavur","Tamil Nadu","Lord Shiva & Chandra (Moon)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Navagraha Chandra sthalam."));
+  l.add(new Temple("Thiruvengadu Swetharanyeswarar Temple","Thiruvengadu, Mayiladuthurai","Tamil Nadu","Lord Shiva & Budhan (Mercury)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Navagraha Budhan sthalam."));
+  l.add(new Temple("Alangudi Apatsahayeswarar Temple","Alangudi, Thiruvarur","Tamil Nadu","Lord Shiva & Guru (Jupiter)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Navagraha Guru sthalam; Guru peyarchi famous."));
+  l.add(new Temple("Kanjanur Agniswarar Temple","Kanjanur, Kumbakonam","Tamil Nadu","Lord Shiva & Sukran (Venus)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Navagraha Sukran sthalam."));
+  l.add(new Temple("Thirunageswaram Naganathar Temple","Thirunageswaram, Kumbakonam","Tamil Nadu","Lord Shiva & Rahu","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Navagraha Rahu sthalam; milk abhishekam turning blue tradition."));
+  l.add(new Temple("Keezhperumpallam Naganathar Temple","Keezhperumpallam, Mayiladuthurai","Tamil Nadu","Lord Shiva & Kethu","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Navagraha Kethu sthalam."));
+  l.add(new Temple("Amaravati Amareswara Temple","Amaravati","Andhra Pradesh","Lord Shiva (Amareswara)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Pancharama Kshetra on Krishna river bank."));
+  l.add(new Temple("Draksharamam Bhimeswara Temple","Draksharamam","Andhra Pradesh","Lord Shiva (Bhimeswara)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Pancharama Kshetra; Daksha yagna legend."));
+  l.add(new Temple("Palakollu Ksheera Ramalingeswara Temple","Palakollu","Andhra Pradesh","Lord Shiva (Ksheera Ramalingeswara)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Pancharama Kshetra."));
+  l.add(new Temple("Bhimavaram Somarama Temple","Bhimavaram","Andhra Pradesh","Lord Shiva (Somarama)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Pancharama Kshetra."));
+  l.add(new Temple("Samalkot Kumararama Temple","Samalkot","Andhra Pradesh","Lord Shiva (Kumararama)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Pancharama Kshetra."));
+  l.add(new Temple("Morgaon Mayureshwar Temple","Morgaon","Maharashtra","Lord Ganesha","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Ashta Vinayak; considered the foremost, peacock vahana legend."));
+  l.add(new Temple("Siddhatek Siddhivinayak Temple","Siddhatek","Maharashtra","Lord Ganesha","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Ashta Vinayak on Bhima river bank."));
+  l.add(new Temple("Pali Ballaleshwar Temple","Pali","Maharashtra","Lord Ganesha","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Ashta Vinayak; Ballala devotee legend."));
+  l.add(new Temple("Mahad Varadvinayak Temple","Mahad","Maharashtra","Lord Ganesha","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Ashta Vinayak near Khopoli."));
+  l.add(new Temple("Theur Chintamani Temple","Theur, Pune","Maharashtra","Lord Ganesha","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Ashta Vinayak; Chintamani form."));
+  l.add(new Temple("Lenyadri Girijatmaj Temple","Lenyadri, Junnar","Maharashtra","Lord Ganesha","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Ashta Vinayak in Buddhist-era caves; hill climb."));
+  l.add(new Temple("Ozar Vighnahar Temple","Ozar, Junnar","Maharashtra","Lord Ganesha","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Ashta Vinayak; Vighnahar, remover of obstacles."));
+  l.add(new Temple("Ranjangaon Mahaganapati Temple","Ranjangaon, Pune","Maharashtra","Lord Ganesha","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Ashta Vinayak; Mahaganapati form."));
+  l.add(new Temple("Thirukkuvalai Brahmapureeswarar Temple","Thirukkuvalai","Tamil Nadu","Lord Shiva (Thyagaraja)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Sapta Vidanga Thyagaraja temple."));
+  l.add(new Temple("Nagapattinam Kayarohanaswamy Temple","Nagapattinam","Tamil Nadu","Lord Shiva (Thyagaraja)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Sapta Vidanga Thyagaraja temple."));
+  l.add(new Temple("Thirukarayil Kannayiranathar Temple","Thirukarayil","Tamil Nadu","Lord Shiva (Thyagaraja)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Sapta Vidanga Thyagaraja temple."));
+  l.add(new Temple("Thiruvaimur Vaimurnathar Temple","Thiruvaimur","Tamil Nadu","Lord Shiva (Thyagaraja)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Sapta Vidanga Thyagaraja temple."));
+  l.add(new Temple("Vedaranyam Vedaranyeswarar Temple","Vedaranyam","Tamil Nadu","Lord Shiva (Thyagaraja)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Sapta Vidanga Thyagaraja temple (Thirumaraikadu); seashore town."));
   // Arupadai Veedu: the six abodes of Lord Murugan
   tagArupadai(l,"Thiruparankundram",9.8719,78.0700);
   tagArupadai(l,"Tiruchendur Murugan",8.4958,78.1286);
@@ -190,7 +216,74 @@ public class TempleData {
   tagArupadai(l,"Pazhamudircholai Murugan",10.0833,78.2167);
   // 108 Divya Desams: tag overlaps, append the rest (incl. 2 celestial)
   DivyaDesamData.mergeInto(l);
+
+  // ---- v1.3 temple groups (collections) ----
+  // Navagraha temples of Tamil Nadu (9), tagged with graha
+  tag(l,"Suryanar Koil","Navagraha - Surya (Sun)");
+  tag(l,"Thingalur Chandran","Navagraha - Chandra (Moon)");
+  tag(l,"Vaitheeswaran Koil","Navagraha - Angaraka (Mars)");
+  tag(l,"Thiruvengadu Swetharanyeswarar","Navagraha - Budhan (Mercury)");
+  tag(l,"Alangudi Apatsahayeswarar","Navagraha - Guru (Jupiter)");
+  tag(l,"Kanjanur Agniswarar","Navagraha - Sukran (Venus)");
+  tag(l,"Thirunallar Saneeswarar","Navagraha - Sani (Saturn)");
+  tag(l,"Thirunageswaram Naganathar","Navagraha - Rahu");
+  tag(l,"Keezhperumpallam Naganathar","Navagraha - Kethu");
+  // Pancha Bhoota Sthalams (5 elements)
+  tag(l,"Ekambareswarar Temple","Pancha Bhoota - Earth (Prithvi)");
+  tag(l,"Jambukeswarar Temple","Pancha Bhoota - Water (Appu)");
+  tag(l,"Arunachaleswarar Temple","Pancha Bhoota - Fire (Agni)");
+  tag(l,"Srikalahasti Temple","Pancha Bhoota - Air (Vayu)");
+  tag(l,"Nataraja Temple","Pancha Bhoota - Space (Akasha)");
+  // Sapta Puri (7 sacred cities), representative temple each
+  tag(l,"Ram Mandir","Sapta Puri - Ayodhya");
+  tag(l,"Krishna Janmabhoomi Temple","Sapta Puri - Mathura");
+  tag(l,"Har Ki Pauri","Sapta Puri - Haridwar");
+  tag(l,"Kashi Vishwanath Temple","Sapta Puri - Kashi (Varanasi)");
+  tag(l,"Kamakshi Amman Temple","Sapta Puri - Kanchipuram");
+  tag(l,"Mahakaleshwar Temple","Sapta Puri - Ujjain");
+  tag(l,"Dwarkadhish Temple","Sapta Puri - Dwarka");
+  // Char Dham (4)
+  tag(l,"Badrinath Temple","Char Dham - Badrinath");
+  tag(l,"Dwarkadhish Temple","Char Dham - Dwarka");
+  tag(l,"Jagannath Temple","Char Dham - Puri");
+  tag(l,"Ramanathaswamy Temple","Char Dham - Rameswaram");
+  // Jyotirlingas (12)
+  for(String n:new String[]{"Somnath Temple","Mallikarjuna Temple","Mahakaleshwar Temple","Omkareshwar Temple",
+      "Kedarnath Temple","Bhimashankar Temple","Kashi Vishwanath Temple","Trimbakeshwar Temple",
+      "Vaidyanath Temple","Nageshwar Temple","Ramanathaswamy Temple","Grishneshwar Temple"})
+      tag(l,n,"Jyotirlinga");
+  // Shakti Peethams already in the app (honest count, not all 51/108)
+  for(String n:new String[]{"Kamakshi Amman Temple","Mallikarjuna Temple","Mahalakshmi Temple","Ambaji Temple",
+      "Kalighat Kali Temple","Kamakhya Temple","Jwalamukhi Temple","Chintpurni Temple","Tulja Bhavani Temple",
+      "Mahalaxmi Temple","Pavagadh Mahakali Temple","Harsiddhi Temple","Vindhyavasini Temple",
+      "Tara Tarini Temple","Biraja Temple","Patan Devi Temple","Rajrappa Chinnamasta Temple",
+      "Tripura Sundari Temple","Jogulamba Temple","Brajeshwari Temple","Danteshwari Temple"})
+      tag(l,n,"Shakti Peetham");
+  // Pancharama Kshetras (5)
+  for(String n:new String[]{"Amaravati Amareswara","Draksharamam Bhimeswara","Palakollu Ksheera",
+      "Bhimavaram Somarama","Samalkot Kumararama"}) tag(l,n,"Pancharama Kshetra");
+  // Ashta Vinayak, Maharashtra (8)
+  tag(l,"Morgaon Mayureshwar","Ashta Vinayak - Morgaon");
+  tag(l,"Siddhatek Siddhivinayak","Ashta Vinayak - Siddhatek");
+  tag(l,"Pali Ballaleshwar","Ashta Vinayak - Pali");
+  tag(l,"Mahad Varadvinayak","Ashta Vinayak - Mahad");
+  tag(l,"Theur Chintamani","Ashta Vinayak - Theur");
+  tag(l,"Lenyadri Girijatmaj","Ashta Vinayak - Lenyadri");
+  tag(l,"Ozar Vighnahar","Ashta Vinayak - Ozar");
+  tag(l,"Ranjangaon Mahaganapati","Ashta Vinayak - Ranjangaon");
+  // Sapta Vidanga Thyagaraja temples (7)
+  tag(l,"Thyagaraja Temple","Sapta Vidanga - Thiruvarur");
+  tag(l,"Thirukkuvalai Brahmapureeswarar","Sapta Vidanga - Thirukkuvalai");
+  tag(l,"Nagapattinam Kayarohanaswamy","Sapta Vidanga - Nagapattinam");
+  tag(l,"Thirukarayil Kannayiranathar","Sapta Vidanga - Thirukarayil");
+  tag(l,"Thiruvaimur Vaimurnathar","Sapta Vidanga - Thiruvaimur");
+  tag(l,"Vedaranyam Vedaranyeswarar","Sapta Vidanga - Thirumaraikadu (Vedaranyam)");
+  tag(l,"Thirunallar Saneeswarar","Sapta Vidanga - Thirunallar");
   return l; }
+ static void tag(List<Temple> l,String namePart,String tag){
+  for(Temple t:l) if(t.name.contains(namePart)){ t.addTag(tag); return; }
+  throw new IllegalStateException("group tag target not found: "+namePart);
+ }
  static void tagArupadai(List<Temple> l,String namePart,double lat,double lng){
   for(Temple t:l) if(t.name.contains(namePart)){ t.addTag("Arupadai Veedu"); t.lat=lat; t.lng=lng; return; }
  }
