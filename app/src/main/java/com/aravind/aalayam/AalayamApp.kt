@@ -27,6 +27,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -49,6 +50,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -333,9 +335,12 @@ fun setAalayamContent(activity: ComponentActivity) {
     }
 }
 
+// Short labels so all six tabs fit on narrow phones without wrapping
+// (v2.4.1: "Favourites" wrapped to two lines). Screen titles keep the
+// full names ("Favourites", "Near me").
 private enum class Tab(val label: String, val icon: String) {
-    HOME("Home", "⌂"), NEARBY("Near me", "◎"), GROUPS("Groups", "❖"),
-    FAVOURITES("Favourites", "★"), RECENT("Recent", "◷"), SETTINGS("Settings", "⚙")
+    HOME("Home", "⌂"), NEARBY("Near", "◎"), GROUPS("Groups", "❖"),
+    FAVOURITES("Saved", "★"), RECENT("Recent", "◷"), SETTINGS("Settings", "⚙")
 }
 
 @Composable
@@ -404,26 +409,8 @@ private fun AalayamApp(appearance: AppearanceState, onAppearance: (AppearanceSta
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
-            NavigationBar(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                tonalElevation = 0.dp
-            ) {
-                Tab.values().forEach { tb ->
-                    NavigationBarItem(
-                        selected = tab == tb && detail == null,
-                        onClick = { tab = tb; detail = null },
-                        icon = {
-                            Text(tb.icon, fontSize = 20.sp,
-                                color = if (tab == tb && detail == null)
-                                    MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.onSurfaceVariant)
-                        },
-                        label = { Text(tb.label) },
-                        colors = NavigationBarItemDefaults.colors(
-                            indicatorColor = MaterialTheme.colorScheme.primaryContainer
-                        )
-                    )
-                }
+            BottomNav(selected = if (detail == null) tab else null) { tb ->
+                tab = tb; detail = null
             }
         }
     ) { padding ->
@@ -477,6 +464,63 @@ private fun AalayamApp(appearance: AppearanceState, onAppearance: (AppearanceSta
                     appearance = appearance, onAppearance = onAppearance,
                     onApplyImport = { f, r -> applyImport(f, r) }
                 )
+            }
+        }
+    }
+}
+
+// ---------- Bottom navigation (v2.4.1) ----------
+// Six tabs are too many for stock NavigationBarItem label sizing on narrow
+// phones ("Favourites" wrapped, labels sat unevenly). This keeps the
+// Material 3 look — indicator pill behind the selected icon, label below —
+// with equal-weight cells, short labels, and single-line text that can
+// never wrap, whatever the screen width or font scale.
+@Composable
+private fun BottomNav(selected: Tab?, onSelect: (Tab) -> Unit) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shadowElevation = 8.dp
+    ) {
+        Row(
+            Modifier.fillMaxWidth().navigationBarsPadding()
+                .padding(horizontal = 4.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Tab.values().forEach { tb ->
+                val isSelected = selected == tb
+                val tint = if (isSelected) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.onSurfaceVariant
+                Column(
+                    Modifier.weight(1f)
+                        .clip(RoundedCornerShape(16.dp))
+                        .selectable(selected = isSelected, role = Role.Tab) { onSelect(tb) }
+                        .padding(vertical = 4.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Box(
+                        Modifier.size(width = 44.dp, height = 28.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(
+                                if (isSelected)
+                                    MaterialTheme.colorScheme.primaryContainer
+                                else Color.Transparent
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(tb.icon, fontSize = 18.sp, color = tint, maxLines = 1)
+                    }
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        tb.label,
+                        fontSize = 11.sp,
+                        lineHeight = 13.sp,
+                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                        color = tint,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
         }
     }
@@ -1159,6 +1203,7 @@ private fun GroupsScreen(
 }
 
 // ---------- Temple card ----------
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TempleCard(ui: TempleUi, onToggleFav: (Temple) -> Unit, onOpen: (Temple) -> Unit) {
     val t = ui.temple
@@ -1185,18 +1230,21 @@ private fun TempleCard(ui: TempleUi, onToggleFav: (Temple) -> Unit, onOpen: (Tem
                 Text(t.name, style = MaterialTheme.typography.titleMedium,
                     maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.height(2.dp))
+                // Wrap (don't truncate) so long city/state names stay readable.
                 Text("${t.city}  •  ${t.state}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.secondary,
                     fontWeight = FontWeight.SemiBold,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(t.deity, style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.height(10.dp))
-                Row(
+                // FlowRow: pills wrap to the next line instead of squeezing
+                // the distance pill off the card edge (v2.4 screenshot).
+                FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     StatusPill(ui.status)
                     if (ui.distanceKm != null) {
@@ -1207,7 +1255,7 @@ private fun TempleCard(ui: TempleUi, onToggleFav: (Temple) -> Unit, onOpen: (Tem
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                                 fontWeight = FontWeight.SemiBold,
-                                maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                maxLines = 1, softWrap = false)
                         }
                     }
                     if (ui.firstTag.isNotEmpty()) {
@@ -1217,7 +1265,7 @@ private fun TempleCard(ui: TempleUi, onToggleFav: (Temple) -> Unit, onOpen: (Tem
                                 Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onTertiaryContainer,
-                                maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                maxLines = 1, softWrap = false)
                         }
                     }
                 }
@@ -1252,7 +1300,7 @@ private fun StatusPill(status: OpenNow.Status) {
             Text(OpenNow.label(status),
                 style = MaterialTheme.typography.labelSmall,
                 color = if (dark) Color(0xFFF3E7DA) else fg,
-                fontWeight = FontWeight.SemiBold)
+                fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
         }
     }
 }
