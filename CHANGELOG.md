@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.6 — 2026-12-21
+- Daily temple batch: **Karnataka, 36 new temples, 393 total** (Karnataka now 49)
+- Bengaluru: Bull Temple (Basavanagudi), ISKCON Rajajinagar, Banashankari Amma, Gavi Gangadhareshwara, Someshwara Ulsoor
+- Mysuru/south: Srirangapatna Ranganathaswamy, Somnathapura Keshava (heritage), Talakadu Vaidyanatheshwara, Himavad Gopalaswamy (Gundlupet), Male Mahadeshwara Hills
+- Hoysala/Malnad/Kodagu: Belur Chennakeshava, Halebidu Hoysaleswara, Kalasa Kalaseshwara, Sigandur Chowdeshwari, Talacauvery, Bhagamandala Bhagandeshwara
+- Bengaluru north/east: Devarayanadurga, Goravanahalli Mahalakshmi, Shivagange, Ghati Subramanya, Bhoga Nandeeshwara (Nandi), Kolar Someshwara, Kurudumale Ganapathi
+- Coast: Mangaladevi + Kadri Manjunatha (Mangaluru), Polali Rajarajeshwari, Anegudde Vinayaka, Idagunji Mahaganapati, Sirsi Marikamba, Banavasi Madhukeshwara
+- North: Hampi Vittala (heritage), Anjanadri Hanuman (Anegundi), Badami Banashankari, Kudalasangama Sangamanatha, Saundatti Yellamma, Sharana Basaveshwara (Kalaburagi)
+- Approximate timings labelled honestly; Near-me coordinates added for every new city (100% earthly coverage kept, unit-tested); tests assert 393 temples / 49 Karnataka
+- Version 2.6 (versionCode 14), same package/signing key, installs over 2.5
+
 ## 2.5 — 2026-12-20
 - Temple expansion batch 1 (Aravind's order: Chennai local + Shakti Peethams full, then state batches): **63 new temples, 357 total**
 - Chennai local: 26 temples added (Thiruvottiyur Thyagaraja, George Town Kalikambal/Kandhakottam/Kachaleeswarar, Kundrathur Murugan, Mangadu Kamakshi, Thirumazhisai, Thirumullaivoyal (Avadi side), Porur, Kovur, Nungambakkam, Mylapore Mundakakanni/Velleeswarar, Besant Nagar Murugan, Velachery, Saidapet, Purasawalkam, Villivakkam, Anna Nagar Ayyappa, Koyambedu, Thiruporur, Thirukazhukundram, Singaperumal Koil, Madurantakam, Sriperumbudur, Mahabalipuram Shore Temple) with approximate timings and Near-me coordinates
