@@ -383,6 +383,39 @@ public class Nearby {
         put("Kottayam", 9.5916, 76.5222);
         put("Palakkad", 10.7867, 76.6548);
         put("Malappuram", 11.0510, 76.0711);
+        // v2.7 Kerala batch
+        put("Thiruvallam", 8.4350, 76.9780);
+        put("Varkala", 8.7380, 76.7160);
+        put("Ochira", 9.1320, 76.5130);
+        put("Sasthamkotta", 9.0440, 76.6280);
+        put("Ambalapuzha", 9.3820, 76.3680);
+        put("Chettikulangara", 9.2600, 76.5500);
+        put("Mavelikkara", 9.2600, 76.5500);
+        put("Malayalapuzha", 9.2780, 76.8270);
+        put("Pandalam", 9.2270, 76.6790);
+        put("Erumeli", 9.5070, 76.8480);
+        put("Ettumanoor", 9.6710, 76.5640);
+        put("Vaikom", 9.7500, 76.3960);
+        put("Panachikkad", 9.5280, 76.5500);
+        put("Kumily", 9.6030, 77.1610);
+        put("Tripunithura", 9.9440, 76.3490);
+        put("Aluva", 10.1070, 76.3550);
+        put("Thriprayar", 10.4170, 76.1020);
+        put("Irinjalakuda", 10.3430, 76.2160);
+        put("Payammal", 10.3300, 76.2330);
+        put("Mammiyoor", 10.5970, 76.0370);
+        put("Kalpathy", 10.7970, 76.6480);
+        put("Angadipuram", 10.9880, 76.1920);
+        put("Kadampuzha", 10.9210, 75.9670);
+        put("Alathiyur", 10.9180, 75.9270);
+        put("Kozhikode", 11.2580, 75.7800);
+        put("Vadakara", 11.5900, 75.5910);
+        put("Thirunelly", 11.9100, 76.0000);
+        put("Mananthavady", 11.8010, 76.0040);
+        put("Taliparamba", 12.0390, 75.3610);
+        put("Kottiyoor", 11.8800, 75.8800);
+        put("Madhur", 12.5500, 75.0200);
+        put("Ananthapura", 12.5940, 75.0460);
         // Karnataka
         put("Udupi", 13.3409, 74.7421);
         put("Kukke Subramanya", 12.6633, 75.6167);
@@ -551,7 +584,7 @@ public class Nearby {
         put("Ganjam", 19.3500, 85.0800);
         put("Kolkata", 22.5726, 88.3639);
         put("Howrah (Belur)", 22.6322, 88.3575);
-        put("Belur", 22.6322, 88.3575);
+        put("Howrah", 22.6322, 88.3575); // Belur Math; plain "Belur" is Karnataka Hoysala town above
         put("Mayapur", 23.4233, 88.3883);
         put("Tarakeshwar", 22.8833, 88.0167);
         put("Tarapith", 24.1167, 87.8000);
