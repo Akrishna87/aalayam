@@ -30,3 +30,6 @@ The Shakti Peethams collection follows the **51-entry Tantra Chudamani (Peethani
 
 ## Karnataka batch (v2.6, 2026-12-21)
 Daily temple batch 1 of the state-wise series: 36 well-known Karnataka temples (Bengaluru, Mysuru region, Hoysala, Malnad, Kodagu, coast, north Karnataka) added to the 13 already in the app. Entries use generic approximate darshan hours (~6 AM-12 PM, ~4-8:30 PM) marked approximate until verified per temple; heritage monuments (Somnathapura Keshava, Hampi Vittala) are labelled as heritage sites with no regular pooja, and access-restricted sites (Himavad Gopalaswamy forest entry, Sigandur ferry) say so in-app. Near-me coordinates are approximate town centres in `Nearby.java`.
+
+## Kerala batch (v2.7, 2026-12-22)
+Daily temple batch 2 of the state-wise series: 36 well-known Kerala temples (Thiruvananthapuram/south, central Kerala, Ernakulam/Thrissur incl. the Nalambalam Rama-brothers set, Malabar and Kasaragod) added to the 19 already in the app. Entries use generic approximate darshan hours (~6 AM-12 PM, ~4-8:30 PM) marked approximate until verified per temple; seasonal/restricted access is stated in-app (Mangala Devi Kumily opens only on Chitra Pournami, Kottiyoor Vaisakha festival shrine, Rajarajeshwara entry tradition). Near-me coordinates are approximate town centres in `Nearby.java`.
