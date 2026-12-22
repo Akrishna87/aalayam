@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.7 — 2026-12-22
+- Daily temple batch: **Kerala, 36 new temples, 429 total** (Kerala now 55)
+- Thiruvananthapuram/south: Pazhavangadi Ganapathy, Thiruvallam Parasurama, Varkala Janardanaswamy, Ochira Parabrahma, Sasthamkotta Sastha
+- Central: Ambalapuzha Krishna, Chettikulangara Devi, Malayalapuzha Devi, Pandalam + Erumeli Sastha (Sabarimala route), Ettumanoor + Vaikom Mahadeva, Thirunakkara, Panachikkad Saraswati, Mangala Devi Kumily (Chitra Pournami only)
+- Ernakulam/Thrissur: Ernakulathappan, Tripunithura Poornathrayeesa, Aluva Mahadeva, Paramekkavu + Thiruvambadi (Thrissur Pooram pair), Nalambalam completed (Thriprayar Rama, Irinjalakuda Bharata, Payammal Shatrughna), Mammiyoor
+- Malabar/north: Kalpathy Viswanatha, Thirumandhamkunnu, Kadampuzha, Alathiyur Hanuman, Kozhikode Thali, Lokanarkavu, Thirunelly + Valliyoorkavu (Wayanad), Taliparamba Rajarajeshwara, Kottiyoor, Madhur Siddhivinayaka, Ananthapura Lake Temple
+- Approximate timings labelled honestly; seasonal access noted (Mangala Devi, Kottiyoor Vaisakha); Near-me coordinates added for every new city (100% earthly coverage kept, unit-tested); tests assert 429 temples / 55 Kerala
+- Nearby fix: Belur (Karnataka) coordinates were being overwritten by Belur Math (Howrah) — both resolve correctly now
+- Version 2.7 (versionCode 15), same package/signing key, installs over 2.6
+
 ## 2.6 — 2026-12-21
 - Daily temple batch: **Karnataka, 36 new temples, 393 total** (Karnataka now 49)
 - Bengaluru: Bull Temple (Basavanagudi), ISKCON Rajajinagar, Banashankari Amma, Gavi Gangadhareshwara, Someshwara Ulsoor
