@@ -90,9 +90,11 @@ javac -encoding UTF-8 -d "$TEST_DIR" \
   app/src/main/java/com/aravind/aalayam/Appearance.java \
   app/src/main/java/com/aravind/aalayam/Nearby.java \
   app/src/test/java/com/aravind/aalayam/SearchLogicTest.java \
+  app/src/test/java/com/aravind/aalayam/LogicTest.java \
   app/src/test/java/com/aravind/aalayam/AppearanceTest.java \
   app/src/test/java/com/aravind/aalayam/NearbyTest.java
 java -cp "$TEST_DIR" com.aravind.aalayam.SearchLogicTest | tail -1
+java -cp "$TEST_DIR" com.aravind.aalayam.LogicTest | tail -1
 java -cp "$TEST_DIR" com.aravind.aalayam.AppearanceTest | tail -1
 java -cp "$TEST_DIR" com.aravind.aalayam.NearbyTest | tail -1
 rm -rf "$TEST_DIR"
