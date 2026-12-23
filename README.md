@@ -4,9 +4,9 @@
 
 Aalayam is a small native Android app to browse famous Hindu temples across India and see their approximate opening / darshan hours and main pooja / aarti times. Built for Aravind, by Chitti (the app factory 🏭).
 
-> **Honest scope (v2.7):** Aalayam does **not** literally contain every temple in India — that is hundreds of thousands of temples. v2.7 ships a curated list of **429 temples**, including all **108 Divya Desams** (106 earthly + Thirupparkadal & Thiruparamapadam, the 2 celestial), the **Arupadai Veedu** (6 Murugan abodes), **Navagraha temples of Tamil Nadu (9)**, **Pancha Bhoota Sthalams (5)**, **Jyotirlingas (12)**, **all 51 Shakti Peethams (Tantra Chudamani list)**, **Sapta Puri (7)**, **Char Dham (4)**, **Pancharama Kshetras (5)**, **Ashta Vinayak (8)** and **Sapta Vidanga Thyagaraja temples (7)**, across across Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala, Maharashtra, Gujarat, Uttar Pradesh, Uttarakhand, Odisha, West Bengal, Assam, Jammu & Kashmir, Rajasthan, Madhya Pradesh, Delhi, Himachal Pradesh, Punjab, Goa, Chhattisgarh, Haryana, Bihar, Jharkhand and Tripura. More temples can be added easily (see *Adding a temple*).
+> **Honest scope (v2.8):** Aalayam does **not** literally contain every temple in India — that is hundreds of thousands of temples. v2.8 ships a curated list of **465 temples**, including all **108 Divya Desams** (106 earthly + Thirupparkadal & Thiruparamapadam, the 2 celestial), the **Arupadai Veedu** (6 Murugan abodes), **Navagraha temples of Tamil Nadu (9)**, **Pancha Bhoota Sthalams (5)**, **Jyotirlingas (12)**, **all 51 Shakti Peethams (Tantra Chudamani list)**, **Sapta Puri (7)**, **Char Dham (4)**, **Pancharama Kshetras (5)**, **Ashta Vinayak (8)** and **Sapta Vidanga Thyagaraja temples (7)**, across across Tamil Nadu, Andhra Pradesh, Telangana, Karnataka, Kerala, Maharashtra, Gujarat, Uttar Pradesh, Uttarakhand, Odisha, West Bengal, Assam, Jammu & Kashmir, Rajasthan, Madhya Pradesh, Delhi, Himachal Pradesh, Punjab, Goa, Chhattisgarh, Haryana, Bihar, Jharkhand and Tripura. More temples can be added easily (see *Adding a temple*).
 
-> 🛕 **v2.7 (2026-12-22):** daily temple batch — Kerala +36 (Thiruvananthapuram/south, central, Ernakulam/Thrissur Pooram pair + Nalambalam, Malabar, Kasaragod), 429 total. Next batches: Andhra/Telangana, Maharashtra, UP, Gujarat.
+> 🛕 **v2.8 (2026-12-23):** daily temple batch — Andhra Pradesh +22 & Telangana +14 (Tirupati town, Rayalaseema, Godavari/Konaseema, north Andhra coast; Hyderabad, Kakatiya Warangal, Godavari Telangana), 465 total. Next batches: Maharashtra, UP, Gujarat.
 >
 > ⚠️ **Timings disclaimer:** All timings are approximate, based on commonly published darshan hours. Temple timings change on festivals, eclipses, special pooja days and seasons. **Please verify before visiting** — ideally on the temple's official site / trust office.
 
@@ -100,7 +100,7 @@ app/src/main/java/com/aravind/aalayam/
 ├── OpenNow.java        # Pure open-now logic over approximate hours (unit-tested)
 ├── UserData.java       # Pure favourites/recents/sort/share logic (unit-tested)
 ├── Temple.java         # Plain data model (name, city, state, deity, hours, poojas, note)
-├── TempleData.java     # Curated dataset + 108 Divya Desams merge + temple groups (429 temples)
+├── TempleData.java     # Curated dataset + 108 Divya Desams merge + temple groups (465 temples)
 └── SearchLogic.java    # Pure search/filter logic (unit-tested)
 app/src/test/java/com/aravind/aalayam/
 ├── SearchLogicTest.java
