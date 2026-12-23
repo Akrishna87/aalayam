@@ -33,3 +33,6 @@ Daily temple batch 1 of the state-wise series: 36 well-known Karnataka temples (
 
 ## Kerala batch (v2.7, 2026-12-22)
 Daily temple batch 2 of the state-wise series: 36 well-known Kerala temples (Thiruvananthapuram/south, central Kerala, Ernakulam/Thrissur incl. the Nalambalam Rama-brothers set, Malabar and Kasaragod) added to the 19 already in the app. Entries use generic approximate darshan hours (~6 AM-12 PM, ~4-8:30 PM) marked approximate until verified per temple; seasonal/restricted access is stated in-app (Mangala Devi Kumily opens only on Chitra Pournami, Kottiyoor Vaisakha festival shrine, Rajarajeshwara entry tradition). Near-me coordinates are approximate town centres in `Nearby.java`.
+
+## Andhra Pradesh/Telangana batch (v2.8, 2026-12-23)
+Daily temple batch 3 of the state-wise series: 22 Andhra Pradesh + 14 Telangana temples added to the 14 AP / 5 Telangana already in the app. Entries use generic approximate darshan hours (~6 AM-12 PM, ~4-8:30 PM) marked approximate until verified per temple; Medaram notes the biennial Sammakka Sarakka jatara (simple shrine between festivals) and Ramappa is labelled UNESCO heritage. Near-me coordinates are approximate town centres in `Nearby.java`.
