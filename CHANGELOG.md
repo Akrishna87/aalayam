@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.8 — 2026-12-23
+- Daily temple batch: **Andhra Pradesh/Telangana, 36 new temples, 465 total** (Andhra Pradesh now 36, Telangana now 19)
+- Andhra Pradesh: Tiruchanur Padmavathi, Tirupati Govindaraja + Kapileswara, Kanipakam Vinayaka, Vontimitta Kodandarama, Kadiri Narasimha, Yaganti, Mahanandi, Mantralayam Raghavendra, Penchalakona, Nellore Ranganatha, Tripuranthakam, Kotappakonda, Mangalagiri Panakala Narasimha, Dwaraka Tirumala, Pattiseema (Godavari island), Ryali Jaganmohini, Antarvedi, Arasavalli Surya, Srikurmam Kurma, Vizianagaram Pydithalli, Visakhapatnam Kanaka Mahalakshmi
+- Telangana: Hyderabad Birla Mandir + Peddamma, Secunderabad Ujjaini Mahakali (Bonalu), Keesaragutta, Sanghi, Vemulawada, Dharmapuri Narasimha, Kaleshwaram, Ramappa (UNESCO heritage), Thousand Pillar Hanamkonda, Warangal Bhadrakali, Medaram Sammakka Sarakka (biennial jatara noted), Kondagattu, Komuravelli
+- Approximate timings labelled honestly; Near-me coordinates added for every new city (100% earthly coverage kept, unit-tested); tests assert 465 temples / 36 AP / 19 Telangana
+- Version 2.8 (versionCode 16), same package/signing key, installs over 2.7
+
 ## 2.7 — 2026-12-22
 - Daily temple batch: **Kerala, 36 new temples, 429 total** (Kerala now 55)
 - Thiruvananthapuram/south: Pazhavangadi Ganapathy, Thiruvallam Parasurama, Varkala Janardanaswamy, Ochira Parabrahma, Sasthamkotta Sastha
