@@ -36,3 +36,6 @@ Daily temple batch 2 of the state-wise series: 36 well-known Kerala temples (Thi
 
 ## Andhra Pradesh/Telangana batch (v2.8, 2026-12-23)
 Daily temple batch 3 of the state-wise series: 22 Andhra Pradesh + 14 Telangana temples added to the 14 AP / 5 Telangana already in the app. Entries use generic approximate darshan hours (~6 AM-12 PM, ~4-8:30 PM) marked approximate until verified per temple; Medaram notes the biennial Sammakka Sarakka jatara (simple shrine between festivals) and Ramappa is labelled UNESCO heritage. Near-me coordinates are approximate town centres in `Nearby.java`.
+
+## Maharashtra batch (v2.9, 2026-12-24)
+Daily temple batch 4 of the state-wise series: 36 well-known Maharashtra temples (Mumbai/Konkan, Pune/Satara, Nashik, Marathwada, Vidarbha, Kolhapur/Sangli) added to the 23 already in the app. Entries use generic approximate darshan hours (~6 AM-12 PM, ~4-8:30 PM) marked approximate until verified per temple; Elephanta is labelled a UNESCO heritage cave temple with daytime-only hours, and the Aundha Nagnath / Parli Vaijnath local Jyotirlinga traditions are noted in-app without tagging them into the 12-Jyotirlinga collection. Near-me coordinates are approximate town centres in `Nearby.java`.
