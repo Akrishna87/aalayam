@@ -1,5 +1,8 @@
 # Roadmap
 
+## v2.9
+- Daily temple batch: Maharashtra (+36, 59 Maharashtra temples); 501 temples total. Next: Uttar Pradesh
+
 ## v2.8
 - Daily temple batch: Andhra Pradesh/Telangana (+36, 36 AP + 19 Telangana temples); 465 temples total. Next: Maharashtra
 
@@ -31,7 +34,7 @@
 - [x] 108 Divya Desams checklist + Arupadai Veedu filter + Maps links (v1.2)
 - [x] Temple groups: Navagraha, Pancha Bhoota, Jyotirlingas, Shakti Peethams, Sapta Puri, Char Dham, Pancharama, Ashta Vinayak, Sapta Vidanga (v1.3)
 - [x] Shakti Peethams completed to 51 + Chennai local temples (v2.5)
-- [ ] Even more temples: state-wise batches — Karnataka done (v2.6), Kerala done (v2.7), Andhra/Telangana done (v2.8), next Maharashtra, UP, Gujarat; then remaining states, district-wise TN deep coverage, Paadal Petra Sthalams, Nava Narasimha, Panch Kedar
+- [ ] Even more temples: state-wise batches — Karnataka done (v2.6), Kerala done (v2.7), Andhra/Telangana done (v2.8), Maharashtra done (v2.9), next UP, Gujarat; then remaining states, district-wise TN deep coverage, Paadal Petra Sthalams, Nava Narasimha, Panch Kedar
 - [ ] 📌 PINNED (Aravind, 2026-12-20): filter by city — state select pannadhum andha state cities chips; later update, not now
 - [x] Favourites (stored locally on phone) (v1.4)
 - [x] "Open now?" indicator based on phone time vs approximate hours (v1.4)
