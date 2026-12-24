@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.9 — 2026-12-24
+- Daily temple batch: **Maharashtra, 36 new temples, 501 total** (Maharashtra now 59)
+- Mumbai/Konkan: Mumba Devi, Babulnath, ISKCON Juhu, Elephanta Caves (UNESCO heritage, ferry, closed Mondays noted), Harihareshwar, Diveagar Suvarna Ganesh, Kunkeshwar
+- Pune/Satara: Kasba Ganpati, Parvati Hill, Alandi Dnyaneshwar + Dehu Tukaram (Wari start towns), Wai Dholya Ganpati, Old Mahabaleshwar, Pratapgad Bhavani
+- Nashik/north: Saptashrungi Vani, Gondeshwar Sinnar, Anjaneri Hanuman, Kapaleshwar + Muktidham Nashik
+- Marathwada/south: Bhadra Maruti Khuldabad, Aundha Nagnath + Parli Vaijnath (local Jyotirlinga traditions noted, not tagged), Mahur Renuka, Akkalkot Swami Samarth, Solapur Siddheshwar, Jyotiba, Audumbar + Narsobawadi Datta, Redi Ganpati
+- Vidarbha: Tekdi Ganesh + Koradi Mahalakshmi (Nagpur), Ramtek, Shegaon Gajanan Maharaj, Lonar Daitya Sudan, Markanda Mahadev, Chandrapur Mahakali
+- Approximate timings labelled honestly; Near-me coordinates added for every new city (100% earthly coverage kept, unit-tested); tests assert 501 temples / 59 Maharashtra
+- Version 2.9 (versionCode 17), same package/signing key, installs over 2.8
+
 ## 2.8 — 2026-12-23
 - Daily temple batch: **Andhra Pradesh/Telangana, 36 new temples, 465 total** (Andhra Pradesh now 36, Telangana now 19)
 - Andhra Pradesh: Tiruchanur Padmavathi, Tirupati Govindaraja + Kapileswara, Kanipakam Vinayaka, Vontimitta Kodandarama, Kadiri Narasimha, Yaganti, Mahanandi, Mantralayam Raghavendra, Penchalakona, Nellore Ranganatha, Tripuranthakam, Kotappakonda, Mangalagiri Panakala Narasimha, Dwaraka Tirumala, Pattiseema (Godavari island), Ryali Jaganmohini, Antarvedi, Arasavalli Surya, Srikurmam Kurma, Vizianagaram Pydithalli, Visakhapatnam Kanaka Mahalakshmi
