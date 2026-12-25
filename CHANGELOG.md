@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.10 — 2026-12-25
+- Daily temple batch: **Uttar Pradesh, 36 new temples, 537 total** (Uttar Pradesh now 51)
+- Varanasi/Prayagraj: Annapurna, Kal Bhairav, Durga Kund, Tulsi Manas, BHU New Vishwanath, Bade Hanuman, Mankameshwar, Shankar Viman Mandapam
+- Ayodhya/Braj: Kanak Bhawan, Nageshwarnath, Dashrath Mahal, Dwarkadhish Mathura, Govardhan Danghati, Nandgaon, Baldeo Dauji, Kokilavan Shani
+- Lucknow/Kanpur/east: Hanuman Setu, Aliganj Hanuman, Chandrika Devi, JK Temple, Anandeshwar Parmat, Gorakhnath, Ashtabhuja Vindhyachal, Devi Patan, Shakumbhari
+- West/Bundelkhand: Mankameshwar Agra, Bateshwar, Garhmukteshwar Ganga, Augarnath Meerut, Mahalakshmi Jhansi, Kamadgiri Chitrakoot, Neelkanth Kalinjar, Dashavatara Deogarh (heritage), Lalita Devi Naimisharanya, Sita Samahit Sthal, Trivati Nath Bareilly
+- Approximate timings labelled honestly; Near-me coordinates added for every new city (100% earthly coverage kept, unit-tested); tests assert 537 temples / 51 Uttar Pradesh
+- Version 2.10 (versionCode 18), same package/signing key, installs over 2.9
+
 ## 2.9 — 2026-12-24
 - Daily temple batch: **Maharashtra, 36 new temples, 501 total** (Maharashtra now 59)
 - Mumbai/Konkan: Mumba Devi, Babulnath, ISKCON Juhu, Elephanta Caves (UNESCO heritage, ferry, closed Mondays noted), Harihareshwar, Diveagar Suvarna Ganesh, Kunkeshwar

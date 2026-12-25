@@ -658,5 +658,25 @@ public class Nearby {
         put("Dongargarh", 21.1833, 80.7500);
         put("Udaipur", 23.5333, 91.4833); // Tripura Sundari, Udaipur (Tripura)
         put("Muktinath", 28.8167, 83.8667);
+        // v2.10 Uttar Pradesh batch cities
+        put("Govardhan", 27.5000, 77.4667);
+        put("Nandgaon", 27.7167, 77.3833);
+        put("Baldeo", 27.6333, 77.8333);
+        put("Kokilavan", 27.7000, 77.5500);
+        put("Lucknow", 26.8467, 80.9462);
+        put("Bakshi Ka Talab", 27.0167, 80.9167);
+        put("Kanpur", 26.4499, 80.3319);
+        put("Gorakhpur", 26.7606, 83.3732);
+        put("Tulsipur", 27.5333, 82.4167);
+        put("Saharanpur", 29.9640, 77.5460);
+        put("Agra", 27.1767, 78.0081);
+        put("Bateshwar", 26.9333, 78.5500);
+        put("Garhmukteshwar", 28.7833, 78.1000);
+        put("Meerut", 28.9845, 77.7064);
+        put("Jhansi", 25.4484, 78.5685);
+        put("Kalinjar", 25.0000, 80.4833);
+        put("Deogarh", 24.5333, 78.2333);
+        put("Sitamarhi", 25.2833, 82.4833);
+        put("Bareilly", 28.3670, 79.4300);
     }
 }
