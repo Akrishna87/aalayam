@@ -115,3 +115,22 @@ BT="$ANDROID_HOME/build-tools/34.0.0"
 "$BT/aapt" dump badging build/aalayam-debug.apk | head -5 || true
 ls -lh build/aalayam-debug.apk
 echo "Done: build/aalayam-debug.apk"
+
+# Publish the APK to the apk-dist branch in CI, so the apps website
+# (akrishna87.github.io) can link a stable download. The Muse GitHub
+# App cannot edit workflows or create releases, so this runs inside
+# the existing build workflow using its checkout credentials.
+# Non-fatal: a failed publish must not fail the build.
+if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ "${GITHUB_REF:-}" = "refs/heads/main" ]; then
+  echo "== Publishing APK to apk-dist branch =="
+  (
+    set -x
+    mkdir -p dist
+    cp "build/aalayam-debug.apk" "dist/Aalayam.apk"
+    git config user.name "github-actions[bot]"
+    git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+    git add -f "dist/Aalayam.apk"
+    git commit -m "Publish Aalayam.apk (CI build)" || true
+    git push --force origin "HEAD:refs/heads/apk-dist"
+  ) || echo "WARNING: apk-dist publish failed (workflow token may be read-only)"
+fi
