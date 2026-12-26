@@ -678,5 +678,34 @@ public class Nearby {
         put("Deogarh", 24.5333, 78.2333);
         put("Sitamarhi", 25.2833, 82.4833);
         put("Bareilly", 28.3670, 79.4300);
+        // v2.11 Gujarat batch cities
+        put("Ahmedabad", 23.0225, 72.5714);
+        put("Gandhinagar", 23.2232, 72.6500);
+        put("Modhera", 23.5833, 72.1333);
+        put("Bahucharaji", 23.4970, 72.0450);
+        put("Unjha", 23.8000, 72.3833);
+        put("Siddhpur", 23.9167, 72.3667);
+        put("Khedbrahma", 24.0333, 73.0500);
+        put("Shamlaji", 23.6833, 73.3833);
+        put("Vadtal", 22.6000, 72.8833);
+        put("Bochasan", 22.4500, 72.7167);
+        put("Galteshwar (near Dakor)", 22.8100, 73.1700);
+        put("Karnali", 21.9833, 73.5500);
+        put("Vadodara", 22.3072, 73.1812);
+        put("Kavi Kamboi", 22.2167, 72.6333);
+        put("Bharuch", 21.7051, 72.9959);
+        put("Surat", 21.1702, 72.8311);
+        put("Bhavnagar", 21.7645, 72.1519);
+        put("Rajpara", 21.6833, 72.0000);
+        put("Virpur", 21.8667, 70.8000);
+        put("Gondal", 21.9667, 70.8000);
+        put("Junagadh", 21.5222, 70.4579);
+        put("Porbandar", 21.6417, 69.6293);
+        put("Gandhvi", 21.8833, 69.6333);
+        put("Madhavpur Ghed", 21.2500, 70.2167);
+        put("Bet Dwarka", 22.4500, 69.1167);
+        put("Mata no Madh", 23.5167, 68.9167);
+        put("Koteshwar", 23.6833, 68.5500);
+        put("Kalo Dungar", 23.9333, 69.8167);
     }
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.11 — 2026-12-26
+- Daily temple batch: **Gujarat, 36 new temples, 573 total** (Gujarat now 43)
+- Ahmedabad/Gandhinagar/north: Bhadrakali, Jagannath Jamalpur (Rath Yatra), Kalupur Swaminarayan, Akshardham Gandhinagar, Modhera Sun (heritage), Bahucharaji, Unjha Umiya, Siddhpur Bindu Sarovar, Khedbrahma Brahma, Gabbar Hill, Shamlaji
+- Central/south: Vadtal + Bochasan Swaminarayan, Galteshwar, Kuber Bhandari Karnali, Vadodara EME, Stambheshwar (sea lingam, tide note), Bharuch Bhrigu, Surat Ambika Niketan + Ichchhanath
+- Saurashtra: Bhavnagar Takhteshwar, Rajpara Khodiyar, Virpur Jalaram, Gondal Akshar Deri, Junagadh Bhavnath + Girnar Ambaji + Girnar Dattatreya, Bhalka Tirtha, Porbandar Sudama, Gandhvi Harsiddhi, Madhavpur Madhavrai, Dwarka Rukmini, Bet Dwarka
+- Kutch: Mata no Madh Ashapura, Koteshwar Mahadev, Kalo Dungar Dattatreya
+- Approximate timings labelled honestly; Near-me coordinates added for every new city (100% earthly coverage kept, unit-tested); tests assert 573 temples / 43 Gujarat
+- Version 2.11 (versionCode 19), same package/signing key, installs over 2.10
+
 ## 2.10 — 2026-12-25
 - Daily temple batch: **Uttar Pradesh, 36 new temples, 537 total** (Uttar Pradesh now 51)
 - Varanasi/Prayagraj: Annapurna, Kal Bhairav, Durga Kund, Tulsi Manas, BHU New Vishwanath, Bade Hanuman, Mankameshwar, Shankar Viman Mandapam

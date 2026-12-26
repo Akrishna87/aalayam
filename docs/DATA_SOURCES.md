@@ -42,3 +42,6 @@ Daily temple batch 4 of the state-wise series: 36 well-known Maharashtra temples
 
 ## Uttar Pradesh batch (v2.10, 2026-12-25)
 Daily temple batch 5 of the state-wise series: 36 well-known Uttar Pradesh temples (Varanasi, Prayagraj, Ayodhya, Braj, Lucknow, Kanpur, Gorakhpur, Vindhyachal, Agra, Meerut, Jhansi, Chitrakoot, Bundelkhand) added to the 15 already in the app. Entries use generic approximate darshan hours (~6 AM-12 PM, ~4-8:30 PM) marked approximate until verified per temple; Deogarh Dashavatara is labelled a Gupta-era heritage temple with daytime hours, and Lalita Devi / Devi Patan Shakti traditions are noted without tagging them into the 51-Shakti-Peetham collection. Near-me coordinates are approximate town centres in `Nearby.java`.
+
+## Gujarat batch (v2.11, 2026-12-26)
+Daily temple batch 6 of the state-wise series: 36 well-known Gujarat temples (Ahmedabad, Gandhinagar, north Gujarat, central Gujarat, Vadodara, Surat, Saurashtra, Dwarka coast, Kutch) added to the 7 already in the app. Entries use generic approximate darshan hours (~6 AM-12 PM, ~4-8:30 PM) marked approximate until verified per temple; Modhera Sun Temple is labelled a heritage monument with daytime hours and no regular pooja, Stambheshwar notes the tide-submerged lingam, and Bet Dwarka notes boat access. Near-me coordinates are approximate town centres in `Nearby.java`.
