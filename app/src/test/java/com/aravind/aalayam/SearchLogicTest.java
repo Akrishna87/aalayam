@@ -4,7 +4,9 @@ public class SearchLogicTest{
  static void check(boolean c,String m){ if(!c) throw new AssertionError(m); System.out.println("PASS "+m); }
  public static void main(String[] a){
   List<Temple> all=TempleData.all();
-  check(all.size()==573,"exactly 573 temples: "+all.size());
+  check(all.size()==609,"exactly 609 temples: "+all.size());
+  check(SearchLogic.filter(all,"","Rajasthan").size()==28,"Rajasthan batch: 28 temples");
+  check(SearchLogic.filter(all,"","Madhya Pradesh").size()==27,"Madhya Pradesh batch: 27 temples");
   check(SearchLogic.filter(all,"","Gujarat").size()==43,"Gujarat batch: 43 temples");
   check(SearchLogic.filter(all,"","Uttar Pradesh").size()==51,"Uttar Pradesh batch: 51 temples");
   check(SearchLogic.filter(all,"","Maharashtra").size()==59,"Maharashtra batch: 59 temples");

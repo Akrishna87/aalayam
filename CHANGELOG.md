@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.12 — 2026-12-27
+- Daily temple batch: **Rajasthan + Madhya Pradesh, 36 new temples, 609 total** (Rajasthan now 28, Madhya Pradesh now 27)
+- Rajasthan: Jaipur Moti Dungri Ganesh + Galta Ji, Amber Shila Devi, Udaipur Jagdish, Garhbor Charbhuja, Mandaphia Sawariya Seth, Chittorgarh Kalika Mata, Osian Sachiya Mata, Tanot Mata, Ramdevra, Gogamedi, Jeen Mata, Kaila Devi, Beneshwar Dham, Dev Somnath, Kiradu (heritage), Bikaner Laxminath, Sundha Mata
+- Madhya Pradesh: Khajuraho Kandariya Mahadev (heritage), Bhojpur Bhojeshwar, Ujjain Kal Bhairav + Mangalnath, Indore Khajrana Ganesh, Mandsaur Pashupatinath, Mamleshwar, Maheshwar Rajrajeshwar, Salkanpur Devi, Bhedaghat Chausath Yogini, Jabalpur Kachnar City Shiva, Nalkheda Baglamukhi, Bhadwa Mata, Chitrakoot Sati Anusuya, Orchha Chaturbhuj, Gwalior Sas Bahu (heritage), Mitawali Chausath Yogini (heritage), Pachmarhi Jata Shankar
+- Approximate timings labelled honestly; heritage sites labelled with daytime hours and no regular pooja; Near-me coordinates added for every new city (100% earthly coverage kept, unit-tested); tests assert 609 temples / 28 Rajasthan / 27 Madhya Pradesh
+- Version 2.12 (versionCode 20), same package/signing key, installs over 2.11
+
 ## 2.11 — 2026-12-26
 - Daily temple batch: **Gujarat, 36 new temples, 573 total** (Gujarat now 43)
 - Ahmedabad/Gandhinagar/north: Bhadrakali, Jagannath Jamalpur (Rath Yatra), Kalupur Swaminarayan, Akshardham Gandhinagar, Modhera Sun (heritage), Bahucharaji, Unjha Umiya, Siddhpur Bindu Sarovar, Khedbrahma Brahma, Gabbar Hill, Shamlaji

@@ -707,5 +707,41 @@ public class Nearby {
         put("Mata no Madh", 23.5167, 68.9167);
         put("Koteshwar", 23.6833, 68.5500);
         put("Kalo Dungar", 23.9333, 69.8167);
+        // v2.12 Rajasthan + Madhya Pradesh batch cities
+        put("Amber", 26.9850, 75.8510);
+        put("Garhbor", 25.2900, 73.6800);
+        put("Rajsamand", 25.0700, 73.8800);
+        put("Mandaphia", 24.7900, 74.8300);
+        put("Chittorgarh", 24.8880, 74.6260);
+        put("Osian", 26.7200, 72.9200);
+        put("Tanot", 27.1600, 70.1500);
+        put("Jaisalmer", 26.9150, 70.9080);
+        put("Ramdevra", 27.0000, 71.9300);
+        put("Gogamedi", 29.1600, 75.0300);
+        put("Hanumangarh", 29.5800, 74.3300);
+        put("Sikar", 27.6100, 75.1400);
+        put("Karauli", 26.5000, 77.0200);
+        put("Beneshwar", 23.9900, 73.9900);
+        put("Dungarpur", 23.8400, 73.7100);
+        put("Kiradu", 25.7500, 71.4300);
+        put("Barmer", 25.7500, 71.4000);
+        put("Sundha", 24.8300, 72.3700);
+        put("Jalore", 25.3500, 72.6200);
+        put("Khajuraho", 24.8300, 79.9200);
+        put("Bhojpur", 23.1000, 77.6000);
+        put("Raisen", 23.3300, 77.7800);
+        put("Indore", 22.7200, 75.8600);
+        put("Mandsaur", 24.0700, 75.0700);
+        put("Maheshwar", 22.1800, 75.5900);
+        put("Salkanpur", 22.8300, 77.8500);
+        put("Bhedaghat", 23.1300, 79.8000);
+        put("Jabalpur", 23.1800, 79.9900);
+        put("Nalkheda", 23.8300, 76.3200);
+        put("Agar Malwa", 23.7200, 76.0200);
+        put("Neemuch", 24.4700, 74.8700);
+        put("Gwalior", 26.2200, 78.1800);
+        put("Mitawali", 26.4400, 78.2300);
+        put("Morena", 26.5000, 78.0000);
+        put("Pachmarhi", 22.4700, 78.4300);
     }
 }

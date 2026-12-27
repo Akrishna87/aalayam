@@ -45,3 +45,6 @@ Daily temple batch 5 of the state-wise series: 36 well-known Uttar Pradesh templ
 
 ## Gujarat batch (v2.11, 2026-12-26)
 Daily temple batch 6 of the state-wise series: 36 well-known Gujarat temples (Ahmedabad, Gandhinagar, north Gujarat, central Gujarat, Vadodara, Surat, Saurashtra, Dwarka coast, Kutch) added to the 7 already in the app. Entries use generic approximate darshan hours (~6 AM-12 PM, ~4-8:30 PM) marked approximate until verified per temple; Modhera Sun Temple is labelled a heritage monument with daytime hours and no regular pooja, Stambheshwar notes the tide-submerged lingam, and Bet Dwarka notes boat access. Near-me coordinates are approximate town centres in `Nearby.java`.
+
+## Rajasthan + Madhya Pradesh batch (v2.12, 2026-12-27)
+Daily temple batch 7 of the state-wise series: 18 Rajasthan + 18 Madhya Pradesh temples added to the 10 Rajasthan / 9 Madhya Pradesh already in the app. Entries use generic approximate darshan hours (~6 AM-12 PM, ~4-8:30 PM) marked approximate until verified per temple; heritage sites (Kiradu, Khajuraho Kandariya Mahadev, Gwalior Sas Bahu, Mitawali and Bhedaghat Chausath Yogini) are labelled heritage with daytime hours, Tanot notes possible border ID checks, and Ujjain Kal Bhairav notes its liquor-offering tradition. Near-me coordinates are approximate town centres in `Nearby.java`.
