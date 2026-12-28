@@ -743,5 +743,44 @@ public class Nearby {
         put("Mitawali", 26.4400, 78.2300);
         put("Morena", 26.5000, 78.0000);
         put("Pachmarhi", 22.4700, 78.4300);
+        // v2.13 Uttarakhand + Himachal Pradesh batch cities
+        put("Kankhal", 29.9300, 78.1500);
+        put("Narendra Nagar", 30.1600, 78.3000);
+        put("Tehri Garhwal", 30.3800, 78.4800);
+        put("Dhanaulti", 30.4500, 78.2500);
+        put("Srinagar Garhwal", 30.2200, 78.7800);
+        put("Kalimath", 30.5500, 79.1000);
+        put("Rudraprayag", 30.2800, 78.9800);
+        put("Rudranath", 30.5200, 79.3200);
+        put("Chamoli", 30.4000, 79.3200);
+        put("Madhyamaheshwar", 30.6300, 79.2000);
+        put("Urgam", 30.5500, 79.4500);
+        put("Kanak Chauri", 30.4200, 79.1500);
+        put("Bageshwar", 29.8400, 79.7700);
+        put("Patal Bhuvaneshwar", 29.6800, 80.0800);
+        put("Pithoragarh", 29.5800, 80.2200);
+        put("Nainital", 29.3900, 79.4500);
+        put("Kasar Devi", 29.6400, 79.6800);
+        put("Almora", 29.6000, 79.6500);
+        put("Chitai", 29.6200, 79.6800);
+        put("Katarmal", 29.5800, 79.5500);
+        put("Masroor", 32.0700, 76.1300);
+        put("Bankhandi", 31.8800, 76.2200);
+        put("Hatkoti", 31.1300, 77.7300);
+        put("Rohru", 31.2000, 77.7500);
+        put("Sarahan", 31.5200, 77.8000);
+        put("Kullu", 31.9600, 77.1100);
+        put("Vashisht", 32.2600, 77.1900);
+        put("Triloknath", 32.6800, 76.6800);
+        put("Lahaul", 32.6000, 77.0300);
+        put("Shikari Devi", 31.4800, 77.1700);
+        put("Mandi", 31.7100, 76.9300);
+        put("Prashar", 31.7500, 77.1000);
+        put("Bharmaur", 32.4400, 76.5400);
+        put("Chamba", 32.5500, 76.1300);
+        put("Deotsidh", 31.4500, 76.5300);
+        put("Hamirpur", 31.6900, 76.5200);
+        put("Baijnath, Bageshwar", 29.9000, 79.6200);
+        put("Baijnath, Kangra", 32.0500, 76.6500);
     }
 }

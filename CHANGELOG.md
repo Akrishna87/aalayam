@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.13 — 2026-12-28
+- Daily temple batch: **Uttarakhand + Himachal Pradesh, 36 new temples, 645 total** (Uttarakhand now 30, Himachal Pradesh now 25)
+- Uttarakhand: Haridwar Chandi Devi + Kankhal Daksheshwar, Rishikesh Trayambakeshwar, Kunjapuri, Surkanda, Dhari Devi, Kalimath, Panch Kedar Rudranath + Madhyamaheshwar + Kalpeshwar, Kartik Swami, Baijnath (Kumaon), Bagnath, Patal Bhuvaneshwar, Nainital Naina Devi, Kasar Devi, Chitai Golu Devta, Katarmal Sun (heritage)
+- Himachal Pradesh: Baijnath (Kangra), Masroor rock-cut (heritage), Bankhandi Baglamukhi, Shimla Tara Devi + Kali Bari + Sankat Mochan, Hatkoti, Sarahan Bhimakali, Bijli Mahadev, Kullu Raghunath, Manu + Vashisht (Manali), Triloknath, Shikari Devi, Prashar Lake, Bharmaur Chaurasi, Chamba Lakshmi Narayan, Deotsidh Baba Balak Nath
+- Approximate timings labelled honestly; seasonal Panch Kedar shrines and heritage sites labelled; Near-me coordinates added for every new city (100% earthly coverage kept, unit-tested); tests assert 645 temples / 30 Uttarakhand / 25 Himachal Pradesh
+- Version 2.13 (versionCode 21), same package/signing key, installs over 2.12
+
 ## 2.12 — 2026-12-27
 - Daily temple batch: **Rajasthan + Madhya Pradesh, 36 new temples, 609 total** (Rajasthan now 28, Madhya Pradesh now 27)
 - Rajasthan: Jaipur Moti Dungri Ganesh + Galta Ji, Amber Shila Devi, Udaipur Jagdish, Garhbor Charbhuja, Mandaphia Sawariya Seth, Chittorgarh Kalika Mata, Osian Sachiya Mata, Tanot Mata, Ramdevra, Gogamedi, Jeen Mata, Kaila Devi, Beneshwar Dham, Dev Somnath, Kiradu (heritage), Bikaner Laxminath, Sundha Mata

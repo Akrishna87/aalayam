@@ -1,5 +1,8 @@
 # Roadmap
 
+## v2.13
+- Daily temple batch: Uttarakhand + Himachal Pradesh (+36, 30 Uttarakhand + 25 Himachal Pradesh temples); 645 temples total. Next: remaining states (West Bengal/Odisha, north-east and others)
+
 ## v2.12
 - Daily temple batch: Rajasthan + Madhya Pradesh (+36, 28 Rajasthan + 27 Madhya Pradesh temples); 609 temples total. Next: remaining states (Uttarakhand/Himachal, West Bengal/Odisha, north-east and others)
 
@@ -43,7 +46,7 @@
 - [x] 108 Divya Desams checklist + Arupadai Veedu filter + Maps links (v1.2)
 - [x] Temple groups: Navagraha, Pancha Bhoota, Jyotirlingas, Shakti Peethams, Sapta Puri, Char Dham, Pancharama, Ashta Vinayak, Sapta Vidanga (v1.3)
 - [x] Shakti Peethams completed to 51 + Chennai local temples (v2.5)
-- [ ] Even more temples: state-wise batches — Karnataka done (v2.6), Kerala done (v2.7), Andhra/Telangana done (v2.8), Maharashtra done (v2.9), UP done (v2.10), Gujarat done (v2.11), Rajasthan/Madhya Pradesh done (v2.12); next remaining states, district-wise TN deep coverage, Paadal Petra Sthalams, Nava Narasimha, Panch Kedar
+- [ ] Even more temples: state-wise batches — Karnataka done (v2.6), Kerala done (v2.7), Andhra/Telangana done (v2.8), Maharashtra done (v2.9), UP done (v2.10), Gujarat done (v2.11), Rajasthan/Madhya Pradesh done (v2.12), Uttarakhand/Himachal done (v2.13); next remaining states, district-wise TN deep coverage, Paadal Petra Sthalams, Nava Narasimha, Panch Kedar
 - [ ] 📌 PINNED (Aravind, 2026-12-20): filter by city — state select pannadhum andha state cities chips; later update, not now
 - [x] Favourites (stored locally on phone) (v1.4)
 - [x] "Open now?" indicator based on phone time vs approximate hours (v1.4)
