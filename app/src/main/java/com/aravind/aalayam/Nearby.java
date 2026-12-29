@@ -782,5 +782,41 @@ public class Nearby {
         put("Hamirpur", 31.6900, 76.5200);
         put("Baijnath, Bageshwar", 29.9000, 79.6200);
         put("Baijnath, Kangra", 32.0500, 76.6500);
+        // v2.14 West Bengal + Odisha batch cities
+        put("Gangasagar", 21.6500, 88.0700);
+        put("Sagar Island", 21.6500, 88.0700);
+        put("Bansberia", 22.9600, 88.3800);
+        put("Ambika Kalna", 23.2200, 88.3600);
+        put("Bardhaman", 23.2300, 87.8600);
+        put("Nabadwip", 23.4000, 88.3700);
+        put("Kamarpukur", 22.9000, 87.6500);
+        put("Jairambati", 22.9200, 87.6100);
+        put("Bishnupur, Bankura", 23.0800, 87.3200);
+        put("Darjeeling", 27.0400, 88.2600);
+        put("Jalpesh", 26.5500, 88.8600);
+        put("Baneshwar", 26.3500, 89.4900);
+        put("Cooch Behar", 26.3200, 89.4500);
+        put("Sevoke", 26.9000, 88.4700);
+        put("Siliguri", 26.7100, 88.4000);
+        put("Sakshigopal", 19.9500, 85.8000);
+        put("Brahmagiri", 19.7800, 85.6200);
+        put("Dhenkanal", 20.6600, 85.6000);
+        put("Athagarh", 20.5200, 85.6300);
+        put("Cuttack", 20.4600, 85.8800);
+        put("Aradi", 20.9500, 86.5200);
+        put("Bhadrak", 21.0600, 86.5000);
+        put("Nilagiri", 21.4600, 86.7700);
+        put("Balasore", 21.4900, 86.9300);
+        put("Remuna", 21.5300, 86.8700);
+        put("Badamba", 20.3800, 85.3800);
+        put("Jhankad", 20.2400, 86.3500);
+        put("Jagatsinghpur", 20.2600, 86.1700);
+        put("Kakatpur", 19.9900, 86.2000);
+        put("Paikmal", 21.1000, 82.8800);
+        put("Bargarh", 21.3300, 83.6200);
+        put("Ghatagaon", 21.4000, 85.7700);
+        put("Keonjhar", 21.6300, 85.5800);
+        put("Talcher", 20.9500, 85.2300);
+        put("Angul", 20.8400, 85.1000);
     }
 }

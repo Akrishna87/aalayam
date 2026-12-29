@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.14 — 2026-12-29
+- Daily temple batch: **West Bengal + Odisha, 36 new temples, 681 total** (West Bengal now 36, Odisha now 24)
+- West Bengal: Kolkata Adyapeath + Birla Mandir + Thanthania Kalibari, Gangasagar Kapil Muni, Bansberia Hangseshwari + Ananta Basudev, Kalna 108 Shiva, Bardhaman Sarbamangala, Nabadwip Yogapeeth, Kamarpukur + Jairambati, Bishnupur Madan Mohan + Jor Bangla (heritage), Darjeeling Mahakal, Jalpesh, Cooch Behar Baneshwar + Madan Mohan, Sevoke Sevokeshwari
+- Odisha: Puri Gundicha (Rath Yatra stay, mostly closed otherwise) + Sakshi Gopal + Alarnath + Kakatpur Mangala, Bhubaneswar Mukteshwar + Rajarani (heritage) + Ananta Vasudeva, Kapilash, Dhabaleswar, Cuttack Kataka Chandi + Bhattarika, Akhandalamani, Panchalingeshwar + Khirachora Gopinath, Sarala Jhankad, Nrusinghanath, Ghatagaon Tarini, Talcher Hingula
+- Approximate timings labelled honestly; Gundicha seasonal closure and heritage sites labelled; Near-me coordinates added for every new city (100% earthly coverage kept, unit-tested); tests assert 681 temples / 36 West Bengal / 24 Odisha
+- Version 2.14 (versionCode 22), same package/signing key, installs over 2.13
+
 ## 2.13 — 2026-12-28
 - Daily temple batch: **Uttarakhand + Himachal Pradesh, 36 new temples, 645 total** (Uttarakhand now 30, Himachal Pradesh now 25)
 - Uttarakhand: Haridwar Chandi Devi + Kankhal Daksheshwar, Rishikesh Trayambakeshwar, Kunjapuri, Surkanda, Dhari Devi, Kalimath, Panch Kedar Rudranath + Madhyamaheshwar + Kalpeshwar, Kartik Swami, Baijnath (Kumaon), Bagnath, Patal Bhuvaneshwar, Nainital Naina Devi, Kasar Devi, Chitai Golu Devta, Katarmal Sun (heritage)
