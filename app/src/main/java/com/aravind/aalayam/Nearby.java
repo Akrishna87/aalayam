@@ -818,5 +818,40 @@ public class Nearby {
         put("Keonjhar", 21.6300, 85.5800);
         put("Talcher", 20.9500, 85.2300);
         put("Angul", 20.8400, 85.1000);
+        // v2.15 North-East + Bihar/Jharkhand/Chhattisgarh batch cities
+        put("North Guwahati", 26.1900, 91.7300);
+        put("Hajo", 26.2400, 91.5200);
+        put("Sivasagar", 26.9800, 94.6400);
+        put("Tezpur", 26.6300, 92.8000);
+        put("Parashuram Kund", 27.8800, 96.1600);
+        put("Lohit", 27.9000, 96.2000);
+        put("Likabali", 27.6500, 94.6700);
+        put("Aalo", 28.1700, 94.8000);
+        put("West Siang", 28.1700, 94.8000);
+        put("Imphal", 24.8200, 93.9500);
+        put("Ningthoukhong", 24.5700, 93.7700);
+        put("Shillong", 25.5800, 91.8900);
+        put("Dimapur", 25.9100, 93.7300);
+        put("Kohima", 25.6700, 94.1100);
+        put("Legship", 27.2800, 88.2700);
+        put("Namchi", 27.1700, 88.3600);
+        put("Gangtok", 27.3300, 88.6100);
+        put("Udaipur, Tripura", 23.5300, 91.4800);
+        put("Old Agartala", 23.8700, 91.3200);
+        put("Kamalasagar", 23.7200, 91.2600);
+        put("Mundeshwari", 25.0500, 83.6200);
+        put("Kaimur", 25.0400, 83.6200);
+        put("Thawe", 26.5000, 84.4000);
+        put("Gopalganj", 26.4700, 84.4400);
+        put("Basukinath", 24.3900, 87.0800);
+        put("Dumka", 24.2700, 87.2500);
+        put("Ranchi", 23.3400, 85.3100);
+        put("Tamar", 23.0600, 85.6700);
+        put("Rajim", 20.9700, 81.8800);
+        put("Chandrapur, Janjgir-Champa", 21.6500, 82.7500);
+        put("Janjgir-Champa", 22.0100, 82.5700);
+        put("Ratanpur", 22.2900, 82.1600);
+        put("Bhoramdeo", 22.1200, 81.1500);
+        put("Kabirdham", 22.0200, 81.2500);
     }
 }

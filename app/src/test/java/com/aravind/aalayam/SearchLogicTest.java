@@ -4,7 +4,17 @@ public class SearchLogicTest{
  static void check(boolean c,String m){ if(!c) throw new AssertionError(m); System.out.println("PASS "+m); }
  public static void main(String[] a){
   List<Temple> all=TempleData.all();
-  check(all.size()==681,"exactly 681 temples: "+all.size());
+  check(all.size()==717,"exactly 717 temples: "+all.size());
+  check(SearchLogic.filter(all,"","Assam").size()==11,"Assam batch: 11 temples");
+  check(SearchLogic.filter(all,"","Arunachal Pradesh").size()==3,"Arunachal Pradesh batch: 3 temples");
+  check(SearchLogic.filter(all,"","Manipur").size()==3,"Manipur batch: 3 temples");
+  check(SearchLogic.filter(all,"","Meghalaya").size()==3,"Meghalaya batch: 3 temples");
+  check(SearchLogic.filter(all,"","Nagaland").size()==2,"Nagaland batch: 2 temples");
+  check(SearchLogic.filter(all,"","Sikkim").size()==3,"Sikkim batch: 3 temples");
+  check(SearchLogic.filter(all,"","Tripura").size()==4,"Tripura batch: 4 temples");
+  check(SearchLogic.filter(all,"","Bihar").size()==7,"Bihar batch: 7 temples");
+  check(SearchLogic.filter(all,"","Jharkhand").size()==5,"Jharkhand batch: 5 temples");
+  check(SearchLogic.filter(all,"","Chhattisgarh").size()==6,"Chhattisgarh batch: 6 temples");
   check(SearchLogic.filter(all,"","West Bengal").size()==36,"West Bengal batch: 36 temples");
   check(SearchLogic.filter(all,"","Odisha").size()==24,"Odisha batch: 24 temples");
   check(SearchLogic.filter(all,"","Uttarakhand").size()==30,"Uttarakhand batch: 30 temples");

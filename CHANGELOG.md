@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.15 — 2026-12-30
+- Daily temple batch: **North-East + Bihar/Jharkhand/Chhattisgarh, 36 new temples, 717 total** (Assam now 11, Arunachal Pradesh 3, Manipur 3, Meghalaya 3, Nagaland 2, Sikkim 3, Tripura now 4, Bihar now 7, Jharkhand now 5, Chhattisgarh now 6)
+- Assam: Guwahati Navagraha + Basistha + Dirgheshwari + Sukreswar + Ugratara, Doul Govinda, Hajo Hayagriva Madhava, Sivasagar Shiva Dol, Tezpur Mahabhairav
+- Rest of North-East: Parashuram Kund + Malinithan (heritage) + Akashiganga (Arunachal), Govindajee + Mahabali Hanuman + Ningthoukhong Gopinath (Manipur), Mahadev Khola + Matri Mandir Shillong (Meghalaya), Dimapur Kalibari + Kohima Durgabari (Nagaland), Kirateshwar + Siddheshwar Dham Namchi + Hanuman Tok (Sikkim), Bhubaneswari + Chaturdasa Devata + Kasba Kalibari (Tripura)
+- Bihar/Jharkhand/Chhattisgarh: Mangla Gauri + Mundeshwari + Thawe Durga + Janaki Sthan, Basukinath + Pahari Mandir + Dewri, Rajiv Lochan + Chandrahasini + Mahamaya Ratanpur + Bhoramdeo (heritage)
+- Approximate timings labelled honestly; heritage sites and permit/seasonal notes labelled; replica dhams and Shakti traditions noted without tagging into the Char Dham / 51 Shakti Peetham collections; Near-me coordinates added for every new city (100% earthly coverage kept, unit-tested; full city keys for Udaipur-Tripura and Chandrapur-Chhattisgarh so they cannot clash with Rajasthan/Maharashtra namesakes); tests assert 717 temples and the new state counts
+- No Mizoram temple added: no well-known Hindu temple there could be verified for this batch, so none was invented
+- Version 2.15 (versionCode 23), same package/signing key, installs over 2.14
+
 ## 2.14 — 2026-12-29
 - Daily temple batch: **West Bengal + Odisha, 36 new temples, 681 total** (West Bengal now 36, Odisha now 24)
 - West Bengal: Kolkata Adyapeath + Birla Mandir + Thanthania Kalibari, Gangasagar Kapil Muni, Bansberia Hangseshwari + Ananta Basudev, Kalna 108 Shiva, Bardhaman Sarbamangala, Nabadwip Yogapeeth, Kamarpukur + Jairambati, Bishnupur Madan Mohan + Jor Bangla (heritage), Darjeeling Mahakal, Jalpesh, Cooch Behar Baneshwar + Madan Mohan, Sevoke Sevokeshwari
