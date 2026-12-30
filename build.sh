@@ -14,6 +14,7 @@ export JAVA_HOME ANDROID_HOME
 export PATH="$JAVA_HOME/bin:$PATH"
 
 GRADLE_VERSION="8.7"
+GRADLE_SHA256="544c35d6bd849ae8a5ed0bcea39ba677dc40f49df7d1835561582da2009b961d"
 echo "== Signing key (persistent debug key, same since v1.2.1) =="
 # Persistent debug keystore lives OUTSIDE build/ so every build - local
 # and CI - has the SAME signature and installs over the previous version.
@@ -45,6 +46,7 @@ if [ -z "$GRADLE" ]; then
   mkdir -p .gradle-dist
   curl -fsSL -o .gradle-dist/gradle.zip \
     "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip"
+  echo "$GRADLE_SHA256  .gradle-dist/gradle.zip" | sha256sum -c -
   (cd .gradle-dist && unzip -q -o gradle.zip && rm -f gradle.zip)
   GRADLE=".gradle-dist/gradle-$GRADLE_VERSION/bin/gradle"
 fi
@@ -78,8 +80,6 @@ fi
 echo "sdk.dir=$ANDROID_HOME" > local.properties
 
 echo "== Unit tests (pure Java logic, incl. Nearby) =="
-# Run here so CI executes them too without a workflow-file change
-# (GitHub blocks apps from editing .github/workflows/).
 TEST_DIR="$(mktemp -d /tmp/aalayam-test.XXXXXX)"
 javac -encoding UTF-8 -d "$TEST_DIR" \
   app/src/main/java/com/aravind/aalayam/Temple.java \
@@ -115,22 +115,3 @@ BT="$ANDROID_HOME/build-tools/34.0.0"
 "$BT/aapt" dump badging build/aalayam-debug.apk | head -5 || true
 ls -lh build/aalayam-debug.apk
 echo "Done: build/aalayam-debug.apk"
-
-# Publish the APK to the apk-dist branch in CI, so the apps website
-# (akrishna87.github.io) can link a stable download. The Muse GitHub
-# App cannot edit workflows or create releases, so this runs inside
-# the existing build workflow using its checkout credentials.
-# Non-fatal: a failed publish must not fail the build.
-if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ "${GITHUB_REF:-}" = "refs/heads/main" ]; then
-  echo "== Publishing APK to apk-dist branch =="
-  (
-    set -x
-    mkdir -p dist
-    cp "build/aalayam-debug.apk" "dist/Aalayam.apk"
-    git config user.name "github-actions[bot]"
-    git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-    git add -f "dist/Aalayam.apk"
-    git commit -m "Publish Aalayam.apk (CI build)" || true
-    git push --force origin "HEAD:refs/heads/apk-dist"
-  ) || echo "WARNING: apk-dist publish failed (workflow token may be read-only)"
-fi
