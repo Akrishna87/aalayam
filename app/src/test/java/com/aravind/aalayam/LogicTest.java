@@ -1,11 +1,6 @@
 package com.aravind.aalayam;
 import java.util.*;
-// OpenNow + UserData checks, split out of SearchLogicTest on 2026-12-22:
-// the GitHub workflow's test step compiles only Temple/TempleData/
-// SearchLogic/SearchLogicTest (apps cannot edit .github/workflows), so
-// SearchLogicTest must not reference OpenNow/UserData or CI fails before
-// build.sh runs. build.sh compiles and runs this class too, so CI still
-// executes every check.
+// OpenNow + UserData checks; build.sh runs this in CI.
 public class LogicTest{
  static void check(boolean c,String m){ if(!c) throw new AssertionError(m); System.out.println("PASS "+m); }
  public static void main(String[] a){
@@ -22,6 +17,15 @@ public class LogicTest{
   check(OpenNow.status("~10:00 AM - 8:00 PM, closed Mondays (approx)",11*60,1)==OpenNow.Status.CLOSED,"closed Monday");
   check(OpenNow.status("~10:00 AM - 8:00 PM, closed Mondays (approx)",11*60,2)==OpenNow.Status.OPEN,"open Tuesday");
   check(OpenNow.status("~4:00 AM - 11:00 PM (approx)",12*60,5)==OpenNow.Status.OPEN,"single range open");
+  check(OpenNow.status("Open round the clock",3*60,3)==OpenNow.Status.OPEN,"round the clock open");
+  // 2026-12-30T03:30Z is 9:00 AM in India, whatever the phone's time zone is.
+  Temple india=new Temple("X","Y","Tamil Nadu","D","~8:00 AM - 10:00 AM","P","N");
+  long nineIst=1798601400000L;
+  check(OpenNow.statusAt(india,nineIst)==OpenNow.Status.OPEN,"status uses temple time zone: open");
+  check(OpenNow.statusAt(india,nineIst+2*3600_000L)==OpenNow.Status.CLOSED,"status uses temple time zone: closed");
+  // Lists use the key as row id, so a duplicate would crash the app.
+  Set<String> keys=new HashSet<>();
+  for(Temple t:all) check(keys.add(UserData.key(t)),"unique key "+UserData.key(t));
   long unknown=all.stream().filter(t->OpenNow.status(t.hours,10*60,3)==OpenNow.Status.UNKNOWN).count();
   check(unknown<40,"most temples parseable, unknown="+unknown);
   // v1.4 UserData favourites/recents/sort/share

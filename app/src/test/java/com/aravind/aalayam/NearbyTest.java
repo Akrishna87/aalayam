@@ -32,6 +32,14 @@ public class NearbyTest{
   check(missing==0,"100% city coverage ("+earthly+" earthly temples)");
   check(earthly==all.size()-2,"2 celestial excluded from nearby");
 
+  // Towns that share a name must not swap places on the map.
+  for(Temple t:all){
+   if(t.name.equals("Jagdish Temple")) check(near(Nearby.coordsOf(t)[1],73.7,0.3),"Udaipur in Rajasthan, not Tripura");
+   if(t.name.equals("Tripura Sundari Temple")&&t.state.equals("Tripura")) check(near(Nearby.coordsOf(t)[1],91.5,0.3),"Udaipur in Tripura");
+   if(t.name.equals("Janaki Sthan Temple")) check(near(Nearby.coordsOf(t)[1],85.5,0.3),"Sitamarhi in Bihar, not UP");
+   if(t.name.equals("Sita Samahit Sthal")) check(near(Nearby.coordsOf(t)[1],82.5,0.3),"Sitamarhi in UP");
+  }
+
   // Sorting from Mylapore, Chennai: nearest first, Chennai temples on top.
   List<Nearby.Scored> fromChennai=Nearby.sortedByDistance(all,13.0339,80.2697,0);
   check(fromChennai.size()==earthly,"all earthly temples sorted: "+fromChennai.size());

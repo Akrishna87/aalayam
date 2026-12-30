@@ -4,7 +4,6 @@ import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.location.Geocoder
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
@@ -38,6 +37,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.platform.LocalContext
@@ -59,6 +60,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -176,13 +181,7 @@ private fun skinned(base: ColorScheme, c: Color, tint: Int): ColorScheme {
     fun wash(x: Color, k: Float = 1f) = lerp(x, c, (amount * k).coerceAtMost(0.5f))
     return base.copy(
         primary = accent,
-        onPrimary = Color(Appearance.onColorFor(accent.value.toLong().let {
-            // Color.value packs into ULong; rebuild ARGB for the contrast pick.
-            ((accent.alpha * 255).toInt().toLong() shl 24) or
-                ((accent.red * 255).toInt().toLong() shl 16) or
-                ((accent.green * 255).toInt().toLong() shl 8) or
-                (accent.blue * 255).toInt().toLong()
-        }.toInt())),
+        onPrimary = Color(Appearance.onColorFor(accent.toArgb())),
         primaryContainer = lerp(base.surface, c, if (dark) 0.35f else 0.22f),
         onPrimaryContainer = base.onSurface,
         secondaryContainer = lerp(base.surface, c, if (dark) 0.32f else 0.20f),
@@ -349,12 +348,20 @@ private fun AalayamApp(appearance: AppearanceState, onAppearance: (AppearanceSta
     val all = remember { TempleData.all() }
     val prefs = remember { context.getSharedPreferences("aalayam", Context.MODE_PRIVATE) }
 
-    // Precompute once: open-now status for every temple, state list, group counts.
-    val statusMap = remember(all) {
-        val c = Calendar.getInstance()
-        val mins = c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE)
-        val dow = ((c.get(Calendar.DAY_OF_WEEK) + 5) % 7) + 1 // Mon=1..Sun=7
-        all.associate { UserData.key(it) to OpenNow.status(it.hours, mins, dow) }
+    // Open-now status for every temple, refreshed each minute while on screen.
+    var minute by remember { mutableStateOf(System.currentTimeMillis() / 60_000) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(lifecycleOwner) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                val now = System.currentTimeMillis()
+                minute = now / 60_000
+                delay(60_000 - now % 60_000)
+            }
+        }
+    }
+    val statusMap = remember(all, minute) {
+        all.associate { UserData.key(it) to OpenNow.statusAt(it, minute * 60_000) }
     }
     val openCount = remember(statusMap) { statusMap.values.count { it == OpenNow.Status.OPEN } }
     val states = remember(all) { SearchLogic.states(all) }
@@ -363,12 +370,14 @@ private fun AalayamApp(appearance: AppearanceState, onAppearance: (AppearanceSta
         collections.associateWith { SearchLogic.filter(all, "", "All", it).size }
     }
 
-    var tab by remember { mutableStateOf(Tab.HOME) }
-    var detail by remember { mutableStateOf<Temple?>(null) }
-    var query by remember { mutableStateOf("") }
-    var selectedState by remember { mutableStateOf("All") }
-    var collection by remember { mutableStateOf(SearchLogic.ALL) }
-    var sortByState by remember { mutableStateOf(false) }
+    // Saveable: survives rotation and the system reclaiming the app.
+    var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
+    var detailKey by rememberSaveable { mutableStateOf<String?>(null) }
+    val detail = remember(all, detailKey) { all.firstOrNull { UserData.key(it) == detailKey } }
+    var query by rememberSaveable { mutableStateOf("") }
+    var selectedState by rememberSaveable { mutableStateOf("All") }
+    var collection by rememberSaveable { mutableStateOf(SearchLogic.ALL) }
+    var sortByState by rememberSaveable { mutableStateOf(false) }
     var favs by remember {
         mutableStateOf<LinkedHashSet<String>>(UserData.decodeSet(prefs.getString("favourites", "")))
     }
@@ -394,7 +403,7 @@ private fun AalayamApp(appearance: AppearanceState, onAppearance: (AppearanceSta
     }
     fun openDetail(t: Temple) {
         recents = UserData.addRecent(recents, t); save()
-        detail = t
+        detailKey = UserData.key(t)
     }
     fun applyImport(newFavs: LinkedHashSet<String>, newRecents: List<String>) {
         favs = newFavs; recents = newRecents; save()
@@ -403,23 +412,22 @@ private fun AalayamApp(appearance: AppearanceState, onAppearance: (AppearanceSta
     val onToggleFav = remember { { t: Temple -> toggleFav(t) } }
     val onOpen = remember { { t: Temple -> openDetail(t) } }
 
-    BackHandler(enabled = detail != null) { detail = null }
+    BackHandler(enabled = detail != null) { detailKey = null }
     BackHandler(enabled = detail == null && tab != Tab.HOME) { tab = Tab.HOME }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
             BottomNav(selected = if (detail == null) tab else null) { tb ->
-                tab = tb; detail = null
+                tab = tb; detailKey = null
             }
         }
     ) { padding ->
         Box(Modifier.padding(padding).fillMaxSize()) {
-            val current = detail
-            if (current != null) {
+            if (detail != null) {
                 DetailScreen(
-                    ui = remember(current, favs) { current.toUi(favs, statusMap) },
-                    onBack = { detail = null },
+                    ui = remember(detail, favs, statusMap) { detail.toUi(favs, statusMap) },
+                    onBack = { detailKey = null },
                     onToggleFav = onToggleFav
                 )
             } else when (tab) {
@@ -828,8 +836,6 @@ private fun SimpleListScreen(
 // It is never stored, never shared, and the rest of the app works fully
 // without the permission.
 private fun hasLocationPermission(context: Context): Boolean =
-    context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
-        PackageManager.PERMISSION_GRANTED ||
     context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) ==
         PackageManager.PERMISSION_GRANTED
 
@@ -843,7 +849,10 @@ private fun NearbyScreen(
     var deniedOnce by remember { mutableStateOf(false) }
     var loading by remember { mutableStateOf(false) }
     var location by remember { mutableStateOf<Location?>(null) }
-    var cityName by remember { mutableStateOf("") }
+    // Looked up offline in the app's own town table; nothing is sent out.
+    val cityName = remember(location) {
+        location?.let { Nearby.nearestCityName(it.latitude, it.longitude) } ?: ""
+    }
     var error by remember { mutableStateOf<String?>(null) }
     var locationOff by remember { mutableStateOf(false) }
     var radius by remember { mutableStateOf(50) }
@@ -861,13 +870,18 @@ private fun NearbyScreen(
         if (!hasLocationPermission(context)) { granted = false; return }
         val lm = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
         if (lm == null) { error = "Location is not available on this phone."; return }
-        val providers = listOf(
-            LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER,
-            LocationManager.PASSIVE_PROVIDER
+        // Approximate location only. Before Android 12 the GPS provider
+        // refuses apps without the precise permission.
+        val providers = (
+            if (Build.VERSION.SDK_INT >= 31)
+                listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)
+            else listOf(LocationManager.NETWORK_PROVIDER)
         ).filter { try { lm.isProviderEnabled(it) } catch (e: Exception) { false } }
         if (providers.isEmpty()) {
             locationOff = true; loading = false
-            error = "Location (GPS) is turned off on this phone."
+            error = if (Build.VERSION.SDK_INT >= 31) "Location is turned off on this phone."
+                else "Location is turned off, or set to GPS only. Turn it on with " +
+                    "Wi-Fi and mobile networks allowed."
             return
         }
         locationOff = false; error = null
@@ -894,9 +908,7 @@ private fun NearbyScreen(
         listenerRef.value = listener
         try {
             for (p in providers) {
-                if (p != LocationManager.PASSIVE_PROVIDER) {
-                    lm.requestLocationUpdates(p, 0L, 0f, listener, Looper.getMainLooper())
-                }
+                lm.requestLocationUpdates(p, 0L, 0f, listener, Looper.getMainLooper())
             }
         } catch (e: SecurityException) { granted = false; loading = false; return }
         // Don't spin forever indoors: after 20s keep the last known fix
@@ -913,9 +925,9 @@ private fun NearbyScreen(
     }
 
     val permissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestMultiplePermissions()
-    ) { result ->
-        if (result.values.any { it }) {
+        ActivityResultContracts.RequestPermission()
+    ) { ok ->
+        if (ok) {
             granted = true; deniedOnce = false; refreshTick++
         } else {
             granted = false; deniedOnce = true
@@ -925,36 +937,6 @@ private fun NearbyScreen(
     // Fetch only after permission is granted (never on app launch), and
     // again when the user taps Refresh.
     LaunchedEffect(granted, refreshTick) { if (granted) fetchLocation() }
-
-    // City name: offline nearest-temple-town fallback first, then Android's
-    // Geocoder refines it when it has an answer (it may need network).
-    LaunchedEffect(location) {
-        val loc = location ?: return@LaunchedEffect
-        cityName = Nearby.nearestCityName(loc.latitude, loc.longitude)
-        try {
-            val geocoder = Geocoder(context, Locale.getDefault())
-            if (Build.VERSION.SDK_INT >= 33) {
-                geocoder.getFromLocation(loc.latitude, loc.longitude, 1) { addresses ->
-                    val name = addresses.firstOrNull()?.let {
-                        it.locality ?: it.subAdminArea ?: it.adminArea
-                    }
-                    if (!name.isNullOrBlank()) cityName = name
-                }
-            } else {
-                Thread {
-                    try {
-                        @Suppress("DEPRECATION")
-                        val addresses = geocoder.getFromLocation(
-                            loc.latitude, loc.longitude, 1)
-                        val name = addresses?.firstOrNull()?.let {
-                            it.locality ?: it.subAdminArea ?: it.adminArea
-                        }
-                        if (!name.isNullOrBlank()) cityName = name
-                    } catch (e: Exception) { /* keep offline fallback */ }
-                }.start()
-            }
-        } catch (e: Exception) { /* keep offline fallback */ }
-    }
 
     val rows = remember(all, location, radius, favs, statusMap) {
         val loc = location ?: return@remember emptyList<TempleUi>()
@@ -1003,10 +985,7 @@ private fun NearbyScreen(
                     Spacer(Modifier.height(16.dp))
                     Button(
                         onClick = {
-                            permissionLauncher.launch(arrayOf(
-                                Manifest.permission.ACCESS_FINE_LOCATION,
-                                Manifest.permission.ACCESS_COARSE_LOCATION
-                            ))
+                            permissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
                         },
                         modifier = Modifier.fillMaxWidth().height(54.dp),
                         shape = RoundedCornerShape(18.dp),
@@ -1098,7 +1077,7 @@ private fun NearbyScreen(
                                 },
                                 modifier = Modifier.weight(1f).height(50.dp),
                                 shape = RoundedCornerShape(16.dp)
-                            ) { Text("Turn on GPS") }
+                            ) { Text("Location settings") }
                         }
                     }
                 }
@@ -1289,7 +1268,8 @@ private fun StatusPill(status: OpenNow.Status) {
         OpenNow.Status.CLOSED -> Triple(Color(0xFFF9E2DE), Color(0xFF6E1710), Color(0xFFB23C32))
         else -> Triple(Color(0xFFEDE6DA), Color(0xFF5A4A36), Color(0xFF8C8278))
     }
-    val dark = isSystemInDarkTheme()
+    // The app's own theme, which can differ from the phone's.
+    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     Surface(shape = RoundedCornerShape(50), color = if (dark) bg.copy(alpha = 0.22f) else bg) {
         Row(
             Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
@@ -1457,6 +1437,8 @@ private fun DetailScreen(ui: TempleUi, onBack: () -> Unit, onToggleFav: (Temple)
 }
 
 // ---------- Settings: about + favourites backup (v2.2) ----------
+private const val MAX_BACKUP_BYTES = 1_000_000
+
 @Composable
 private fun SettingsScreen(
     all: List<Temple>, favs: LinkedHashSet<String>, recents: List<String>,
@@ -1484,7 +1466,7 @@ private fun SettingsScreen(
     ) { uri ->
         if (uri != null) {
             try {
-                context.contentResolver.openOutputStream(uri)?.use {
+                context.contentResolver.openOutputStream(uri, "wt")?.use {
                     it.write(backupJson().toByteArray(Charsets.UTF_8))
                 } ?: throw IllegalStateException("Could not open file")
                 toast("Backup saved: ${favs.size} favourites, ${recents.size} recent ✓")
@@ -1500,7 +1482,16 @@ private fun SettingsScreen(
         if (uri != null) {
             try {
                 val text = context.contentResolver.openInputStream(uri)?.use {
-                    it.readBytes().toString(Charsets.UTF_8)
+                    // Any file can be picked, so never load a huge one into memory.
+                    val buf = ByteArray(MAX_BACKUP_BYTES + 1)
+                    var n = 0
+                    while (n < buf.size) {
+                        val r = it.read(buf, n, buf.size - n)
+                        if (r < 0) break
+                        n += r
+                    }
+                    require(n <= MAX_BACKUP_BYTES) { "Too large for a backup" }
+                    String(buf, 0, n, Charsets.UTF_8)
                 } ?: throw IllegalStateException("Could not open file")
                 pendingBackup = UserData.parseBackup(text)
             } catch (e: IllegalArgumentException) {

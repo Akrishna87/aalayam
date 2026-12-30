@@ -97,16 +97,7 @@ public final class Appearance {
         return systemDark;
     }
 
-    // ---- colour maths (ARGB ints, alpha preserved) ----
-    public static int lerpArgb(int a, int b, float f) {
-        float t = Math.max(0f, Math.min(1f, f));
-        int alpha = Math.round(((a >>> 24) & 0xFF) + (((b >>> 24) & 0xFF) - ((a >>> 24) & 0xFF)) * t);
-        int r = Math.round(((a >> 16) & 0xFF) + (((b >> 16) & 0xFF) - ((a >> 16) & 0xFF)) * t);
-        int g = Math.round(((a >> 8) & 0xFF) + (((b >> 8) & 0xFF) - ((a >> 8) & 0xFF)) * t);
-        int bl = Math.round((a & 0xFF) + ((b & 0xFF) - (a & 0xFF)) * t);
-        return (alpha << 24) | (r << 16) | (g << 8) | bl;
-    }
-
+    // ---- colour maths ----
     /** Relative luminance (0..1), sRGB approximation used for contrast picks. */
     public static double luminance(int argb) {
         double r = channel((argb >> 16) & 0xFF);

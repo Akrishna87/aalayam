@@ -33,12 +33,28 @@ public class OpenNow {
         String h = hours.toLowerCase(Locale.ROOT);
         if(h.contains("celestial") || h.contains("seasonal")) return Status.UNKNOWN;
         if(h.contains("closed monday") && dayOfWeek==1) return Status.CLOSED;
-        if(h.contains("open all day") || h.contains("24 hours") || h.contains("24x7"))
+        if(h.contains("open all day") || h.contains("24 hours") || h.contains("24x7")
+            || h.contains("round the clock"))
             return Status.OPEN;
         List<int[]> rs = ranges(hours);
         if(rs.isEmpty()) return Status.UNKNOWN;   // e.g. "Darshan most of the day"
         for(int[] r: rs) if(minuteOfDay>=r[0] && minuteOfDay<r[1]) return Status.OPEN;
         return Status.CLOSED;
+    }
+    /** Status at an instant, on the clock where the temple is (not the phone's). */
+    public static Status statusAt(Temple t, long epochMillis){
+        Calendar c = Calendar.getInstance(TimeZone.getTimeZone(zoneId(t.state)));
+        c.setTimeInMillis(epochMillis);
+        int dow = ((c.get(Calendar.DAY_OF_WEEK) + 5) % 7) + 1; // Mon=1..Sun=7
+        return status(t.hours, c.get(Calendar.HOUR_OF_DAY)*60 + c.get(Calendar.MINUTE), dow);
+    }
+    private static String zoneId(String state){
+        switch(state){
+            case "Nepal":      return "Asia/Kathmandu";
+            case "Bangladesh": return "Asia/Dhaka";
+            case "Pakistan":   return "Asia/Karachi";
+            default:           return "Asia/Kolkata"; // India; Sri Lanka has the same offset
+        }
     }
     public static String label(Status s){
         switch(s){

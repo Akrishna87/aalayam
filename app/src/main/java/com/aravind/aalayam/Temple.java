@@ -10,7 +10,6 @@ public class Temple {
     }
     public void addTag(String tag){ tags = tags.isEmpty() ? tag : tags + "  -  " + tag; }
     public boolean inGroup(String group){ return tags.contains(group); }
-    public boolean isArupadai(){ return tags.contains("Arupadai Veedu"); }
     public boolean isDivyaDesam(){ return tags.contains("Divya Desam"); }
     public boolean isCelestial(){ return state.equals("Celestial"); }
     /** Google Maps link: coordinates when known, else temple+city search query.

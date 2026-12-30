@@ -12,11 +12,11 @@ Aalayam is a small native Android app to browse famous Hindu temples across Indi
 
 ## Features
 
-- 📍 Near me (v2.4): nearest temples from your current location, sorted by approximate distance with radius filters (10/25/50/100 km) and "Temples near <city>"; location permission is asked only when you open Near me, used only on the phone, never stored or shared — the app works fully without it
+- 📍 Near me (v2.4): nearest temples from your current location, sorted by approximate distance with radius filters (10/25/50/100 km) and "Temples near <city>"; location permission is asked only when you open Near me, approximate location only, used only on the phone, never stored or shared — the app works fully without it
 - ✨ Modern UI (v2.1): Kotlin + Jetpack Compose + Material 3 — gradient hero header, Material search bar, filter chips, elevated cards with initial avatars, bottom navigation (Home / Near / Groups / Saved / Recent / Settings), dark mode following system
 - ⚙️ Settings (v2.3, themes + version + backup): app version, temple/favourite counts, and favourites import/export — save favourites + recently viewed to a JSON file (or share it via WhatsApp/Drive) and import it on a new phone with Merge or Replace; no permission needed
 - ⭐ Favourites (star, saved on phone), 🕘 recently viewed, ↗ share temple, ⇅ sort by name/state
-- 🟢 "Open now?" pill (approx, from phone time; seasonal/celestial show "Hours vary")
+- 🟢 "Open now?" pill (approx, from India time, or local time for temples abroad; seasonal/celestial show "Hours vary")
 
 - 🔍 Search by temple name, city, state or deity (e.g. `Murugan`, `Chennai`, `Shiva`)
 - 🏷️ Collection chips (horizontal scroll): All Temples / Arupadai Veedu (6) / Divya Desams (108) / Navagraha (9) / Pancha Bhoota (5) / Jyotirlingas (12) / Shakti Peethams (51) / Sapta Puri (7) / Char Dham (4) / Pancharama (5) / Ashta Vinayak (8) / Sapta Vidanga (7), plus filter chips by state. Detail screen shows all group memberships (e.g. Thirunallar = Navagraha Sani + Sapta Vidanga)

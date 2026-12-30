@@ -59,7 +59,9 @@ public class Nearby {
     public static double[] coordsOf(Temple t) {
         if (t == null || t.isCelestial()) return null;
         if (t.lat != 0 && t.lng != 0) return new double[]{t.lat, t.lng};
-        return coordsOfCity(t.city);
+        // Towns that share a name (Udaipur, Sitamarhi) have a "city, state" entry.
+        double[] c = CITY_COORDS.get(norm(t.city + ", " + t.state));
+        return c != null ? c : coordsOfCity(t.city);
     }
 
     public static double[] coordsOfCity(String city) {
@@ -657,6 +659,7 @@ public class Nearby {
         put("Dantewada", 18.9000, 81.3500);
         put("Dongargarh", 21.1833, 80.7500);
         put("Udaipur", 23.5333, 91.4833); // Tripura Sundari, Udaipur (Tripura)
+        put("Udaipur, Rajasthan", 24.5858, 73.7135); // GeoNames 1253986
         put("Muktinath", 28.8167, 83.8667);
         // v2.10 Uttar Pradesh batch cities
         put("Govardhan", 27.5000, 77.4667);
@@ -677,6 +680,7 @@ public class Nearby {
         put("Kalinjar", 25.0000, 80.4833);
         put("Deogarh", 24.5333, 78.2333);
         put("Sitamarhi", 25.2833, 82.4833);
+        put("Sitamarhi, Bihar", 26.5942, 85.5006); // Wikipedia: Sitamarhi
         put("Bareilly", 28.3670, 79.4300);
         // v2.11 Gujarat batch cities
         put("Ahmedabad", 23.0225, 72.5714);

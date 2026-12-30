@@ -36,9 +36,6 @@ public class AppearanceTest {
         check(!Appearance.isDark("system", false), "system follows phone light");
 
         // Colour maths.
-        check(Appearance.lerpArgb(0xFF000000, 0xFFFFFFFF, 0f) == 0xFF000000, "lerp 0");
-        check(Appearance.lerpArgb(0xFF000000, 0xFFFFFFFF, 1f) == 0xFFFFFFFF, "lerp 1");
-        check(Appearance.lerpArgb(0xFF000000, 0xFFFFFFFF, 0.5f) == 0xFF808080, "lerp mid grey");
         check(Appearance.luminance(0xFFFFFFFF) > 0.99, "white luminance ~1");
         check(Appearance.luminance(0xFF000000) == 0.0, "black luminance 0");
         check(Appearance.onColorFor(0xFF5C141C) == 0xFFFFFFFF, "white text on maroon");

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.15.1 — 2026-12-30
+- Fixed: Jagdish Temple (Udaipur, Rajasthan) was placed in Tripura and Janaki Sthan (Sitamarhi, Bihar) in Uttar Pradesh in Near me; town positions now from GeoNames / Wikipedia
+- Fixed: "Open now" was worked out once at launch and went stale; it now updates every minute and uses the temple's time zone, not the phone's
+- Fixed: "Open now" label unreadable with the Light theme on a phone in dark mode
+- Fixed: rotating the phone closed the open temple and cleared the search
+- Fixed: picking a very large file in Import could crash the app
+- Privacy: Near me asks only for approximate location, and no longer sends coordinates to Android's online Geocoder; the town name comes from the app's own table
+- CI: APK publishing to apk-dist was refused (read-only token); it now runs as its own job
+- Version 2.15.1 (versionCode 24), same package/signing key, installs over 2.15
+
 ## 2.15 — 2026-12-30
 - Daily temple batch: **North-East + Bihar/Jharkhand/Chhattisgarh, 36 new temples, 717 total** (Assam now 11, Arunachal Pradesh 3, Manipur 3, Meghalaya 3, Nagaland 2, Sikkim 3, Tripura now 4, Bihar now 7, Jharkhand now 5, Chhattisgarh now 6)
 - Assam: Guwahati Navagraha + Basistha + Dirgheshwari + Sukreswar + Ugratara, Doul Govinda, Hajo Hayagriva Madhava, Sivasagar Shiva Dol, Tezpur Mahabhairav
