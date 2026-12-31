@@ -45,11 +45,15 @@ Aalayam is a small native Android app to browse famous Hindu temples across Indi
 3. Allow **"Install unknown apps"** for Files if prompted.
 4. If Play Protect warns, choose **Install anyway** (this is a debug-signed personal build, not a Play Store release).
 
-> **Updating:** From v1.2.1 onwards every build (local and CI) is signed with the same persistent debug key, so new APKs install over the old version. If you installed a pre-1.2.1 build and the update fails with a signature mismatch, uninstall Aalayam once, install 1.2.1, and future updates will install over it.
+> **Updating:** From v1.2.1 onwards, published APKs install over the old version. If you installed a pre-1.2.1 build and the update fails with a signature mismatch, uninstall Aalayam once, install 1.2.1, and future updates will install over it.
 
-### Signing (debug key, intentionally public)
+### Signing
 
-`build.sh` signs with a persistent **debug** keystore kept in `signing/` and committed base64-encoded as `signing/aalayam-debug.keystore.b64` (decoded automatically if the binary is missing). This is deliberate: it guarantees local and GitHub Actions builds share one signature so sideloaded updates work. It is **not** a release key — never use it for the Play Store. A Play Store release needs a private release keystore kept out of the repo (e.g. a GitHub Actions secret).
+Android takes an update only from the key that signed the installed app. The old key, `signing/aalayam-debug.keystore.b64`, is public, so published builds are signed with a private key, `signing/release.p12`, which is locked with the `RELEASE_KEY_PASSWORD` repository secret. `signing/rotation.lineage` tells phones that it took over from the old key, so installed copies update in place and Android 9+ then refuses the old key. Android 8 only knows the old one.
+
+To set it up once, add the secret (at least 20 characters, and keep a copy in a password manager: without it no more updates can be made), then run the [Signing key](https://github.com/Akrishna87/aalayam/actions/workflows/signing-key.yml) workflow. Until then, builds use the old key. Never make a second key.
+
+`build.sh` on its own always signs with the old key. Once the private key is in use, such an APK is for testing only: install the one from GitHub instead.
 
 ## Build from source
 

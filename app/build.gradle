@@ -17,7 +17,7 @@ android {
     }
 
     signingConfigs {
-        // Same persistent debug key as v1.2.1+ so v2.0 installs over v1.4.
+        // Old public key. ci/sign.sh re-signs published builds with the private one.
         // build.sh decodes signing/aalayam-debug.keystore.b64 first.
         debug {
             storeFile file("../signing/aalayam-debug.keystore")
@@ -32,7 +32,7 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
-            // Not a Play Store build yet; debug key on purpose (see README).
+            // Re-signed by ci/sign.sh in CI (see README, Signing).
             // R8 + resource shrinking for a smaller, faster APK (v2.1).
             signingConfig signingConfigs.debug
             minifyEnabled true

@@ -115,3 +115,7 @@ BT="$ANDROID_HOME/build-tools/34.0.0"
 "$BT/aapt" dump badging build/aalayam-debug.apk | head -5 || true
 ls -lh build/aalayam-debug.apk
 echo "Done: build/aalayam-debug.apk"
+if [ -e signing/release.p12 ] && [ "${GITHUB_ACTIONS:-}" != "true" ]; then
+  echo "NOTE: signed with the old public key, so phones on Android 9+ won't take it as an update."
+  echo "      Install the APK that GitHub Actions builds instead (README, Signing)."
+fi
