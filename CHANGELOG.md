@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.16 — 2026-12-31
+- Daily temple batch: **Goa/Punjab/Haryana/Delhi/Jammu & Kashmir, 36 new temples, 753 total** (Goa now 10, Punjab now 10, Haryana now 10, Delhi now 12, Jammu & Kashmir now 11)
+- Goa: Tambdi Surla Mahadeva, Mardol Mahalsa, Bandora Nageshi, Ramnathi, Narve Saptakoteshwar, Shiroda Kamakshi, Shirgao Lairai, Sanquelim Datta
+- Punjab/Haryana: Amritsar Ram Tirath + Mata Lal Devi, Pathankot Mukteshwar Mahadev, Patiala Kali Devi, Jalandhar Sodal, Jayanti Devi, Ludhiana Durga Mata; Thanesar Sthaneshwar + Jyotisar (Kurukshetra), Chandimandir Chandi, Pinjore Bhima Devi (heritage), Panipat Devi, Ambala Bhawani Amba, Karnal Devi Mandir
+- Delhi/Jammu & Kashmir: Mehrauli Yogmaya, Chandni Chowk Gauri Shankar, Connaught Place Prachin Hanuman, East of Kailash ISKCON, Nigambodh Ghat Neeli Chatri, Purana Qila Kilkari Bhairav, Mayur Vihar Uttara Guruvayurappan; Srinagar Shankaracharya + Hari Parbat Sharika Devi, Martand Sun + Awantipora Avantiswami (heritage), Jammu Bahu Fort Kali, Shiv Khori, Sudh Mahadev
+- Approximate timings labelled honestly; heritage ruins (Pinjore Bhima Devi, Martand, Avantiswami) labelled with daytime hours and no regular pooja, Tambdi Surla forest and Kashmir security-check notes stated in-app; Near-me coordinates added for every new city (100% earthly coverage kept, unit-tested); tests assert 753 temples and the new state counts
+- State-wise daily batches are now complete; next series is Paadal Petra Sthalams
+- Version 2.16 (versionCode 25), same package/signing key, installs over 2.15.1
+
 ## 2.15.1 — 2026-12-30
 - Fixed: Jagdish Temple (Udaipur, Rajasthan) was placed in Tripura and Janaki Sthan (Sitamarhi, Bihar) in Uttar Pradesh in Near me; town positions now from GeoNames / Wikipedia
 - Fixed: "Open now" was worked out once at launch and went stale; it now updates every minute and uses the temple's time zone, not the phone's

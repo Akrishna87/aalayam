@@ -1,5 +1,8 @@
 # Roadmap
 
+## v2.16
+- Daily temple batch: Goa/Punjab/Haryana/Delhi/Jammu & Kashmir (+36, Goa 10, Punjab 10, Haryana 10, Delhi 12, Jammu & Kashmir 11); 753 temples total. State-wise batches complete. Next: Paadal Petra Sthalams in batches
+
 ## v2.15
 - Daily temple batch: North-East + Bihar/Jharkhand/Chhattisgarh (+36, Assam 11, Arunachal Pradesh 3, Manipur 3, Meghalaya 3, Nagaland 2, Sikkim 3, Tripura 4, Bihar 7, Jharkhand 5, Chhattisgarh 6); 717 temples total. Next: remaining states (Goa/Punjab/Haryana/Delhi/Jammu & Kashmir and others), then Paadal Petra Sthalams
 
@@ -52,7 +55,7 @@
 - [x] 108 Divya Desams checklist + Arupadai Veedu filter + Maps links (v1.2)
 - [x] Temple groups: Navagraha, Pancha Bhoota, Jyotirlingas, Shakti Peethams, Sapta Puri, Char Dham, Pancharama, Ashta Vinayak, Sapta Vidanga (v1.3)
 - [x] Shakti Peethams completed to 51 + Chennai local temples (v2.5)
-- [ ] Even more temples: state-wise batches — Karnataka done (v2.6), Kerala done (v2.7), Andhra/Telangana done (v2.8), Maharashtra done (v2.9), UP done (v2.10), Gujarat done (v2.11), Rajasthan/Madhya Pradesh done (v2.12), Uttarakhand/Himachal done (v2.13), West Bengal/Odisha done (v2.14), North-East + Bihar/Jharkhand/Chhattisgarh done (v2.15); next remaining states (Goa/Punjab/Haryana/Delhi/J&K), district-wise TN deep coverage, Paadal Petra Sthalams, Nava Narasimha, Panch Kedar
+- [ ] Even more temples: state-wise batches — Karnataka done (v2.6), Kerala done (v2.7), Andhra/Telangana done (v2.8), Maharashtra done (v2.9), UP done (v2.10), Gujarat done (v2.11), Rajasthan/Madhya Pradesh done (v2.12), Uttarakhand/Himachal done (v2.13), West Bengal/Odisha done (v2.14), North-East + Bihar/Jharkhand/Chhattisgarh done (v2.15), Goa/Punjab/Haryana/Delhi/J&K done (v2.16) — state-wise batches complete; next Paadal Petra Sthalams in batches, district-wise TN deep coverage, Nava Narasimha, Panch Kedar
 - [ ] 📌 PINNED (Aravind, 2026-12-20): filter by city — state select pannadhum andha state cities chips; later update, not now
 - [x] Favourites (stored locally on phone) (v1.4)
 - [x] "Open now?" indicator based on phone time vs approximate hours (v1.4)

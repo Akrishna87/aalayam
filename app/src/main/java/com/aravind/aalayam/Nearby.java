@@ -857,5 +857,43 @@ public class Nearby {
         put("Ratanpur", 22.2900, 82.1600);
         put("Bhoramdeo", 22.1200, 81.1500);
         put("Kabirdham", 22.0200, 81.2500);
+        // v2.16 Goa/Punjab/Haryana/Delhi/Jammu & Kashmir batch cities
+        put("Tambdi Surla", 15.4400, 74.2500);
+        put("Mardol", 15.4200, 74.0100);
+        put("Bandora", 15.4000, 74.0200);
+        put("Ramnathi", 15.3900, 74.0200);
+        put("Narve", 15.6000, 73.9700);
+        put("Bicholim", 15.6000, 73.9500);
+        put("Shiroda", 15.3400, 74.0200);
+        put("Shirgao", 15.6100, 73.9800);
+        put("Sanquelim", 15.5600, 74.0100);
+        put("Pathankot", 32.2700, 75.6500);
+        put("Patiala", 30.3400, 76.3900);
+        put("Jayanti Majri", 30.7900, 76.8100);
+        put("Mohali", 30.7000, 76.7200);
+        put("Ludhiana", 30.9000, 75.8600);
+        put("Jyotisar", 29.9600, 76.7700);
+        put("Chandimandir", 30.6900, 76.9100);
+        put("Pinjore", 30.7900, 76.9200);
+        put("Panipat", 29.3900, 76.9700);
+        put("Ambala", 30.3800, 76.7800);
+        put("Karnal", 29.6900, 76.9900);
+        put("Delhi (Mehrauli)", 28.5200, 77.1800);
+        put("Delhi (Chandni Chowk)", 28.6600, 77.2300);
+        put("Delhi (Connaught Place)", 28.6300, 77.2200);
+        put("Delhi (East of Kailash)", 28.5600, 77.2400);
+        put("Delhi (Nigambodh Ghat)", 28.6700, 77.2400);
+        put("Delhi (Purana Qila)", 28.6100, 77.2400);
+        put("Delhi (Mayur Vihar)", 28.6000, 77.3000);
+        put("Srinagar (Shankaracharya Hill)", 34.0800, 74.8400);
+        put("Srinagar (Hari Parbat)", 34.1100, 74.8200);
+        put("Srinagar", 34.0800, 74.8000);
+        put("Martand", 33.7500, 75.2200);
+        put("Anantnag", 33.7300, 75.1500);
+        put("Awantipora", 33.9200, 75.0100);
+        put("Shiv Khori", 33.1900, 74.6300);
+        put("Reasi", 33.0800, 74.8300);
+        put("Sudh Mahadev", 33.0300, 75.3200);
+        put("Chenani", 33.0300, 75.2800);
     }
 }
