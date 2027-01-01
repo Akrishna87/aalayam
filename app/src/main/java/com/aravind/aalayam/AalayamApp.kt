@@ -267,7 +267,7 @@ private val GroupIcons: Map<String, String> = mapOf(
     SearchLogic.JYOTIRLINGA to "🔱", SearchLogic.SHAKTI to "🌺",
     SearchLogic.SAPTA_PURI to "🏙️", SearchLogic.CHAR_DHAM to "🏔️",
     SearchLogic.PANCHARAMA to "🕉️", SearchLogic.ASHTA_VINAYAK to "🐘",
-    SearchLogic.SAPTA_VIDANGA to "💃"
+    SearchLogic.SAPTA_VIDANGA to "💃", SearchLogic.PAADAL to "📜"
 )
 
 private val GroupGradients: List<List<Color>> = listOf(

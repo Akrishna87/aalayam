@@ -4,7 +4,7 @@ public class SearchLogicTest{
  static void check(boolean c,String m){ if(!c) throw new AssertionError(m); System.out.println("PASS "+m); }
  public static void main(String[] a){
   List<Temple> all=TempleData.all();
-  check(all.size()==753,"exactly 753 temples: "+all.size());
+  check(all.size()==789,"exactly 789 temples: "+all.size());
   check(SearchLogic.filter(all,"","Goa").size()==10,"Goa batch: 10 temples");
   check(SearchLogic.filter(all,"","Punjab").size()==10,"Punjab batch: 10 temples");
   check(SearchLogic.filter(all,"","Haryana").size()==10,"Haryana batch: 10 temples");
@@ -31,7 +31,8 @@ public class SearchLogicTest{
   check(SearchLogic.filter(all,"","Maharashtra").size()==59,"Maharashtra batch: 59 temples");
   check(SearchLogic.filter(all,"","Andhra Pradesh").size()==36,"AP batch: 36 temples");
   check(SearchLogic.filter(all,"","Telangana").size()==19,"Telangana batch: 19 temples");
-  check(SearchLogic.filter(all,"","Kerala").size()==55,"Kerala batch: 55 temples");
+  check(SearchLogic.filter(all,"","Kerala").size()==56,"Kerala batch: 56 temples");
+  check(SearchLogic.filter(all,"","Sri Lanka").size()==3,"Sri Lanka: 3 temples");
   check(SearchLogic.filter(all,"","Karnataka").size()==49,"Karnataka batch: 49 temples");
   check(SearchLogic.filter(all,"murugan","All").size()>=2,"search murugan");
   check(SearchLogic.filter(all,"chennai","All").size()>=1,"search chennai");
@@ -59,7 +60,8 @@ public class SearchLogicTest{
   check(shakti==51,"Shakti Peethams exactly 51: "+shakti);
   check(SearchLogic.filter(all,"sani","All",SearchLogic.NAVAGRAHA).size()>=1,"search Sani within Navagraha");
   check(SearchLogic.filter(all,"","Tamil Nadu",SearchLogic.NAVAGRAHA).size()==8,"Navagraha TN 8 + Thirunallar Puducherry");
-  check(SearchLogic.collections().size()==12,"12 collection chips");
+  check(SearchLogic.filter(all,"","All",SearchLogic.PAADAL).size()==68,"Paadal Petra tagged so far exactly 68");
+  check(SearchLogic.collections().size()==13,"13 collection chips");
   // Maps URL builder
   Temple withCoords=aru.get(0);
   check(withCoords.mapsUrl().startsWith("https://www.google.com/maps/search/?api=1&query=")

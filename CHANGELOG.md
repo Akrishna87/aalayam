@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.17 — 2027-01-01
+- Daily temple batch: **Paadal Petra Sthalams batch 1, 36 new temples, 789 total** — the Tevaram Shiva-temple series (274 total) begins after the state-wise batches
+- New: Sirkazhi Sattanathar, Thiruvaiyaru, Thiruvidaimarudur, Thirubuvanam, Thiruppugalur, Thiruveezhimizhalai, Thiruvavaduthurai, Thiruppanandal, Thirumananjeri, Thirumeeyachur Lalithambigai, Thiruvalanchuzhi, Kudanthai Keezhkottam (Kumbakonam), Mayiladuthurai Mayuranathar, Thiruchengattankudi, Thiruvanchiyam, Thirupamburam, Thirukkolakka, Thiruppunkoor, Thiruvathigai, Thirunamanallur, Thirupathiripuliyur (Cuddalore), Thiruvakkarai, Thirukkovalur, Thiruvalithayam (Padi, Chennai), Thirukachoor, Thiruvalangadu, Thiruvalam (Vellore), Thiruvadanai, Thiruchengode, Avinashi, Kodumudi, Bhavani Sangameswarar, Karur Pasupatheeswarar, Thiruvanchikulam (Kodungallur, Kerala), Koneswaram (Trincomalee) and Ketheeswaram (Mannar) in Sri Lanka
+- New collection chip **Paadal Petra (68)**: the 36 new temples plus 32 Paadal Petra temples already in the app tagged in place (Madurai Aalavai, Rameswaram, Mylapore, Thiruvannamalai, Chidambaram, Kanchi Ekambam, Thiruvanaikka, Thiruvarur, Thiruvottiyur, Vaitheeswaran Koil, Thirukkadaiyur, Thirukkarugavur, Thirunelveli, Thirukutralam, Perur, Thiruvanmiyur, Thirunallar, Thingalur, Thiruvengadu, Alangudi, Thirunageswaram, Keezhperumpallam, Thirukkuvalai, Nagapattinam, Thirukkarayil, Thiruvaimur, Vedaranyam, Thirumullaivayil, Thirukazhukundram, Srikalahasti, Srisailam, Kedarnath) — 68 of 274 tagged so far, more in coming daily batches
+- Approximate timings labelled honestly; Near-me coordinates added for every new city (100% earthly coverage kept, unit-tested); tests assert 789 temples / 68 Paadal Petra / Kerala 56 / Sri Lanka 3
+- Version 2.17 (versionCode 26), same package/signing key, installs over 2.16
+
 ## 2.16 — 2026-12-31
 - Daily temple batch: **Goa/Punjab/Haryana/Delhi/Jammu & Kashmir, 36 new temples, 753 total** (Goa now 10, Punjab now 10, Haryana now 10, Delhi now 12, Jammu & Kashmir now 11)
 - Goa: Tambdi Surla Mahadeva, Mardol Mahalsa, Bandora Nageshi, Ramnathi, Narve Saptakoteshwar, Shiroda Kamakshi, Shirgao Lairai, Sanquelim Datta

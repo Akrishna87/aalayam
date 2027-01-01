@@ -679,6 +679,43 @@ public class TempleData {
   l.add(new Temple("Bahu Fort Kali Temple (Bave Wali Mata)","Jammu","Jammu & Kashmir","Goddess Kali (Bave Wali Mata)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Kali goddess temple inside Bahu Fort in Jammu overlooking the Tawi river; Navratri and Tuesdays crowded."));
   l.add(new Temple("Shiv Khori Cave Temple","Shiv Khori, Reasi","Jammu & Kashmir","Lord Shiva","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Shiva cave shrine at Shiv Khori in Reasi district with a natural lingam and cave formations; trek and queue, Mahashivaratri crowded."));
   l.add(new Temple("Sudh Mahadev Temple","Sudh Mahadev, Chenani","Jammu & Kashmir","Lord Shiva (Sudh Mahadev)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Shiva temple at Sudh Mahadev near Chenani in Udhampur district, famous for its ancient trident tradition; Mahashivaratri special."));
+  // v2.17 Paadal Petra Sthalams batch 1 (daily temple batch, 2027-01-01): 36 new temples
+  l.add(new Temple("Sattanathar Temple","Sirkazhi","Tamil Nadu","Lord Shiva (Sattanathar / Brahmapureeswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam and birthplace of Thirugnana Sambandar; three Shiva shrines stacked in one temple, Sattainathar on top."));
+  l.add(new Temple("Aiyarappar Temple","Thiruvaiyaru","Tamil Nadu","Lord Shiva (Aiyarappar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam on the Kaveri; Sapta Sthana festival and Thyagaraja Aradhana town."));
+  l.add(new Temple("Mahalingeswarar Temple","Thiruvidaimarudur","Tamil Nadu","Lord Shiva (Mahalingeswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam, among the largest Shiva temples of the Kaveri delta; huge prakarams."));
+  l.add(new Temple("Kampahareswarar Temple","Thirubuvanam","Tamil Nadu","Lord Shiva (Kampahareswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam near Kumbakonam with a tall Chola vimana; Sarabeswarar shrine famous."));
+  l.add(new Temple("Agniswarar Temple","Thiruppugalur","Tamil Nadu","Lord Shiva (Agniswarar / Vardhamaneeswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam where Appar attained mukti; brick-to-gold legend of Muruga Nayanar."));
+  l.add(new Temple("Veezhinathar Temple","Thiruveezhimizhalai","Tamil Nadu","Lord Shiva (Veezhinathar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam where Appar and Sambandar received gold coins from Shiva in famine time."));
+  l.add(new Temple("Masilamaneeswarar Temple (Thiruvavaduthurai)","Thiruvavaduthurai","Tamil Nadu","Lord Shiva (Masilamaneeswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam and Thiruvavaduthurai Adheenam mutt town near Mayiladuthurai."));
+  l.add(new Temple("Arunajadeswarar Temple","Thiruppanandal","Tamil Nadu","Lord Shiva (Arunajadeswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam near Kumbakonam; the Shiva lingam is said to have bent to accept a devotee garland."));
+  l.add(new Temple("Kalyana Sundareswarar Temple","Thirumananjeri","Tamil Nadu","Lord Shiva (Kalyana Sundareswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam prayed to for marriage; Shiva-Parvati wedding legend."));
+  l.add(new Temple("Lalithambigai Temple (Thirumeeyachur)","Thirumeeyachur","Tamil Nadu","Lord Shiva (Meganathar) & Goddess Lalithambigai","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam; Lalithambigai shrine is famous and Fridays are crowded."));
+  l.add(new Temple("Kapardeeswarar Temple","Thiruvalanchuzhi","Tamil Nadu","Lord Shiva (Kapardeeswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam near Swamimalai; white Vinayagar (Vellai Pillayar) shrine famous."));
+  l.add(new Temple("Nageswarar Temple (Kudanthai Keezhkottam)","Kumbakonam","Tamil Nadu","Lord Shiva (Nageswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam in Kumbakonam (Kudanthai Keezhkottam); Chola-era sculptures."));
+  l.add(new Temple("Mayuranathar Temple","Mayiladuthurai","Tamil Nadu","Lord Shiva (Mayuranathar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam where Goddess Parvati worshipped Shiva as a peahen; Kaveri bank town."));
+  l.add(new Temple("Ganapatheswarar Temple","Thiruchengattankudi","Tamil Nadu","Lord Shiva (Ganapatheswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam of Siruthondar Nayanar; near Nannilam."));
+  l.add(new Temple("Vanchinathar Temple","Thiruvanchiyam","Tamil Nadu","Lord Shiva (Vanchinathar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam near Nannilam, counted among the sacred Shiva sthalams of the delta."));
+  l.add(new Temple("Sarpeswarar Temple","Thirupamburam","Tamil Nadu","Lord Shiva (Sarpeswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam linked to Rahu-Ketu worship tradition near Peralam."));
+  l.add(new Temple("Sapthapureeswarar Temple","Thirukkolakka, Sirkazhi","Tamil Nadu","Lord Shiva (Sapthapureeswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam near Sirkazhi where Sambandar received golden thaalam (cymbals)."));
+  l.add(new Temple("Sivalokanathar Temple","Thiruppunkoor","Tamil Nadu","Lord Shiva (Sivalokanathar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam near Sirkazhi; Nandanar and the moving Nandi legend."));
+  l.add(new Temple("Veerattaneswarar Temple (Thiruvathigai)","Thiruvathigai, Panruti","Tamil Nadu","Lord Shiva (Veerattaneswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam where Appar was cured and returned to Saivism; one of the Ashta Veerattanam."));
+  l.add(new Temple("Bhakthajaneswarar Temple","Thirunamanallur","Tamil Nadu","Lord Shiva (Bhakthajaneswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam (Thirunavalur), birthplace of Sundarar."));
+  l.add(new Temple("Padaleeswarar Temple","Thirupathiripuliyur, Cuddalore","Tamil Nadu","Lord Shiva (Padaleeswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam in Cuddalore linked to Appar and the stone-tied-in-sea legend."));
+  l.add(new Temple("Chandramouleeswarar Temple","Thiruvakkarai","Tamil Nadu","Lord Shiva (Chandramouleeswarar) & Goddess Vakrakali","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam near Villupuram; Vakrakali Amman shrine famous."));
+  l.add(new Temple("Veerattaneswarar Temple (Thirukkovalur)","Thirukkoyilur","Tamil Nadu","Lord Shiva (Veerattaneswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam at Thirukkovalur, one of the Ashta Veerattanam; Daksha yagna legend."));
+  l.add(new Temple("Thiruvalithayam Temple","Chennai (Padi)","Tamil Nadu","Lord Shiva (Valitheeswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam in Padi, Chennai; one of the ancient Shiva temples inside the city."));
+  l.add(new Temple("Maruntheeswarar Temple (Thirukachoor)","Thirukachoor, Chengalpattu","Tamil Nadu","Lord Shiva (Maruntheeswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam near Chengalpattu; Shiva as medicine (marundhu) legend with Sundarar."));
+  l.add(new Temple("Vadaranyeswarar Temple","Thiruvalangadu","Tamil Nadu","Lord Shiva (Vadaranyeswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam, one of the Pancha Sabha (Ratna Sabha); Shiva-Kali dance legend."));
+  l.add(new Temple("Vanmeekanathar Temple","Thiruvalam, Vellore","Tamil Nadu","Lord Shiva (Vanmeekanathar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam on the Palar bank near Vellore."));
+  l.add(new Temple("Adhirathineswarar Temple","Thiruvadanai","Tamil Nadu","Lord Shiva (Adhirathineswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam of Pandya Nadu near Ramanathapuram."));
+  l.add(new Temple("Ardhanareeswarar Temple","Thiruchengode","Tamil Nadu","Lord Shiva (Ardhanareeswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam of Kongu Nadu on Thiruchengode hill; Shiva-Parvati half-and-half form."));
+  l.add(new Temple("Avinashilingeswarar Temple","Avinashi","Tamil Nadu","Lord Shiva (Avinashilingeswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam of Kongu Nadu; Sundarar and the crocodile-child legend."));
+  l.add(new Temple("Magudeswarar Temple","Kodumudi","Tamil Nadu","Lord Shiva (Magudeswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam (Thiruppaandikodumudi) on the Kaveri in Kongu Nadu."));
+  l.add(new Temple("Sangameswarar Temple","Bhavani","Tamil Nadu","Lord Shiva (Sangameswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam (Thirunanaa) at the Kaveri-Bhavani sangamam."));
+  l.add(new Temple("Pasupatheeswarar Temple","Karur","Tamil Nadu","Lord Shiva (Pasupatheeswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam (Karur Aanilai) of Kongu Nadu on the Amaravathi bank."));
+  l.add(new Temple("Mahadevar Temple (Thiruvanchikulam)","Kodungallur","Kerala","Lord Shiva (Mahadevar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam of Malai Nadu at Kodungallur, linked to Cheraman Perumal and Sundarar."));
+  l.add(new Temple("Koneswaram Temple","Trincomalee","Sri Lanka","Lord Shiva (Koneswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam of Eezha Nadu on Swami Rock above the sea at Trincomalee."));
+  l.add(new Temple("Ketheeswaram Temple","Mannar","Sri Lanka","Lord Shiva (Ketheeswarar)","Morning ~6:00 AM - 12:00 PM; Evening ~4:00 PM - 8:30 PM (approx; varies)","Morning and evening poojas / aarti (approx)","Paadal Petra sthalam of Eezha Nadu near Mannar, one of the ancient Pancha Ishwarams."));
   // Arupadai Veedu: the six abodes of Lord Murugan
   tagArupadai(l,"Thiruparankundram",9.8719,78.0700);
   tagArupadai(l,"Tiruchendur Murugan",8.4958,78.1286);
@@ -762,10 +799,83 @@ public class TempleData {
   tag(l,"Thiruvaimur Vaimurnathar","Sapta Vidanga - Thiruvaimur");
   tag(l,"Vedaranyam Vedaranyeswarar","Sapta Vidanga - Thirumaraikadu (Vedaranyam)");
   tag(l,"Thirunallar Saneeswarar","Sapta Vidanga - Thirunallar");
+  // Paadal Petra Sthalams (Tevaram Shiva temples, 274 total; tagged so far in v2.17)
+  tag(l,"Meenakshi Sundareswarar","Paadal Petra Sthalam - Madurai Aalavai");
+  tag(l,"Ramanathaswamy Temple","Paadal Petra Sthalam - Thiruviraameswaram (Rameswaram)");
+  tag(l,"Kapaleeshwarar","Paadal Petra Sthalam - Thirumayilai (Mylapore)");
+  tag(l,"Arunachaleswarar","Paadal Petra Sthalam - Thiruvannamalai");
+  tag(l,"Nataraja Temple","Paadal Petra Sthalam - Thiruchitrambalam (Chidambaram)");
+  tag(l,"Ekambareswarar","Paadal Petra Sthalam - Thirukkachi Ekambam (Kanchipuram)");
+  tag(l,"Jambukeswarar","Paadal Petra Sthalam - Thiruvanaikka");
+  tag(l,"Vaitheeswaran Koil","Paadal Petra Sthalam - Thiruppullirukkuvelur");
+  tag(l,"Thirukadaiyur Abirami","Paadal Petra Sthalam - Thirukkadaiyur");
+  tag(l,"Garbharakshambika","Paadal Petra Sthalam - Thirukkarugavur");
+  tag(l,"Nellaiappar","Paadal Petra Sthalam - Thirunelveli");
+  tag(l,"Kutralanathar","Paadal Petra Sthalam - Thirukutralam");
+  tag(l,"Perur Pateeswarar","Paadal Petra Sthalam - Thirupperur");
+  tag(l,"Marundeeswarar","Paadal Petra Sthalam - Thiruvanmiyur");
+  tag(l,"Thirunallar Saneeswarar","Paadal Petra Sthalam - Thirunallar");
+  tag(l,"Thingalur Chandran","Paadal Petra Sthalam - Thiruchengalur (Thingalur)");
+  tag(l,"Thiruvengadu Swetharanyeswarar","Paadal Petra Sthalam - Thiruvengadu");
+  tag(l,"Alangudi Apatsahayeswarar","Paadal Petra Sthalam - Thirualangudi");
+  tag(l,"Thirunageswaram Naganathar","Paadal Petra Sthalam - Thirunageswaram");
+  tag(l,"Keezhperumpallam Naganathar","Paadal Petra Sthalam - Thirukkeezhperumpallam");
+  tag(l,"Thirukkuvalai Brahmapureeswarar","Paadal Petra Sthalam - Thirukkuvalai");
+  tag(l,"Nagapattinam Kayarohanaswamy","Paadal Petra Sthalam - Thirunagai Kayarohanam");
+  tag(l,"Thirukarayil Kannayiranathar","Paadal Petra Sthalam - Thirukkarayil");
+  tag(l,"Thiruvaimur Vaimurnathar","Paadal Petra Sthalam - Thiruvaimur");
+  tag(l,"Vedaranyam Vedaranyeswarar","Paadal Petra Sthalam - Thirumaraikadu (Vedaranyam)");
+  tag(l,"Masillamaneeswarar","Paadal Petra Sthalam - Thirumullaivayil");
+  tag(l,"Vedagiriswarar","Paadal Petra Sthalam - Thirukazhukundram");
+  tag(l,"Srikalahasti Temple","Paadal Petra Sthalam - Thirukalahasti");
+  tag(l,"Mallikarjuna Temple","Paadal Petra Sthalam - Thirupparupatham (Srisailam)");
+  tag(l,"Kedarnath Temple","Paadal Petra Sthalam - Thirukedaram (Kedarnath)");
+  tagByCity(l,"Thyagaraja Temple","Thiruvarur","Paadal Petra Sthalam - Thiruvarur");
+  tagByCity(l,"Thyagaraja Temple","Chennai (Thiruvottiyur)","Paadal Petra Sthalam - Thiruvottiyur");
+  tag(l,"Sattanathar Temple","Paadal Petra Sthalam");
+  tag(l,"Aiyarappar Temple","Paadal Petra Sthalam");
+  tag(l,"Mahalingeswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Kampahareswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Agniswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Veezhinathar Temple","Paadal Petra Sthalam");
+  tag(l,"Masilamaneeswarar Temple (Thiruvavaduthurai)","Paadal Petra Sthalam");
+  tag(l,"Arunajadeswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Kalyana Sundareswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Lalithambigai Temple (Thirumeeyachur)","Paadal Petra Sthalam");
+  tag(l,"Kapardeeswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Nageswarar Temple (Kudanthai Keezhkottam)","Paadal Petra Sthalam");
+  tag(l,"Mayuranathar Temple","Paadal Petra Sthalam");
+  tag(l,"Ganapatheswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Vanchinathar Temple","Paadal Petra Sthalam");
+  tag(l,"Sarpeswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Sapthapureeswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Sivalokanathar Temple","Paadal Petra Sthalam");
+  tag(l,"Veerattaneswarar Temple (Thiruvathigai)","Paadal Petra Sthalam");
+  tag(l,"Bhakthajaneswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Padaleeswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Chandramouleeswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Veerattaneswarar Temple (Thirukkovalur)","Paadal Petra Sthalam");
+  tag(l,"Thiruvalithayam Temple","Paadal Petra Sthalam");
+  tag(l,"Maruntheeswarar Temple (Thirukachoor)","Paadal Petra Sthalam");
+  tag(l,"Vadaranyeswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Vanmeekanathar Temple","Paadal Petra Sthalam");
+  tag(l,"Adhirathineswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Ardhanareeswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Avinashilingeswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Magudeswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Sangameswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Pasupatheeswarar Temple","Paadal Petra Sthalam");
+  tag(l,"Mahadevar Temple (Thiruvanchikulam)","Paadal Petra Sthalam");
+  tag(l,"Koneswaram Temple","Paadal Petra Sthalam");
+  tag(l,"Ketheeswaram Temple","Paadal Petra Sthalam");
   return l; }
  static void tag(List<Temple> l,String namePart,String tag){
   for(Temple t:l) if(t.name.contains(namePart)){ t.addTag(tag); return; }
   throw new IllegalStateException("group tag target not found: "+namePart);
+ }
+ static void tagByCity(List<Temple> l,String namePart,String city,String tag){
+  for(Temple t:l) if(t.name.contains(namePart)&&t.city.equals(city)){ t.addTag(tag); return; }
+  throw new IllegalStateException("group tag target not found: "+namePart+" @ "+city);
  }
  static void tagArupadai(List<Temple> l,String namePart,double lat,double lng){
   for(Temple t:l) if(t.name.contains(namePart)){ t.addTag("Arupadai Veedu"); t.lat=lat; t.lng=lng; return; }
