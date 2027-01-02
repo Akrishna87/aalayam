@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.18 — 2027-01-02
+- Daily temple batch: **Paadal Petra Sthalams batch 2, 36 new temples, 825 total** — Chola Nadu (Trichy, Kumbakonam, Mayiladuthurai, Chidambaram and Poompuhar sides), Pandya Nadu, Nadu Nadu, Thondai Nadu and Kongu Nadu highlights
+- New: Rockfort Thayumanavar (Trichy), Thiruvaatpokki, Thiruverumbur, Thiruppainjeeli, Thirumazhapadi, Thirukkandiyur, Thirupullamangai, Papanasam, Patteswaram, Kudanthai Karonam (Kumbakonam), Nannilam, Sikkal, Thirumarugal, Valivalam, Thirupurambiyam, Thirucheignalur, Melakadambur, Korukkai, Thiruvetkalam, Thirukkazhippalai (Sivapuri), Poompuhar Pallavaneeswaram, Sayavanam, Thiruninriyur, Kalayarkoil, Thiruvedakam, Piranmalai, Thirupputhur, Thiruppoovanam, Virudhachalam, Thiruvennainallur, Thiruvamathur, Takkolam, Thirumaagaral, Thiruvothur (Cheyyar), Thirumuruganpoondi, Venchamaakoodal
+- Paadal Petra collection now **107 of 274 tagged**: the 36 new temples plus 3 already in the app tagged in place (Adi Kumbeswarar / Thirukudamookku, Kanjanur, Gokarna Mahabaleshwar / Thirukokarnam)
+- Fixed: Thiruppugalur Agniswarar was not tagged in v2.17 (the name tag matched Kanjanur Agniswarar first); it is now tagged by city, so the 107 count is distinct temples
+- Approximate timings labelled honestly; Near-me coordinates added for every new city (100% earthly coverage kept, unit-tested); tests assert 825 temples / 107 Paadal Petra
+- Version 2.18 (versionCode 27), same package/signing key, installs over 2.17
+
 ## 2.17 — 2027-01-01
 - Daily temple batch: **Paadal Petra Sthalams batch 1, 36 new temples, 789 total** — the Tevaram Shiva-temple series (274 total) begins after the state-wise batches
 - New: Sirkazhi Sattanathar, Thiruvaiyaru, Thiruvidaimarudur, Thirubuvanam, Thiruppugalur, Thiruveezhimizhalai, Thiruvavaduthurai, Thiruppanandal, Thirumananjeri, Thirumeeyachur Lalithambigai, Thiruvalanchuzhi, Kudanthai Keezhkottam (Kumbakonam), Mayiladuthurai Mayuranathar, Thiruchengattankudi, Thiruvanchiyam, Thirupamburam, Thirukkolakka, Thiruppunkoor, Thiruvathigai, Thirunamanallur, Thirupathiripuliyur (Cuddalore), Thiruvakkarai, Thirukkovalur, Thiruvalithayam (Padi, Chennai), Thirukachoor, Thiruvalangadu, Thiruvalam (Vellore), Thiruvadanai, Thiruchengode, Avinashi, Kodumudi, Bhavani Sangameswarar, Karur Pasupatheeswarar, Thiruvanchikulam (Kodungallur, Kerala), Koneswaram (Trincomalee) and Ketheeswaram (Mannar) in Sri Lanka

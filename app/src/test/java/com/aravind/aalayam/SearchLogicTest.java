@@ -4,7 +4,7 @@ public class SearchLogicTest{
  static void check(boolean c,String m){ if(!c) throw new AssertionError(m); System.out.println("PASS "+m); }
  public static void main(String[] a){
   List<Temple> all=TempleData.all();
-  check(all.size()==789,"exactly 789 temples: "+all.size());
+  check(all.size()==825,"exactly 825 temples: "+all.size());
   check(SearchLogic.filter(all,"","Goa").size()==10,"Goa batch: 10 temples");
   check(SearchLogic.filter(all,"","Punjab").size()==10,"Punjab batch: 10 temples");
   check(SearchLogic.filter(all,"","Haryana").size()==10,"Haryana batch: 10 temples");
@@ -60,7 +60,7 @@ public class SearchLogicTest{
   check(shakti==51,"Shakti Peethams exactly 51: "+shakti);
   check(SearchLogic.filter(all,"sani","All",SearchLogic.NAVAGRAHA).size()>=1,"search Sani within Navagraha");
   check(SearchLogic.filter(all,"","Tamil Nadu",SearchLogic.NAVAGRAHA).size()==8,"Navagraha TN 8 + Thirunallar Puducherry");
-  check(SearchLogic.filter(all,"","All",SearchLogic.PAADAL).size()==68,"Paadal Petra tagged so far exactly 68");
+  check(SearchLogic.filter(all,"","All",SearchLogic.PAADAL).size()==107,"Paadal Petra tagged so far exactly 107");
   check(SearchLogic.collections().size()==13,"13 collection chips");
   // Maps URL builder
   Temple withCoords=aru.get(0);

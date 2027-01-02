@@ -930,5 +930,41 @@ public class Nearby {
         put("Kodungallur", 10.2300, 76.2000);
         put("Trincomalee", 8.5800, 81.2400);
         put("Mannar", 8.9800, 79.9000);
+        // v2.18 Paadal Petra batch 2 cities
+        put("Thiruvaatpokki", 10.9500, 78.4500);
+        put("Thiruverumbur", 10.7900, 78.7700);
+        put("Thiruppainjeeli", 10.9000, 78.6800);
+        put("Thirumazhapadi", 10.9200, 79.0800);
+        put("Thirukkandiyur", 10.8500, 79.1100);
+        put("Thirupullamangai", 10.8900, 79.1800);
+        put("Papanasam", 10.9300, 79.2700);
+        put("Patteswaram", 10.9300, 79.3500);
+        put("Nannilam", 10.8800, 79.6200);
+        put("Sikkal", 10.7700, 79.7100);
+        put("Thirumarugal", 10.8700, 79.7200);
+        put("Valivalam", 10.7500, 79.6400);
+        put("Thirupurambiyam", 11.0500, 79.4000);
+        put("Thirucheignalur", 11.0200, 79.6000);
+        put("Melakadambur", 11.2800, 79.6000);
+        put("Korukkai", 11.1200, 79.6500);
+        put("Thiruvetkalam", 11.4000, 79.6900);
+        put("Sivapuri", 11.4200, 79.7200);
+        put("Poompuhar", 11.1500, 79.8500);
+        put("Sayavanam", 11.1700, 79.8300);
+        put("Thiruninriyur", 11.2100, 79.7700);
+        put("Kalayarkoil", 9.8500, 78.6300);
+        put("Thiruvedakam", 9.9700, 78.0000);
+        put("Piranmalai", 10.2000, 78.4300);
+        put("Thirupputhur", 10.1200, 78.6200);
+        put("Thiruppoovanam", 9.8400, 78.2600);
+        put("Virudhachalam", 11.5100, 79.3300);
+        put("Thiruvennainallur", 11.8800, 79.4100);
+        put("Thiruvamathur", 11.9300, 79.5100);
+        put("Takkolam", 13.0200, 79.7600);
+        put("Thirumaagaral", 12.8200, 79.6600);
+        put("Thiruvothur", 12.6700, 79.5400);
+        put("Cheyyar", 12.6700, 79.5400);
+        put("Thirumuruganpoondi", 11.1500, 77.3600);
+        put("Venchamaakoodal", 10.9900, 78.1100);
     }
 }
